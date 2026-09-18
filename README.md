@@ -1,32 +1,74 @@
-# React + TypeScript + Vite
-
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
-
-Currently, two official plugins are available:
-
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
-
-## React Compiler
-
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the Oxlint configuration
-
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `oxlint-tsgolint` and editing `.oxlintrc.json`:
-
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
+# ノマ、設計はじめました。
+ 
+SE育成研修（システム開発未経験者向け、ウォーターフォール型カリキュラム）の自習コンテンツとして開発しているノベルゲームです。
+ 
+## 概要
+ 
+主人公「野間」と一緒に、システム開発に必要な5つの思考——要件定義思考・論理／フロー思考・設計思考・テスト思考・進捗管理思考——を、シナリオとミニワークを通して身につけていきます。プログラミングの実装スキルではなく、主に設計工程を担うために必要な考え方を育成することを目的としています。
+ 
+詳細な仕様は [`docs/novel_game_spec.md`](docs/novel_game_spec.md) を参照してください。
+ 
+## 対象ユーザー
+ 
+システム開発に興味はあるが、現時点の知識レベルはオフィスソフト（Word/Excel等）を扱える程度の人。研修修了時には、自分自身で設計を主とした開発ができ、その仕組みを口頭で他者に説明できるようになることをゴールとしています。
+ 
+## 主な機能
+ 
+- **ノベルパート**：主人公「野間」と教育担当の先輩「土井」を中心としたシナリオ。選択肢による知識チェックは行わず、読み進める形式
+- **ミニワーク**：シナリオの合間に挟む体験型の演習（ドラッグ&ドロップ／選択式／自由記述、全33種）
+- **課題提出・認定フロー**：【課題】はGoogleドキュメントで作成し、Discord経由でAdminに提出。Adminが内容を確認し、進捗管理画面から認定する（認定なしでも進行は可能）
+- **Admin／User 2ロール**：同一アプリ内でロール分け。Userはメニュー／ゲーム／ミニワーク／課題画面、Adminはダッシュボード／ユーザ管理／進捗管理画面のみ遷移可能
+## 技術スタック
+ 
+- フロントエンド：React + TypeScript
+- バックエンド／データ：Supabase（DB・認証・ストレージ）
+## セットアップ
+ 
+```bash
+git clone <repository-url>
+cd design-with-noma
+npm install
+ 
+# 環境変数を設定
+cp .env.example .env.local
+# .env.local に SUPABASE_URL, SUPABASE_ANON_KEY を設定
+ 
+# ローカルでSupabaseを使う場合
+supabase start
+ 
+npm run dev
 ```
-
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+ 
+## ディレクトリ構成（案）
+ 
+```
+.
+├── docs/
+│   ├── novel_game_spec.md      # 仕様書
+│   └── ミニワークの集約.md      # 各ミニワークの設問・正解データ原本
+├── src/                         # アプリ本体
+├── supabase/                    # マイグレーション・DB定義
+├── CLAUDE.md                    # 開発時の前提（Claude Code用）
+└── README.md
+```
+ 
+*実際のディレクトリ構成は実装が進み次第、更新してください*
+ 
+## ドキュメント
+ 
+- 仕様書：[`docs/novel_game_spec.md`](docs/novel_game_spec.md)
+- ミニワーク原本：[`docs/ミニワークの集約.md`](docs/ミニワークの集約.md)
+- 開発時の前提条件（Claude Code用）：[`CLAUDE.md`](CLAUDE.md)
+## 現在の実装状況
+ 
+- [x] Supabaseセットアップ（テーブル、RLSポリシー）
+- [x] 認証・ログイン画面
+- [x] メニュー／ゲーム画面
+- [ ] ミニワーク画面
+- [ ] 課題・認定フロー
+- [x] Admin画面（ダッシュボード／ユーザ管理／進捗管理）
+*進捗に合わせて随時更新してください*
+ 
+## 利用範囲
+ 
+社内研修用途での利用を想定した非公開プロジェクトです。
