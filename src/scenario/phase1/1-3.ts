@@ -30,7 +30,7 @@ export const episode1_3: Episode = {
     },
     { speaker: 'noma', text: 'みんながハッピーで、チョベリグで、パラダイスな方法は……。' },
     { speaker: 'noma', text: '……よし！\nぜーんぶまとめて仕様書に盛り込んでやろう！' },
-    { speaker: 'null', text: 'ーー 数時間後' },
+    { speaker: null, text: 'ーー 数時間後' },
     { speaker: 'noma', text: '土井先輩！\nできましたよ、仕様書！' },
     { speaker: 'doi', text: 'そうか。\nじゃあ、見せてもらおうかな。' },
     { speaker: 'noma', text: 'わくわく……。' },
