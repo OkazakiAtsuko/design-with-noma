@@ -1,0 +1,69 @@
+/*
+ * User側画面（ログイン共通／メニュー／ゲーム／ミニワーク／課題）専用のDesign Token。
+ *
+ * :root ではなく .user-root 配下にのみ定義することで、Admin側の画面
+ * （ダッシュボード/ユーザ管理/進捗管理、.admin-root スコープ）や共有コンポーネントの
+ * デフォルト値には一切影響しない。Admin側は既に .admin-root ＋ --admin-* 接頭辞で
+ * 別スコープ・別名前空間になっているため、二重定義や上書きは発生しない。
+ *
+ * このファイルはトークンの定義のみを行う。実際の見た目への適用（背景色・
+ * フォント指定など）はレビュー後、画面ごとに個別に行う。
+ *
+ * correct-tint/incorrect-tint/info-tint/border-strong/text-tertiary はレビュー時の
+ * JSONには無かったが、参考デザイン（同一の出典）のバッジ・フィードバック配色に必要なため、
+ * 原本の:root定義から補った。
+ */
+
+.user-root {
+  /* color */
+  --user-color-primary: #3f8f6e;
+  --user-color-primary-hover: #2f7155;
+  --user-color-primary-tint: #e4f1ea;
+  --user-color-accent: #e08e3e;
+  --user-color-accent-tint: #fbebd9;
+  --user-color-bg: #fbf7ef;
+  --user-color-surface: #ffffff;
+  --user-color-surface-alt: #f3eee0;
+  --user-color-border: #e9e1ce;
+  --user-color-border-strong: #d8cdaf;
+  --user-color-text: #33302a;
+  --user-color-text-secondary: #726b5c;
+  --user-color-text-tertiary: #9a9382;
+  --user-color-correct: #1f9d77;
+  --user-color-correct-tint: #e4f5ee;
+  --user-color-incorrect: #d9713c;
+  --user-color-incorrect-tint: #fbeadc;
+  --user-color-info: #3b84a8;
+  --user-color-info-tint: #e5f1f6;
+
+  /* font */
+  --user-font-family-base: 'M PLUS Rounded 1c', sans-serif;
+  --user-font-size-h1: 26px;
+  --user-font-size-h2: 19px;
+  --user-font-size-body: 15px;
+  --user-font-size-caption: 12.5px;
+  --user-font-weight-regular: 400;
+  --user-font-weight-medium: 500;
+  --user-font-weight-bold: 700;
+  --user-font-weight-heavy: 800;
+
+  /* space */
+  --user-space-xs: 4px;
+  --user-space-sm: 8px;
+  --user-space-md: 16px;
+  --user-space-lg: 24px;
+  --user-space-xl: 32px;
+
+  /* radius */
+  --user-radius-s: 8px;
+  --user-radius-m: 14px;
+  --user-radius-l: 22px;
+  --user-radius-pill: 999px;
+
+  /* shadow */
+  --user-shadow-card: 0 2px 6px rgba(90, 74, 42, 0.08);
+  --user-shadow-dialog: 0 8px 20px rgba(90, 74, 42, 0.12);
+
+  /* accessibility */
+  --user-touch-target-min: 48px;
+}

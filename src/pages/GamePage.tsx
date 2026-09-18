@@ -1,0 +1,208 @@
+import { useEffect, useState } from 'react';
+import { Link, useNavigate, useSearchParams } from 'react-router-dom';
+import { supabase } from '../lib/supabase';
+import { useAuth } from '../lib/useAuth';
+import { Button } from '../user/components/Button';
+import { EPISODES } from '../scenario/registry';
+import type { BackgroundKey, CharacterId, Episode, SceneCharacter, ScenarioLine } from '../scenario/types';
+import { BACKGROUNDS } from '../assets/backgrounds';
+import { CHARACTERS } from '../assets/characters';
+import './GamePage.css';
+
+// 各フェーズの話（学習項目）。lesson_items.item_key（ドット区切り、メニュー画面の
+// 話一覧が参照する）と、シナリオ本体のepisodeId（scenario/registry.ts）の対応表。
+// メニュー画面から `/game?ep=<item_key>` の形で遷移してくる想定。
+const ITEM_KEY_TO_EPISODE_ID: Record<string, string> = {
+  '1.1': '1-1',
+  '1.2': '1-2',
+  '1.3': '1-3',
+  '1.4': '1-4',
+  '1.5': '1-5',
+  '2.1': '2-1',
+  '2.2': '2-2',
+  '2.3': '2-3',
+  '2.4': '2-4',
+  '2.5': '2-5',
+  '2.6': '2-6',
+  '3.1': '3-1',
+  '3.2': '3-2',
+  '3.3': '3-3',
+  '3.4': '3-4',
+  '3.5': '3-5',
+  '4.1': '4-1',
+  '4.2': '4-2',
+  '4.3': '4-3',
+  '4.4': '4-4',
+  '4.5': '4-5',
+  '5.1': '5-1',
+  '5.2': '5-2',
+  '5.3': '5-3',
+  '5.4': '5-4',
+  '5.5': '5-5',
+  '5.6': '5-6',
+};
+const DEFAULT_ITEM_KEY = '1.1';
+
+const CHARACTER_NAMES: Record<CharacterId, string> = {
+  noma: '野間',
+  doi: '土井',
+};
+
+interface ResolvedLine {
+  speaker: CharacterId | null;
+  text: string;
+  background: BackgroundKey;
+  characters: SceneCharacter[];
+}
+
+// background/charactersが省略された行は、直前の行の値を引き継ぐ
+function resolveLines(episode: Episode): ResolvedLine[] {
+  let background: BackgroundKey | undefined;
+  let characters: SceneCharacter[] = [];
+
+  return episode.lines.map((line: ScenarioLine) => {
+    background = line.background ?? background;
+    characters = line.characters ?? characters;
+    if (!background) {
+      throw new Error('シナリオの最初の行には background の指定が必要です');
+    }
+    return { speaker: line.speaker, text: line.text, background, characters };
+  });
+}
+
+export function GamePage() {
+  const navigate = useNavigate();
+  const { session } = useAuth();
+  const [searchParams] = useSearchParams();
+
+  const requestedItemKey = searchParams.get('ep');
+  const itemKey =
+    requestedItemKey && ITEM_KEY_TO_EPISODE_ID[requestedItemKey] ? requestedItemKey : DEFAULT_ITEM_KEY;
+  const episodeId = ITEM_KEY_TO_EPISODE_ID[itemKey];
+
+  const [lessonItemId, setLessonItemId] = useState<string | null>(null);
+  const [loading, setLoading] = useState(true);
+  const [entryIndex, setEntryIndex] = useState(0);
+
+  useEffect(() => {
+    if (!session) return;
+    setLoading(true);
+
+    async function loadProgress() {
+      const { data: lessonItem } = await supabase
+        .from('lesson_items')
+        .select('id')
+        .eq('item_key', itemKey)
+        .maybeSingle();
+
+      if (!lessonItem) {
+        setLoading(false);
+        return;
+      }
+      setLessonItemId(lessonItem.id);
+
+      const { data: progress } = await supabase
+        .from('progress')
+        .select('status, answer_data')
+        .eq('user_id', session!.user.id)
+        .eq('lesson_item_id', lessonItem.id)
+        .maybeSingle();
+
+      // 「見直す」（completed）は最初から、「つづきから」（in_progress）は続きから再生する
+      if (progress?.status === 'in_progress') {
+        const cursor = progress.answer_data as { entryIndex: number } | null;
+        setEntryIndex(cursor?.entryIndex ?? 0);
+      } else {
+        setEntryIndex(0);
+      }
+      setLoading(false);
+    }
+
+    void loadProgress();
+  }, [session, itemKey]);
+
+  async function saveProgress(nextEntryIndex: number | null, status: 'in_progress' | 'completed') {
+    if (!session || !lessonItemId) return;
+    await supabase.from('progress').upsert(
+      {
+        user_id: session.user.id,
+        lesson_item_id: lessonItemId,
+        status,
+        answer_data: nextEntryIndex !== null ? { entryIndex: nextEntryIndex } : null,
+        ...(status === 'completed' ? { completed_at: new Date().toISOString() } : {}),
+      },
+      { onConflict: 'user_id,lesson_item_id' },
+    );
+  }
+
+  if (loading) {
+    return (
+      <div>
+        <p>読み込み中...</p>
+      </div>
+    );
+  }
+
+  const episode = EPISODES[episodeId];
+  const lines = resolveLines(episode);
+  const line = lines[entryIndex];
+  const isLastLine = entryIndex >= lines.length - 1;
+
+  function handleNextLine() {
+    if (isLastLine) {
+      void saveProgress(null, 'completed');
+      navigate('/menu');
+      return;
+    }
+    const next = entryIndex + 1;
+    void saveProgress(next, 'in_progress');
+    setEntryIndex(next);
+  }
+
+  return (
+    <div>
+      <div className="game-screen-bleed">
+        <div className="game-screen">
+          <div
+            className="game-screen__background"
+            style={{ backgroundImage: `url(${BACKGROUNDS[line.background]})` }}
+          />
+
+          <div className="game-screen__stage">
+            {line.characters.map((character) => {
+              const dimmed = line.speaker !== null && line.speaker !== character.id;
+              return (
+                <div
+                  key={character.id}
+                  className={`game-screen__character game-screen__character--${character.position}${dimmed ? ' game-screen__character--dimmed' : ''}`}
+                >
+                  <img src={CHARACTERS[character.id].default} alt={CHARACTER_NAMES[character.id]} />
+                </div>
+              );
+            })}
+          </div>
+
+          <div className="game-screen__message">
+            <div className="game-screen__message-name">
+              {line.speaker ? CHARACTER_NAMES[line.speaker] : ''}
+            </div>
+            <div className="game-screen__message-text">{line.text}</div>
+            <Button
+              className="game-screen__next-btn"
+              variant={isLastLine ? 'accent' : 'primary'}
+              onClick={handleNextLine}
+            >
+              {isLastLine ? 'メニューにもどる' : 'つぎへ'}
+            </Button>
+          </div>
+        </div>
+      </div>
+
+      <div className="user-actions">
+        <Link to="/menu" className="user-btn user-btn--secondary">
+          もどる
+        </Link>
+      </div>
+    </div>
+  );
+}

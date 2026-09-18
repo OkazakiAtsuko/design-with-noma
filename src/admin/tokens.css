@@ -1,0 +1,68 @@
+/*
+ * Admin画面専用のDesign Token。
+ *
+ * :root ではなく .admin-root 配下にのみ定義することで、User側の画面
+ * （メニュー/ゲーム/ミニワーク/課題）やログイン画面、共有コンポーネントの
+ * デフォルト値には一切影響しない。
+ *
+ * このファイルはトークンの定義のみを行う。実際の見た目への適用（背景色・
+ * フォント指定など）はレビュー後、画面ごとに個別に行う。
+ *
+ * success-tint/warning-tint/danger-tint はレビュー時のJSONには無かったが、
+ * 参考デザイン（同一の出典）のバッジ配色に必要なため、原本の:root定義から補った。
+ */
+
+.admin-root {
+  /* color */
+  --admin-color-primary: #3b6ea5;
+  --admin-color-primary-hover: #2c5480;
+  --admin-color-primary-tint: #eaf1f8;
+  --admin-color-bg: #f7f8fa;
+  --admin-color-surface: #ffffff;
+  --admin-color-surface-alt: #eef1f5;
+  --admin-color-border: #e1e6ed;
+  --admin-color-border-strong: #c7d0dc;
+  --admin-color-text: #1f2937;
+  --admin-color-text-secondary: #5b6472;
+  --admin-color-text-tertiary: #8b93a1;
+  --admin-color-success: #1f9d64;
+  --admin-color-success-tint: #e7f7ef;
+  --admin-color-warning: #b9770e;
+  --admin-color-warning-tint: #fbf3e4;
+  --admin-color-danger: #c0392b;
+  --admin-color-danger-tint: #fbeae8;
+
+  /* font */
+  --admin-font-family-base: 'Noto Sans JP', sans-serif;
+  --admin-font-family-mono: 'JetBrains Mono', monospace;
+  --admin-font-size-h1: 28px;
+  --admin-font-size-h2: 20px;
+  --admin-font-size-body: 14px;
+  --admin-font-size-caption: 12px;
+  --admin-font-weight-regular: 400;
+  --admin-font-weight-medium: 500;
+  --admin-font-weight-bold: 700;
+
+  /* space */
+  --admin-space-xs: 4px;
+  --admin-space-sm: 8px;
+  --admin-space-md: 16px;
+  --admin-space-lg: 24px;
+  --admin-space-xl: 32px;
+  --admin-space-2xl: 48px;
+
+  /* radius */
+  --admin-radius-s: 4px;
+  --admin-radius-m: 8px;
+  --admin-radius-l: 14px;
+
+  /* shadow */
+  --admin-shadow-row-hover: 0 1px 2px rgba(31, 41, 55, 0.06);
+  --admin-shadow-modal: 0 4px 12px rgba(31, 41, 55, 0.1);
+  --admin-shadow-dropdown: 0 12px 32px rgba(31, 41, 55, 0.16);
+
+  /* layout */
+  --admin-layout-sidebar-width: 190px;
+  --admin-layout-header-height: 48px;
+  --admin-layout-content-max-width: 1120px;
+}

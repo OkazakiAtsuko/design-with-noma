@@ -1,0 +1,119 @@
+/*
+ * ゲーム画面（ノベルパート）専用のスタイル。GamePageからのみ読み込むため、
+ * 他画面（DialogueBox等の共通コンポーネントを含む）には影響しない。
+ */
+
+/*
+ * 親（.user-shell__content）は全画面共通で max-width が制限されている（現在560px）が、
+ * ゲーム画面は960pxまで広げたいため、ビューポート幅いっぱいに
+ * 一度はみ出させてから、内側で960px幅に中央寄せする。
+ */
+.game-screen-bleed {
+  width: 100vw;
+  position: relative;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.game-screen {
+  position: relative;
+  width: 100%;
+  max-width: 960px;
+  margin: 0 auto var(--user-space-lg);
+  height: 70vh;
+  max-height: 640px;
+  min-height: 420px;
+  overflow: hidden;
+  border-radius: var(--user-radius-l);
+  background: #000;
+  box-shadow: var(--user-shadow-dialog);
+}
+
+.game-screen__background {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center;
+}
+
+/* キャラクターの立ち位置は画面下35%のメッセージウィンドウの上まで */
+.game-screen__stage {
+  position: absolute;
+  inset: 0;
+  bottom: 35%;
+}
+
+.game-screen__character {
+  position: absolute;
+  bottom: -40%; /* 立ち絵をやや下げて表示する（メッセージウィンドウの裏に一部隠れる） */
+  height: 150%;
+}
+
+.game-screen__character--left {
+  left: 4%;
+}
+
+.game-screen__character--center {
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.game-screen__character--right {
+  right: 4%;
+}
+
+.game-screen__character img {
+  display: block;
+  height: 100%;
+  width: auto;
+  object-fit: contain;
+  filter: brightness(100%);
+  transition: filter 250ms ease;
+}
+
+.game-screen__character--dimmed img {
+  filter: brightness(75%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .game-screen__character img {
+    transition: none;
+  }
+}
+
+/* 画面下35%固定のメッセージウィンドウ（下端は固定のまま、上方向に拡大） */
+.game-screen__message {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 35%;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: var(--user-space-sm) var(--user-space-md);
+  background: rgba(20, 16, 8, 0.82);
+  color: #fff;
+}
+
+.game-screen__message-name {
+  flex-shrink: 0;
+  font-size: var(--user-font-size-caption);
+  font-weight: var(--user-font-weight-bold);
+  color: var(--user-color-accent-tint);
+}
+
+.game-screen__message-text {
+  flex: 1;
+  overflow-y: auto;
+  font-size: var(--user-font-size-body);
+  line-height: 1.5;
+}
+
+.game-screen__next-btn {
+  align-self: flex-end;
+  flex-shrink: 0;
+  min-height: 36px;
+  padding: 6px 18px;
+}
