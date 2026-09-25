@@ -5,11 +5,18 @@ import { useAuth } from '../lib/useAuth';
 import { Button } from '../user/components/Button';
 import './AssignmentPage.css';
 
+interface AssignmentGuideContent {
+  lead?: string;
+  steps?: string[];
+  buttonLabel?: string;
+  url?: string;
+}
+
 interface LessonItemRow {
   id: string;
   title: string;
   phase: { name: string } | null;
-  content: { template_doc_url?: string } | null;
+  content: { brief?: string; guide?: AssignmentGuideContent } | null;
 }
 
 interface AssignmentRecord {
@@ -18,11 +25,19 @@ interface AssignmentRecord {
   certification_status: 'not_certified' | 'certified';
 }
 
+interface AssignmentGuide {
+  lead: string;
+  steps: string[];
+  buttonLabel: string;
+  url: string | null;
+}
+
 interface AssignmentViewModel {
   lessonItemId: string;
   title: string;
   phaseName: string;
-  templateDocUrl: string | null;
+  brief: string | null;
+  guide: AssignmentGuide | null;
   googleDocUrl: string;
   submittedAt: string | null;
   certificationStatus: 'not_certified' | 'certified';
@@ -72,11 +87,23 @@ export function AssignmentPage() {
 
     const record = recordRes.data as unknown as AssignmentRecord | null;
 
+    const guideContent = item.content?.guide;
+    const hasGuide = Boolean(guideContent?.lead || guideContent?.steps?.length);
+    const guide: AssignmentGuide | null = hasGuide
+      ? {
+          lead: guideContent?.lead ?? '',
+          steps: guideContent?.steps ?? [],
+          buttonLabel: guideContent?.buttonLabel ?? '開く',
+          url: guideContent?.url ?? null,
+        }
+      : null;
+
     setAssignment({
       lessonItemId: item.id,
       title: item.title,
       phaseName: item.phase?.name ?? '',
-      templateDocUrl: item.content?.template_doc_url ?? null,
+      brief: item.content?.brief ?? null,
+      guide,
       googleDocUrl: record?.google_doc_url ?? '',
       submittedAt: record?.submitted_at ?? null,
       certificationStatus: record?.certification_status ?? 'not_certified',
@@ -121,7 +148,7 @@ export function AssignmentPage() {
       {assignment && (
         <>
           <p className="user-info-box">
-            課題はGoogleドキュメントで作成し、完成したらDiscordでAdminに送付してください。
+            課題に取り組んだら、その成果物のリンクをDiscordでAdminに送付してください。
             送付が終わったら、下のリンク欄に記録して「送付済みにする」を押しておくと、自分の提出状況を確認できます（認定の判断はAdminが行います）。
           </p>
 
@@ -146,37 +173,44 @@ export function AssignmentPage() {
               )}
             </div>
 
-            {assignment.templateDocUrl && (
-              <div className="user-assignment-template">
-                <p className="user-assignment-template__lead">
-                  下のボタンからテンプレートドキュメントを開き、自分のGoogleドライブにコピーしてから課題に取り組んでください。
-                </p>
-                <ol className="user-assignment-template__steps">
-                  <li>下の「テンプレートドキュメントを開く」ボタンを押す</li>
-                  <li>
-                    ドキュメントのメニューから「ファイル」→「コピーを作成」を選び、自分のGoogleドライブにコピーする（コピーしないと編集できません）
-                  </li>
-                  <li>コピーしたドキュメントで、課題に取り組む</li>
-                  <li>完成したら、そのドキュメントの共有リンクをコピーし、Discordで講師（Admin）に送付する</li>
-                  <li>送付が終わったら、下のリンク欄にそのURLを貼り付けて「送付済みにする」を押す</li>
-                </ol>
-                <a
-                  href={assignment.templateDocUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="user-btn user-btn--secondary"
-                >
-                  テンプレートドキュメントを開く
-                </a>
+            {assignment.brief && (
+              <div className="user-assignment-brief">
+                <p className="user-assignment-brief__label">お題</p>
+                <p className="user-assignment-brief__text">{assignment.brief}</p>
+              </div>
+            )}
+
+            {assignment.guide && (
+              <div className="user-assignment-guide">
+                {assignment.guide.lead && (
+                  <p className="user-assignment-guide__lead">{assignment.guide.lead}</p>
+                )}
+                {assignment.guide.steps.length > 0 && (
+                  <ol className="user-assignment-guide__steps">
+                    {assignment.guide.steps.map((step) => (
+                      <li key={step}>{step}</li>
+                    ))}
+                  </ol>
+                )}
+                {assignment.guide.url && (
+                  <a
+                    href={assignment.guide.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="user-btn user-btn--secondary"
+                  >
+                    {assignment.guide.buttonLabel}
+                  </a>
+                )}
               </div>
             )}
 
             <div className="user-field">
-              <label htmlFor="doc-url">Googleドキュメントのリンク（任意）</label>
+              <label htmlFor="doc-url">提出物のリンク（任意）</label>
               <input
                 id="doc-url"
                 type="url"
-                placeholder="https://docs.google.com/..."
+                placeholder="https://..."
                 value={assignment.googleDocUrl}
                 onChange={(event) => handleUrlChange(event.target.value)}
               />
