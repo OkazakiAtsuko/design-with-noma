@@ -3,11 +3,13 @@ import { Link, useParams } from 'react-router-dom';
 import { supabase } from '../lib/supabase';
 import { useAuth } from '../lib/useAuth';
 import { Button } from '../user/components/Button';
+import './AssignmentPage.css';
 
 interface LessonItemRow {
   id: string;
   title: string;
   phase: { name: string } | null;
+  content: { template_doc_url?: string } | null;
 }
 
 interface AssignmentRecord {
@@ -20,6 +22,7 @@ interface AssignmentViewModel {
   lessonItemId: string;
   title: string;
   phaseName: string;
+  templateDocUrl: string | null;
   googleDocUrl: string;
   submittedAt: string | null;
   certificationStatus: 'not_certified' | 'certified';
@@ -39,7 +42,7 @@ export function AssignmentPage() {
 
     const itemRes = await supabase
       .from('lesson_items')
-      .select('id, title, phase:phases(name)')
+      .select('id, title, phase:phases(name), content')
       .eq('item_key', itemKey)
       .eq('is_assignment', true)
       .maybeSingle();
@@ -73,6 +76,7 @@ export function AssignmentPage() {
       lessonItemId: item.id,
       title: item.title,
       phaseName: item.phase?.name ?? '',
+      templateDocUrl: item.content?.template_doc_url ?? null,
       googleDocUrl: record?.google_doc_url ?? '',
       submittedAt: record?.submitted_at ?? null,
       certificationStatus: record?.certification_status ?? 'not_certified',
@@ -141,6 +145,31 @@ export function AssignmentPage() {
                 <span className="user-status-badge user-status-badge--none">未認定</span>
               )}
             </div>
+
+            {assignment.templateDocUrl && (
+              <div className="user-assignment-template">
+                <p className="user-assignment-template__lead">
+                  下のボタンからテンプレートドキュメントを開き、自分のGoogleドライブにコピーしてから課題に取り組んでください。
+                </p>
+                <ol className="user-assignment-template__steps">
+                  <li>下の「テンプレートドキュメントを開く」ボタンを押す</li>
+                  <li>
+                    ドキュメントのメニューから「ファイル」→「コピーを作成」を選び、自分のGoogleドライブにコピーする（コピーしないと編集できません）
+                  </li>
+                  <li>コピーしたドキュメントで、課題に取り組む</li>
+                  <li>完成したら、そのドキュメントの共有リンクをコピーし、Discordで講師（Admin）に送付する</li>
+                  <li>送付が終わったら、下のリンク欄にそのURLを貼り付けて「送付済みにする」を押す</li>
+                </ol>
+                <a
+                  href={assignment.templateDocUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="user-btn user-btn--secondary"
+                >
+                  テンプレートドキュメントを開く
+                </a>
+              </div>
+            )}
 
             <div className="user-field">
               <label htmlFor="doc-url">Googleドキュメントのリンク（任意）</label>
