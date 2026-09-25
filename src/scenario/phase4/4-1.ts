@@ -24,7 +24,11 @@ export const episode4_1: Episode = {
     },
     { speaker: 'noma', text: '作ったものを疑うんっすか？\n自分で作ったのに？' },
     { speaker: 'doi', text: 'そう、自分で作ったものほど、危ないんだ。\n試しに、社屋のエレベーターに乗ってみようか。' },
-    { speaker: null, text: '…\n……\n………' },
+    {
+      speaker: null,
+      background: 'erebe-ta',
+      text: '…\n……\n………',
+    },
     { speaker: 'noma', text: 'あれ、\nこの表示、『定員10匹』ってなってますね。' },
     { speaker: 'doi', text: 'そうだな。\nじゃあ、他のモルモット社員たちと一緒に乗ってみよう。' },
     { speaker: null, text: '…\n……\n………' },

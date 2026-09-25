@@ -1,4 +1,4 @@
-export type CharacterId = 'noma' | 'doi';
+export type CharacterId = 'noma' | 'doi' | 'joshi' | 'genba'; // 立ち絵の画像ファイル名と一致させること
 
 export type CharacterPosition = 'left' | 'center' | 'right';
 
@@ -9,7 +9,7 @@ export interface SceneCharacter {
   // 表情差分は今回スコープ外。将来 expression?: string を追加できるよう予約。
 }
 
-export type BackgroundKey = 'office_asa' | 'office_yu' | 'erebe-ta';
+export type BackgroundKey = 'office_asa' | 'erebe-ta';
 
 // シナリオ1行分（1メッセージ）
 export interface ScenarioLine {

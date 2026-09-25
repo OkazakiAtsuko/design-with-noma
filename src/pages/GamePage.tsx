@@ -60,6 +60,9 @@ const DEFAULT_ITEM_KEY = '1.1';
 const CHARACTER_NAMES: Record<CharacterId, string> = {
   noma: '野間',
   doi: '土井',
+  joshi: '上司',
+  genba: '現場作業員',
+  keiri: '経理',
 };
 
 interface ResolvedLine {
