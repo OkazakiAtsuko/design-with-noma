@@ -5,7 +5,7 @@ import type { Episode } from '../types';
 export const episode3_3: Episode = {
   id: '3-3',
   phase: 3,
-  title: '画面、機能、データの設計をしてみよう',
+  title: '3つを、同時に見る',
   lines: [
     {
       speaker: null,

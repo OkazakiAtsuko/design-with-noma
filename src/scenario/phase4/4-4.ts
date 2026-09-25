@@ -6,7 +6,7 @@ import type { Episode } from '../types';
 export const episode4_4: Episode = {
   id: '4-4',
   phase: 4,
-  title: 'バグの報告のしかた',
+  title: 'バグを探して報告してみよう',
   lines: [
     {
       speaker: 'doi',

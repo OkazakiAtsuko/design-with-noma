@@ -5,7 +5,7 @@ import type { Episode } from '../types';
 export const episode2_5: Episode = {
   id: '2-5',
   phase: 2,
-  title: '無限ループの恐怖',
+  title: '終わらない世界へようこそ',
   lines: [
     {
       speaker: 'noma',

@@ -5,7 +5,7 @@ import type { Episode } from '../types';
 export const episode4_1: Episode = {
   id: '4-1',
   phase: 4,
-  title: '「動く」と「正しい」は違うと気づく',
+  title: '動いた！……けど、それで合ってる？',
   lines: [
     {
       speaker: null,

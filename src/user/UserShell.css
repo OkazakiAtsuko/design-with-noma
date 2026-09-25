@@ -32,7 +32,7 @@
 }
 
 .user-shell__content {
-  max-width: 560px;
+  max-width: 700px;
   margin: 0 auto;
   padding: var(--user-space-lg) var(--user-space-md);
   box-sizing: border-box;

@@ -5,7 +5,7 @@ import type { Episode } from '../types';
 export const episode3_5: Episode = {
   id: '3-5',
   phase: 3,
-  title: '技術的負債',
+  title: '「あとで直す」の、あとが来ない',
   lines: [
     {
       speaker: 'noma',

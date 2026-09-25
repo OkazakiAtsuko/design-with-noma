@@ -5,7 +5,7 @@ import type { Episode } from '../types';
 export const episode4_2: Episode = {
   id: '4-2',
   phase: 4,
-  title: '正常系だけでは足りないと気づく',
+  title: 'それ、ハッピーエンドしか見てないですよね？',
   lines: [
     {
       speaker: 'doi',

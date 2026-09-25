@@ -5,7 +5,7 @@ import type { Episode } from '../types';
 export const episode2_4: Episode = {
   id: '2-4',
   phase: 2,
-  title: '分岐、ループの大切さを学ぼう',
+  title: '同じことを100回書きますか？',
   lines: [
     {
       speaker: null,

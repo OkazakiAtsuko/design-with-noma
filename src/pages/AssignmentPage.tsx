@@ -1,22 +1,22 @@
 import { useCallback, useEffect, useState } from 'react';
+import { Link, useParams } from 'react-router-dom';
 import { supabase } from '../lib/supabase';
 import { useAuth } from '../lib/useAuth';
 import { Button } from '../user/components/Button';
 
-interface AssignmentItem {
+interface LessonItemRow {
   id: string;
   title: string;
   phase: { name: string } | null;
 }
 
 interface AssignmentRecord {
-  lesson_item_id: string;
   google_doc_url: string | null;
   submitted_at: string | null;
   certification_status: 'not_certified' | 'certified';
 }
 
-interface AssignmentCard {
+interface AssignmentViewModel {
   lessonItemId: string;
   title: string;
   phaseName: string;
@@ -25,80 +25,84 @@ interface AssignmentCard {
   certificationStatus: 'not_certified' | 'certified';
 }
 
+// 課題は章（フェーズ）ごとに独立したページ。/assignment/:itemKey のitemKeyで
+// 対象の課題（lesson_items.is_assignment=true の1行）を特定する。
 export function AssignmentPage() {
+  const { itemKey } = useParams<{ itemKey: string }>();
   const { session } = useAuth();
-  const [cards, setCards] = useState<AssignmentCard[] | null>(null);
+  const [assignment, setAssignment] = useState<AssignmentViewModel | null | undefined>(undefined);
   const [loadError, setLoadError] = useState<string | null>(null);
-  const [savingId, setSavingId] = useState<string | null>(null);
+  const [saving, setSaving] = useState(false);
 
   const load = useCallback(async () => {
-    if (!session) return;
+    if (!session || !itemKey) return;
 
-    const [itemsRes, recordsRes] = await Promise.all([
-      supabase
-        .from('lesson_items')
-        .select('id, title, phase:phases(name)')
-        .eq('is_assignment', true),
-      supabase
-        .from('assignments')
-        .select('lesson_item_id, google_doc_url, submitted_at, certification_status')
-        .eq('user_id', session.user.id),
-    ]);
+    const itemRes = await supabase
+      .from('lesson_items')
+      .select('id, title, phase:phases(name)')
+      .eq('item_key', itemKey)
+      .eq('is_assignment', true)
+      .maybeSingle();
 
-    if (itemsRes.error || recordsRes.error) {
+    if (itemRes.error) {
       setLoadError('課題の取得に失敗しました。');
       return;
     }
 
-    const items = itemsRes.data as unknown as AssignmentItem[];
-    const records = recordsRes.data as unknown as AssignmentRecord[];
-    const recordByItemId = new Map(records.map((record) => [record.lesson_item_id, record]));
+    const item = itemRes.data as unknown as LessonItemRow | null;
+    if (!item) {
+      setAssignment(null);
+      return;
+    }
 
-    setCards(
-      items.map((item) => {
-        const record = recordByItemId.get(item.id);
-        return {
-          lessonItemId: item.id,
-          title: item.title,
-          phaseName: item.phase?.name ?? '',
-          googleDocUrl: record?.google_doc_url ?? '',
-          submittedAt: record?.submitted_at ?? null,
-          certificationStatus: record?.certification_status ?? 'not_certified',
-        };
-      }),
-    );
-  }, [session]);
+    const recordRes = await supabase
+      .from('assignments')
+      .select('google_doc_url, submitted_at, certification_status')
+      .eq('user_id', session.user.id)
+      .eq('lesson_item_id', item.id)
+      .maybeSingle();
+
+    if (recordRes.error) {
+      setLoadError('課題の取得に失敗しました。');
+      return;
+    }
+
+    const record = recordRes.data as unknown as AssignmentRecord | null;
+
+    setAssignment({
+      lessonItemId: item.id,
+      title: item.title,
+      phaseName: item.phase?.name ?? '',
+      googleDocUrl: record?.google_doc_url ?? '',
+      submittedAt: record?.submitted_at ?? null,
+      certificationStatus: record?.certification_status ?? 'not_certified',
+    });
+  }, [session, itemKey]);
 
   useEffect(() => {
     void load();
   }, [load]);
 
-  function handleUrlChange(lessonItemId: string, url: string) {
-    setCards((current) =>
-      current
-        ? current.map((card) =>
-            card.lessonItemId === lessonItemId ? { ...card, googleDocUrl: url } : card,
-          )
-        : current,
-    );
+  function handleUrlChange(url: string) {
+    setAssignment((current) => (current ? { ...current, googleDocUrl: url } : current));
   }
 
-  async function handleSubmit(card: AssignmentCard) {
-    if (!session) return;
-    setSavingId(card.lessonItemId);
+  async function handleSubmit() {
+    if (!session || !assignment) return;
+    setSaving(true);
 
     await supabase.from('assignments').upsert(
       {
         user_id: session.user.id,
-        lesson_item_id: card.lessonItemId,
-        google_doc_url: card.googleDocUrl || null,
+        lesson_item_id: assignment.lessonItemId,
+        google_doc_url: assignment.googleDocUrl || null,
         submitted_at: new Date().toISOString(),
         review_status: 'submitted',
       },
       { onConflict: 'user_id,lesson_item_id' },
     );
 
-    setSavingId(null);
+    setSaving(false);
     await load();
   }
 
@@ -106,64 +110,61 @@ export function AssignmentPage() {
     <div>
       <h1>課題</h1>
 
-      <p className="user-info-box">
-        課題はGoogleドキュメントで作成し、完成したらDiscordでAdminに送付してください。
-        送付が終わったら、下のリンク欄に記録して「送付済みにする」を押しておくと、自分の提出状況を確認できます（認定の判断はAdminが行います）。
-      </p>
-
       {loadError && <p role="alert">{loadError}</p>}
-      {!loadError && cards === null && <p>読み込み中...</p>}
-      {!loadError && cards !== null && cards.length === 0 && (
-        <p>現在、提出可能な課題はありません。</p>
+      {!loadError && assignment === undefined && <p>読み込み中...</p>}
+      {!loadError && assignment === null && <p>指定された課題が見つかりませんでした。</p>}
+
+      {assignment && (
+        <>
+          <p className="user-info-box">
+            課題はGoogleドキュメントで作成し、完成したらDiscordでAdminに送付してください。
+            送付が終わったら、下のリンク欄に記録して「送付済みにする」を押しておくと、自分の提出状況を確認できます（認定の判断はAdminが行います）。
+          </p>
+
+          <div className="user-assignment-card">
+            <div className="user-assignment-card__phase">{assignment.phaseName}</div>
+            <h2>{assignment.title}</h2>
+
+            <div className="user-assignment-card__badges">
+              {assignment.submittedAt ? (
+                <span className="user-status-badge user-status-badge--done">
+                  <span aria-hidden="true">〇</span> 提出済み
+                </span>
+              ) : (
+                <span className="user-status-badge user-status-badge--none">未提出</span>
+              )}
+              {assignment.certificationStatus === 'certified' ? (
+                <span className="user-status-badge user-status-badge--done">
+                  <span aria-hidden="true">〇</span> 認定済み
+                </span>
+              ) : (
+                <span className="user-status-badge user-status-badge--none">未認定</span>
+              )}
+            </div>
+
+            <div className="user-field">
+              <label htmlFor="doc-url">Googleドキュメントのリンク（任意）</label>
+              <input
+                id="doc-url"
+                type="url"
+                placeholder="https://docs.google.com/..."
+                value={assignment.googleDocUrl}
+                onChange={(event) => handleUrlChange(event.target.value)}
+              />
+            </div>
+
+            <Button onClick={() => void handleSubmit()} disabled={saving}>
+              {saving ? '送信中...' : assignment.submittedAt ? '送付情報を更新する' : 'Discordに送付済みにする'}
+            </Button>
+          </div>
+        </>
       )}
 
-      {cards?.map((card) => (
-        <div key={card.lessonItemId} className="user-assignment-card">
-          <div className="user-assignment-card__phase">{card.phaseName}</div>
-          <h2>{card.title}</h2>
-
-          <div className="user-assignment-card__badges">
-            {card.submittedAt ? (
-              <span className="user-status-badge user-status-badge--done">
-                <span aria-hidden="true">〇</span> 提出済み
-              </span>
-            ) : (
-              <span className="user-status-badge user-status-badge--none">未提出</span>
-            )}
-            {card.certificationStatus === 'certified' ? (
-              <span className="user-status-badge user-status-badge--done">
-                <span aria-hidden="true">〇</span> 認定済み
-              </span>
-            ) : (
-              <span className="user-status-badge user-status-badge--none">未認定</span>
-            )}
-          </div>
-
-          <div className="user-field">
-            <label htmlFor={`doc-url-${card.lessonItemId}`}>
-              Googleドキュメントのリンク（任意）
-            </label>
-            <input
-              id={`doc-url-${card.lessonItemId}`}
-              type="url"
-              placeholder="https://docs.google.com/..."
-              value={card.googleDocUrl}
-              onChange={(event) => handleUrlChange(card.lessonItemId, event.target.value)}
-            />
-          </div>
-
-          <Button
-            onClick={() => void handleSubmit(card)}
-            disabled={savingId === card.lessonItemId}
-          >
-            {savingId === card.lessonItemId
-              ? '送信中...'
-              : card.submittedAt
-                ? '送付情報を更新する'
-                : 'Discordに送付済みにする'}
-          </Button>
-        </div>
-      ))}
+      <div className="user-actions">
+        <Link to="/menu" className="user-btn user-btn--secondary">
+          もどる
+        </Link>
+      </div>
     </div>
   );
 }

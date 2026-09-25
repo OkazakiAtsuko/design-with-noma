@@ -11,7 +11,7 @@ export interface PhaseAccordionData {
   completed: number;
   total: number;
   episodes: EpisodeViewModel[];
-  assignment: { title: string; locked: boolean } | null;
+  assignment: { itemKey: string; title: string; locked: boolean } | null;
 }
 
 interface PhaseAccordionItemProps {
@@ -76,7 +76,11 @@ export function PhaseAccordionItem({ phase, defaultOpen, onPlayEpisode }: PhaseA
             <EpisodeList episodes={phase.episodes} onPlayEpisode={onPlayEpisode} />
           )}
           {phase.assignment && (
-            <AssignmentCard title={phase.assignment.title} locked={phase.assignment.locked} />
+            <AssignmentCard
+              itemKey={phase.assignment.itemKey}
+              title={phase.assignment.title}
+              locked={phase.assignment.locked}
+            />
           )}
         </div>
       )}

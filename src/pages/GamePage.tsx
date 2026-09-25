@@ -54,6 +54,7 @@ const ITEM_KEY_TO_EPISODE_ID: Record<string, string> = {
   '5.4': '5-4',
   '5.5': '5-5',
   '5.6': '5-6',
+  '6.1': '6-1',
 };
 const DEFAULT_ITEM_KEY = '1.1';
 

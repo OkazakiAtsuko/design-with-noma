@@ -5,7 +5,7 @@ import type { Episode } from '../types';
 export const episode3_2: Episode = {
   id: '3-2',
   phase: 3,
-  title: 'データの整理棚を作ろう',
+  title: '情報は、どこに"住まわせる"か',
   lines: [
     {
       speaker: null,

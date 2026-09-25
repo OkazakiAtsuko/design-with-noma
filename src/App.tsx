@@ -75,7 +75,7 @@ export function App() {
                 <Route path="/menu" element={<MenuPage />} />
                 <Route path="/game" element={<GamePage />} />
                 <Route path="/mini-work" element={<MiniWorkPage />} />
-                <Route path="/assignment" element={<AssignmentPage />} />
+                <Route path="/assignment/:itemKey" element={<AssignmentPage />} />
               </Route>
             </Route>
           </Route>

@@ -5,7 +5,7 @@ import type { Episode } from '../types';
 export const episode2_2: Episode = {
   id: '2-2',
   phase: 2,
-  title: '順次・分岐をフローチャートで書いてみよう',
+  title: 'フローチャートとかいう処理の地図',
   lines: [
     {
       speaker: null,

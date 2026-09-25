@@ -6,7 +6,7 @@ import type { Episode } from '../types';
 export const episode5_6: Episode = {
   id: '5-6',
   phase: 5,
-  title: 'スコープクリープ',
+  title: '「ついでに」の積み重ね',
   lines: [
     {
       speaker: null,

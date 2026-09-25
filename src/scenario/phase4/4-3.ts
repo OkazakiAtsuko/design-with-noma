@@ -5,7 +5,7 @@ import type { Episode } from '../types';
 export const episode4_3: Episode = {
   id: '4-3',
   phase: 4,
-  title: '境界値・異常系を洗い出す',
+  title: '"ちょうど"を狙って撃て',
   lines: [
     {
       speaker: 'doi',

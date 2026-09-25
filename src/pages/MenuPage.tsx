@@ -83,7 +83,7 @@ function buildPhaseAccordionData(
       total: phaseEpisodes.length,
       episodes,
       assignment: assignmentItem
-        ? { title: assignmentItem.title, locked: !isComplete }
+        ? { itemKey: assignmentItem.item_key, title: assignmentItem.title, locked: !isComplete }
         : null,
     };
   });

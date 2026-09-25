@@ -5,7 +5,7 @@ import type { Episode } from '../types';
 export const episode2_1: Episode = {
   id: '2-1',
   phase: 2,
-  title: '手段を言語化する難しさに気づく',
+  title: '「伝えたつもり」に気をつけろ',
   lines: [
     {
       speaker: null,

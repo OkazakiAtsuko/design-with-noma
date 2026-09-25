@@ -5,7 +5,7 @@ import type { Episode } from '../types';
 export const episode5_1: Episode = {
   id: '5-1',
   phase: 5,
-  title: '見積もりはなぜ外れるのか',
+  title: '「3日で終わります」は、どこから来た数字？',
   lines: [
     {
       speaker: null,

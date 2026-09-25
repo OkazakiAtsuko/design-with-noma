@@ -26,6 +26,7 @@ import { episode5_3 } from './phase5/5-3';
 import { episode5_4 } from './phase5/5-4';
 import { episode5_5 } from './phase5/5-5';
 import { episode5_6 } from './phase5/5-6';
+import { episode6_1 } from './phase6/6-1';
 
 export const EPISODES: Record<string, Episode> = {
   '1-1': episode1_1,
@@ -55,4 +56,5 @@ export const EPISODES: Record<string, Episode> = {
   '5-4': episode5_4,
   '5-5': episode5_5,
   '5-6': episode5_6,
+  '6-1': episode6_1,
 };

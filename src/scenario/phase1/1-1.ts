@@ -5,7 +5,7 @@ import type { Episode } from '../types';
 export const episode1_1: Episode = {
   id: '1-1',
   phase: 1,
-  title: '曖昧な言葉を疑う訓練',
+  title: 'ノマド株式会社の野間くんの場合',
   lines: [
     {
       speaker: null,

@@ -5,7 +5,7 @@ import type { Episode } from '../types';
 export const episode3_4: Episode = {
   id: '3-4',
   phase: 3,
-  title: '「作りやすさ」と「使いやすさ」のトレードオフを知ろう',
+  title: '正解のない設計判断',
   lines: [
     {
       speaker: null,
