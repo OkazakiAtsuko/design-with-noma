@@ -95,6 +95,11 @@
   padding: var(--user-space-sm) var(--user-space-md);
   background: rgba(20, 16, 8, 0.82);
   color: #fff;
+
+  /* 本文の文字サイズ3段階。「中」は変更前の本文サイズ(17px)相当を基準にする */
+  --game-text-size-m: 1.0625rem;
+  --game-text-size-s: calc(var(--game-text-size-m) * 0.85);
+  --game-text-size-l: calc(var(--game-text-size-m) * 1.2);
 }
 
 .game-screen__message-name {
@@ -107,9 +112,17 @@
 .game-screen__message-text {
   flex: 1;
   overflow-y: auto;
-  font-size: 17px;
+  font-size: var(--game-text-size-m);
   line-height: 1.5;
   white-space: pre-wrap;
+}
+
+.game-screen__message-text[data-text-size='small'] {
+  font-size: var(--game-text-size-s);
+}
+
+.game-screen__message-text[data-text-size='large'] {
+  font-size: var(--game-text-size-l);
 }
 
 .game-screen__next-btn {
@@ -117,4 +130,59 @@
   flex-shrink: 0;
   min-height: 36px;
   padding: 6px 18px;
+}
+
+/* メッセージウィンドウ右上、枠から少しはみ出す「Aa」文字サイズボタン */
+.game-text-size-control {
+  position: absolute;
+  top: -18px;
+  right: var(--user-space-md);
+  z-index: 1;
+}
+
+.game-text-size-control__trigger {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border: none;
+  border-radius: 50%;
+  background: var(--user-color-accent);
+  color: #fff;
+  font-size: 13px;
+  font-weight: var(--user-font-weight-bold);
+  line-height: 1;
+  cursor: pointer;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
+}
+
+.game-text-size-control__popover {
+  position: absolute;
+  top: 42px;
+  right: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 6px;
+  border-radius: var(--user-radius-m);
+  background: rgba(20, 16, 8, 0.92);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
+}
+
+.game-text-size-control__option {
+  min-width: 64px;
+  border: none;
+  border-radius: var(--user-radius-s);
+  padding: 6px 12px;
+  background: transparent;
+  color: #fff;
+  font-size: 14px;
+  text-align: center;
+  cursor: pointer;
+}
+
+.game-text-size-control__option--active {
+  background: var(--user-color-accent);
+  font-weight: var(--user-font-weight-bold);
 }

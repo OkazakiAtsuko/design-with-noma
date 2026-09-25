@@ -7,7 +7,21 @@ import { EPISODES } from '../scenario/registry';
 import type { BackgroundKey, CharacterId, Episode, SceneCharacter, ScenarioLine } from '../scenario/types';
 import { BACKGROUNDS } from '../assets/backgrounds';
 import { CHARACTERS } from '../assets/characters';
+import { GameTextSizeControl, type TextSize } from './GameTextSizeControl';
 import './GamePage.css';
+
+// メッセージウィンドウの文字サイズは端末側の表示設定のため、DB(progress等)ではなく
+// localStorageに保存する。ユーザーアカウントには紐付けない。
+const TEXT_SIZE_STORAGE_KEY = 'noma-game-text-size';
+
+function isTextSize(value: unknown): value is TextSize {
+  return value === 'small' || value === 'medium' || value === 'large';
+}
+
+function loadTextSize(): TextSize {
+  const stored = localStorage.getItem(TEXT_SIZE_STORAGE_KEY);
+  return isTextSize(stored) ? stored : 'medium';
+}
 
 // 各フェーズの話（学習項目）。lesson_items.item_key（ドット区切り、メニュー画面の
 // 話一覧が参照する）と、シナリオ本体のepisodeId（scenario/registry.ts）の対応表。
@@ -83,6 +97,12 @@ export function GamePage() {
   const [lessonItemId, setLessonItemId] = useState<string | null>(null);
   const [loading, setLoading] = useState(true);
   const [entryIndex, setEntryIndex] = useState(0);
+  const [textSize, setTextSize] = useState<TextSize>(loadTextSize);
+
+  function handleChangeTextSize(size: TextSize) {
+    setTextSize(size);
+    localStorage.setItem(TEXT_SIZE_STORAGE_KEY, size);
+  }
 
   useEffect(() => {
     if (!session) return;
@@ -183,10 +203,13 @@ export function GamePage() {
           </div>
 
           <div className="game-screen__message">
+            <GameTextSizeControl value={textSize} onChange={handleChangeTextSize} />
             <div className="game-screen__message-name">
               {line.speaker ? CHARACTER_NAMES[line.speaker] : ''}
             </div>
-            <div className="game-screen__message-text">{line.text}</div>
+            <div className="game-screen__message-text" data-text-size={textSize}>
+              {line.text}
+            </div>
             <Button
               className="game-screen__next-btn"
               variant={isLastLine ? 'accent' : 'primary'}
