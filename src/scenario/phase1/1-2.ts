@@ -43,13 +43,13 @@ export const episode1_2: Episode = {
     },
     { speaker: 'noma', text: 'なるほど。' },
     { speaker: 'doi', text: 'じゃあ、この5W1Hを意識してもう一度、僕に質問してみてほしい。' },
-    { speaker: 'noma', text: '了解っす！' },
+    { speaker: 'noma', text: '了解っす！', miniWork: '1-3' },
     { speaker: 'noma', text: 'できた！' },
     {
       speaker: 'doi',
       text: '質問の技術は一朝一夕には身につかないから勉強してみると面白いよ。\nじゃあ、僕の言った"いい感じ"にできそうかな？',
     },
-    { speaker: 'noma', text: '任せてくださいよ！' },
+    { speaker: 'noma', text: '任せてくださいよ！' , miniWork: '1-4'},
     { speaker: null, text: 'Noma memo:\n・相手とBluetoothで通信することはできない！　だから質問が必要なようだ。\n・5W1Hを意識して聞くと、重要な情報を聞き洩らさないぞ！\n※質問の技術はひとつじゃないらしい。他にも調べてみよう！' },
 
   ],

@@ -1,0 +1,65 @@
+/*
+ * ミニワーク1-4「資料を整えよう」専用のスタイル。
+ * 聞き出した情報パネル（常時表示）と、4パーツ×A/B選択を1画面にまとめて表示する。
+ */
+
+.part-choice-mini-work__reference-panel {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--user-space-sm);
+  margin-bottom: var(--user-space-lg);
+}
+
+.part-choice-mini-work__reference-card {
+  margin-bottom: 0;
+}
+
+.part-choice-mini-work__reference-card--highlighted {
+  border-color: var(--user-color-correct);
+  background: var(--user-color-correct-tint);
+}
+
+.part-choice-mini-work__reference-card--highlighted .user-progress-card__label,
+.part-choice-mini-work__reference-card--highlighted .user-progress-card__value {
+  color: var(--user-color-correct);
+}
+
+.part-choice-mini-work__part {
+  margin-bottom: var(--user-space-lg);
+}
+
+.part-choice-mini-work__part-label {
+  font-size: var(--user-font-size-body);
+  font-weight: var(--user-font-weight-bold);
+  margin-bottom: var(--user-space-sm);
+}
+
+.part-choice-mini-work__options {
+  display: flex;
+  gap: var(--user-space-sm);
+}
+
+.part-choice-mini-work__option {
+  flex: 1;
+  min-height: var(--user-touch-target-min);
+  border: 1px solid var(--user-color-border);
+  border-radius: var(--user-radius-s);
+  background: var(--user-color-surface);
+  color: var(--user-color-text);
+  font-family: var(--user-font-family-base);
+  font-size: var(--user-font-size-body);
+  font-weight: var(--user-font-weight-medium);
+  cursor: pointer;
+  padding: var(--user-space-sm);
+}
+
+.part-choice-mini-work__option:disabled {
+  cursor: default;
+}
+
+.part-choice-mini-work__option--correct {
+  border-color: var(--user-color-correct);
+  background: var(--user-color-correct-tint);
+  color: var(--user-color-correct);
+  font-weight: var(--user-font-weight-bold);
+}

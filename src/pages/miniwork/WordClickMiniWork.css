@@ -1,0 +1,44 @@
+/*
+ * ミニワーク1-2「曖昧な言葉クリック」専用のスタイル。
+ * 文を文節ごとのボタン列として自然な文章に見える形で表示する。
+ */
+
+.word-click-mini-work__sentence {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  margin: 0 0 var(--user-space-lg);
+  font-size: var(--user-font-size-h2);
+  font-weight: var(--user-font-weight-bold);
+  line-height: 1.8;
+}
+
+.word-click-mini-work__segment {
+  border: none;
+  border-radius: var(--user-radius-s);
+  background: transparent;
+  padding: 2px 1px;
+  margin: 0;
+  font: inherit;
+  color: var(--user-color-text);
+  cursor: pointer;
+}
+
+.word-click-mini-work__segment:hover:not(:disabled),
+.word-click-mini-work__segment:focus-visible {
+  background: var(--user-color-surface-alt);
+}
+
+.word-click-mini-work__segment:disabled {
+  cursor: default;
+}
+
+.word-click-mini-work__segment--correct {
+  background: var(--user-color-correct-tint);
+  color: var(--user-color-correct);
+}
+
+.word-click-mini-work__segment--wrong {
+  background: var(--user-color-incorrect-tint);
+  color: var(--user-color-incorrect);
+}

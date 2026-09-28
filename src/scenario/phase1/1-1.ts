@@ -37,7 +37,7 @@ export const episode1_1: Episode = {
     },
     { speaker: 'noma', text: 'ふむふむ……。' },
     { speaker: 'doi', text: 'まずは"いい感じ"とか"使いやすいようにして"とかを疑う訓練をしてみようか。' },
-    { speaker: 'noma', text: 'お願いします！' },
+    { speaker: 'noma', text: 'お願いします！' , miniWork: '1-2'},
     { speaker: 'noma', text: 'なるほど。普段の会話にはこんなにも曖昧が潜んでいたんですね。' },
     {
       speaker: 'doi',

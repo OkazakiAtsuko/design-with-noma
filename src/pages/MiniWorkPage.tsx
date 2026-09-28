@@ -1,7 +1,9 @@
 import type { ReactElement } from 'react';
 import { useNavigate, useSearchParams } from 'react-router-dom';
 import { ChoiceMiniWork } from './miniwork/ChoiceMiniWork';
+import { PartChoiceMiniWork } from './miniwork/PartChoiceMiniWork';
 import { StickerMiniWork } from './miniwork/StickerMiniWork';
+import { WordClickMiniWork } from './miniwork/WordClickMiniWork';
 
 // どのミニワークを表示するかは `/mini-work?item=<item_key>` のクエリパラメータで指定する
 // （GamePageの `?ep=` と同じ考え方）。どのミニワークをいつ出題するかの進行制御自体は
@@ -16,7 +18,9 @@ interface MiniWorkComponentProps {
 
 const MINI_WORK_REGISTRY: Record<string, (props: MiniWorkComponentProps) => ReactElement> = {
   '1-1': (props) => <StickerMiniWork {...props} />,
+  '1-2': (props) => <WordClickMiniWork {...props} />,
   '1-3': (props) => <ChoiceMiniWork {...props} />,
+  '1-4': (props) => <PartChoiceMiniWork {...props} />,
 };
 
 export function MiniWorkPage() {
