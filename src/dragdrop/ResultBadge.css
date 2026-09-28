@@ -1,0 +1,22 @@
+.dragdrop-result-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  font-size: 14px;
+  font-weight: var(--user-font-weight-bold);
+  line-height: 1;
+  flex-shrink: 0;
+}
+
+.dragdrop-result-badge--correct {
+  background: var(--user-color-correct-tint);
+  color: var(--user-color-correct);
+}
+
+.dragdrop-result-badge--incorrect {
+  background: var(--user-color-incorrect-tint);
+  color: var(--user-color-incorrect);
+}

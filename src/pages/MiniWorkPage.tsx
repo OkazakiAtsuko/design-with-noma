@@ -1,7 +1,10 @@
 import type { ReactElement } from 'react';
 import { useNavigate, useSearchParams } from 'react-router-dom';
 import { ChoiceMiniWork } from './miniwork/ChoiceMiniWork';
+import { HearRequestsMiniWork } from './miniwork/HearRequestsMiniWork';
 import { PartChoiceMiniWork } from './miniwork/PartChoiceMiniWork';
+import { RequestClassifyMiniWork } from './miniwork/RequestClassifyMiniWork';
+import { SpecDraftMiniWork } from './miniwork/SpecDraftMiniWork';
 import { StickerMiniWork } from './miniwork/StickerMiniWork';
 import { WordClickMiniWork } from './miniwork/WordClickMiniWork';
 
@@ -21,6 +24,9 @@ const MINI_WORK_REGISTRY: Record<string, (props: MiniWorkComponentProps) => Reac
   '1-2': (props) => <WordClickMiniWork {...props} />,
   '1-3': (props) => <ChoiceMiniWork {...props} />,
   '1-4': (props) => <PartChoiceMiniWork {...props} />,
+  '1-5': (props) => <HearRequestsMiniWork {...props} />,
+  '1-6': (props) => <SpecDraftMiniWork {...props} />,
+  '1-7': (props) => <RequestClassifyMiniWork {...props} />,
 };
 
 export function MiniWorkPage() {

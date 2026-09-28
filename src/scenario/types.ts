@@ -1,4 +1,4 @@
-export type CharacterId = 'noma' | 'doi' | 'joshi' | 'genba' | 'keiri'; // 立ち絵の画像ファイル名と一致させること
+export type CharacterId = 'noma' | 'doi' | 'joshi' | 'genba' | 'keiri' | 'eigyo' | 'shacho'; // 立ち絵の画像ファイル名と一致させること
 
 export type CharacterPosition = 'left' | 'center' | 'right';
 

@@ -1,0 +1,66 @@
+/*
+ * ミニワーク1-5「みんなに話を聞いてみよう」専用のスタイル。
+ * 4人の立ち絵を横並びに表示し、クリックした人のセリフを下のテキストボックスに出す。
+ */
+
+.hear-requests-mini-work__portraits {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--user-space-md);
+  margin-bottom: var(--user-space-lg);
+}
+
+.hear-requests-mini-work__portrait {
+  position: relative;
+  width: 140px;
+  border: 2px solid transparent;
+  border-radius: var(--user-radius-m);
+  background: var(--user-color-surface);
+  padding: var(--user-space-sm);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--user-space-xs);
+  cursor: pointer;
+}
+
+.hear-requests-mini-work__portrait img {
+  width: 100%;
+  height: auto;
+  display: block;
+  pointer-events: none;
+  -webkit-user-drag: none;
+}
+
+.hear-requests-mini-work__portrait--active {
+  border-color: var(--user-color-primary);
+  background: var(--user-color-primary-tint);
+}
+
+.hear-requests-mini-work__check {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  width: 24px;
+  height: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: var(--user-color-correct);
+  color: #fff;
+  font-size: 13px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+}
+
+.hear-requests-mini-work__label {
+  font-size: var(--user-font-size-caption);
+  font-weight: var(--user-font-weight-medium);
+  color: var(--user-color-text);
+}
+
+.hear-requests-mini-work__placeholder {
+  color: var(--user-color-text-tertiary);
+  font-size: var(--user-font-size-body);
+  margin-bottom: var(--user-space-lg);
+}

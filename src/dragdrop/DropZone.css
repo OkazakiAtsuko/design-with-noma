@@ -1,0 +1,4 @@
+.dragdrop-zone--over {
+  outline: 2px dashed var(--user-color-accent);
+  outline-offset: 2px;
+}

@@ -64,6 +64,8 @@ const CHARACTER_NAMES: Record<CharacterId, string> = {
   joshi: '上司',
   genba: '現場作業員',
   keiri: '経理',
+  eigyo: '営業部長',
+  shacho: '社長',
 };
 
 interface ResolvedLine {

@@ -1,0 +1,70 @@
+/*
+ * ミニワーク1-6「パラダイスな仕様書を作成しよう」専用のスタイル。
+ * 4人の要望を常時表示する参考パネルと、機能名/内容の編集可能テーブルを表示する。
+ */
+
+.spec-draft-mini-work__reference-panel {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--user-space-sm);
+  margin-bottom: var(--user-space-lg);
+}
+
+.spec-draft-mini-work__reference-item {
+  margin-bottom: 0;
+}
+
+.spec-draft-mini-work__table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-bottom: var(--user-space-md);
+}
+
+.spec-draft-mini-work__table th,
+.spec-draft-mini-work__table td {
+  border-bottom: 1px solid var(--user-color-border);
+  padding: var(--user-space-sm);
+  text-align: left;
+}
+
+.spec-draft-mini-work__table th {
+  font-size: var(--user-font-size-caption);
+  font-weight: var(--user-font-weight-medium);
+  color: var(--user-color-text-secondary);
+}
+
+.spec-draft-mini-work__table th:last-child,
+.spec-draft-mini-work__table td:last-child {
+  width: 1%;
+  white-space: nowrap;
+  padding-left: 0;
+}
+
+.spec-draft-mini-work__table input[type='text'] {
+  width: 100%;
+  box-sizing: border-box;
+  border: 1px solid var(--user-color-border);
+  border-radius: var(--user-radius-s);
+  padding: var(--user-space-xs) var(--user-space-sm);
+  min-height: var(--user-touch-target-min);
+  font-size: var(--user-font-size-body);
+  font-family: var(--user-font-family-base);
+  background: var(--user-color-surface);
+  color: var(--user-color-text);
+}
+
+.spec-draft-mini-work__delete-btn {
+  width: 28px;
+  height: 28px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  border-radius: 50%;
+  background: var(--user-color-incorrect);
+  color: #fff;
+  font-size: 14px;
+  line-height: 1;
+  cursor: pointer;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+}

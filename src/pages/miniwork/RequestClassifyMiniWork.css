@@ -1,0 +1,111 @@
+/*
+ * ミニワーク1-7「要望をMust/Should/Could/Won'tに分けてみよう」専用のスタイル。
+ * 未配置カードのプールと、5枠のドロップ先を表示する。
+ */
+
+.request-classify-mini-work__pool {
+  margin-bottom: var(--user-space-lg);
+}
+
+.request-classify-mini-work__pool-label {
+  margin: 0 0 var(--user-space-sm);
+  font-size: var(--user-font-size-caption);
+  color: var(--user-color-text-secondary);
+}
+
+.request-classify-mini-work__pool-zone {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--user-space-sm);
+  min-height: 100px;
+  padding: var(--user-space-md);
+  background: var(--user-color-surface-alt);
+  border: 1px dashed var(--user-color-border-strong);
+  border-radius: var(--user-radius-m);
+}
+
+.request-classify-mini-work__pool-empty {
+  margin: 0;
+  color: var(--user-color-text-tertiary);
+  font-size: var(--user-font-size-caption);
+}
+
+.request-classify-mini-work__zones {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: var(--user-space-sm);
+  margin-bottom: var(--user-space-lg);
+}
+
+.request-classify-mini-work__zone {
+  min-height: 220px;
+  padding: var(--user-space-sm);
+  background: var(--user-color-surface);
+  border: 1px solid var(--user-color-border);
+  border-radius: var(--user-radius-m);
+}
+
+.request-classify-mini-work__zone-label {
+  font-size: var(--user-font-size-caption);
+  font-weight: var(--user-font-weight-bold);
+  color: var(--user-color-text-secondary);
+  margin-bottom: var(--user-space-sm);
+}
+
+.request-classify-mini-work__zone-cards {
+  display: flex;
+  flex-direction: column;
+  gap: var(--user-space-sm);
+}
+
+.request-classify-mini-work__card {
+  display: block;
+  width: 180px;
+  box-sizing: border-box;
+  padding: var(--user-space-sm);
+  background: var(--user-color-surface);
+  border: 1px solid var(--user-color-border);
+  border-radius: var(--user-radius-s);
+  box-shadow: var(--user-shadow-card);
+  text-align: left;
+}
+
+.request-classify-mini-work__zone .request-classify-mini-work__card {
+  width: 100%;
+}
+
+.request-classify-mini-work__card-header {
+  display: flex;
+  align-items: center;
+  gap: var(--user-space-xs);
+  margin-bottom: var(--user-space-xs);
+}
+
+.request-classify-mini-work__card-header img {
+  width: 28px;
+  height: 28px;
+  object-fit: contain;
+  pointer-events: none;
+  -webkit-user-drag: none;
+}
+
+.request-classify-mini-work__card-name {
+  flex: 1;
+  font-size: var(--user-font-size-caption);
+  font-weight: var(--user-font-weight-bold);
+  color: var(--user-color-text);
+}
+
+.request-classify-mini-work__card-request {
+  margin: 0;
+  font-size: var(--user-font-size-caption);
+  color: var(--user-color-text);
+}
+
+.request-classify-mini-work__card-explanation {
+  margin: var(--user-space-xs) 0 0;
+  padding-top: var(--user-space-xs);
+  border-top: 1px solid var(--user-color-border);
+  font-size: var(--user-font-size-caption);
+  color: var(--user-color-text-secondary);
+}

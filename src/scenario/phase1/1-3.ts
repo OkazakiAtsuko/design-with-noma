@@ -22,14 +22,14 @@ export const episode1_3: Episode = {
       speaker: 'doi',
       text: '簡単に言うと、誰がいつ仕事に出勤して、誰が休んでを管理する、というシステムだね。\n野間、早速だけど、担当部署から要望をヒアリングしてみてくれないかい？',
     },
-    { speaker: 'noma', text: '任せてくださいよ！\n5W1Hを使って立派にこなして見せますよ！' },
+    { speaker: 'noma', text: '任せてくださいよ！\n5W1Hを使って立派にこなして見せますよ！', miniWork: '1-5' },
     { speaker: 'noma', text: 'なるほど、聞き出せたぞ……あれ？\nみんな言っていることがバラバラだなあ……。' },
     {
       speaker: 'noma',
       text: 'そうか。\n前は先輩一人にヒアリングするだったから意見の違いなんてなかったけど、\n今回はたくさんいるから意見が違うことがあるのか……。',
     },
     { speaker: 'noma', text: 'みんながハッピーで、チョベリグで、パラダイスな方法は……。' },
-    { speaker: 'noma', text: '……よし！\nぜーんぶまとめて仕様書に盛り込んでやろう！' },
+    { speaker: 'noma', text: '……よし！\nぜーんぶまとめて仕様書に盛り込んでやろう！' , miniWork: '1-6'},
     { speaker: null, text: 'ーー 数時間後' },
     { speaker: 'noma', text: '土井先輩！\nできましたよ、仕様書！' },
     { speaker: 'doi', text: 'そうか。\nじゃあ、見せてもらおうかな。' },
@@ -60,7 +60,7 @@ export const episode1_3: Episode = {
     { speaker: 'noma', text: 'なるほど。' },
     {
       speaker: 'doi',
-      text: 'じゃあ、ここで課題だ。\nMust（絶対必要）、Should（できれば）、Could（余裕があれば）、Won\'t（今回は見送り）に\n今回の要望を分けてみてほしい。',
+      text: 'じゃあ、ここで課題だ。\nMust（絶対必要）、Should（できれば）、Could（余裕があれば）、Won\'t（今回は見送り）に\n今回の要望を分けてみてほしい。', miniWork: '1-7'
     },
     { speaker: 'noma', text: 'できましたよ！' },
     { speaker: 'doi', text: 'このように要望を振り分けることをMoSCoW法と言うんだ。覚えておくといい。' },
