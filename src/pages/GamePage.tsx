@@ -71,9 +71,10 @@ interface ResolvedLine {
   text: string;
   background: BackgroundKey;
   characters: SceneCharacter[];
+  miniWork?: string;
 }
 
-// background/charactersが省略された行は、直前の行の値を引き継ぐ
+// background/charactersが省略された行は、直前の行の値を引き継ぐ（miniWorkはその行限りのため引き継がない）
 function resolveLines(episode: Episode): ResolvedLine[] {
   let background: BackgroundKey | undefined;
   let characters: SceneCharacter[] = [];
@@ -84,7 +85,7 @@ function resolveLines(episode: Episode): ResolvedLine[] {
     if (!background) {
       throw new Error('シナリオの最初の行には background の指定が必要です');
     }
-    return { speaker: line.speaker, text: line.text, background, characters };
+    return { speaker: line.speaker, text: line.text, background, characters, miniWork: line.miniWork };
   });
 }
 
@@ -180,6 +181,14 @@ export function GamePage() {
     }
     const next = entryIndex + 1;
     void saveProgress(next, 'in_progress');
+
+    // この行にミニワークが紐づく場合、次の行を表示する前にミニワーク画面へ移動する。
+    // ミニワーク完了後はこのエピソード（itemKey）に戻り、保存済みのnextから再開する。
+    if (line.miniWork) {
+      navigate(`/mini-work?item=${encodeURIComponent(line.miniWork)}&returnItem=${encodeURIComponent(itemKey)}`);
+      return;
+    }
+
     setEntryIndex(next);
   }
 

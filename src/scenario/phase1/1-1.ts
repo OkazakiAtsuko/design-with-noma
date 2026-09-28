@@ -19,7 +19,7 @@ export const episode1_1: Episode = {
     { speaker: 'noma', text: 'おはようございます！今日から配属になった野間です！' },
     { speaker: 'doi', text: 'おはよう。さっそくだけど、この資料、いい感じにしておいて。' },
     { speaker: 'noma', text: '了解しました！' },
-    { speaker: null, text: 'さあ、もらった資料を"いい感じ"にしてみましょう！' },
+    { speaker: null, text: 'さあ、もらった資料を"いい感じ"にしてみましょう！', miniWork: '1-1' },
     { speaker: 'noma', text: '土井先輩、できました！' },
     { speaker: 'doi', text: '……ちなみに、どういい感じにしたんだい？' },
     { speaker: 'noma', text: 'はい！チョベリグで、イカしてて、ナイスな感じですね！' },

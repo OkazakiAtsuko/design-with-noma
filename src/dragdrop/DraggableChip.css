@@ -1,0 +1,14 @@
+.dragdrop-chip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+}
+
+.dragdrop-chip--dragging {
+  cursor: grabbing;
+  opacity: 0.85;
+  z-index: 10;
+}

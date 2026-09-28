@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" width="96" height="96">
+  <polygon
+    points="48,6 60,36 92,36 66,55 76,88 48,68 20,88 30,55 4,36 36,36"
+    fill="#f2c94c"
+    stroke="#d6a92f"
+    stroke-width="4"
+    stroke-linejoin="round"
+  />
+</svg>

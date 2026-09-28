@@ -1,0 +1,100 @@
+/*
+ * ミニワーク1-1「資料をいい感じにしよう」専用のスタイル。
+ * 資料ボード（自由配置のドロップ先）とシールトレイを横並びに配置する。
+ */
+
+.sticker-mini-work {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--user-space-lg);
+  flex-wrap: wrap;
+  margin-top: var(--user-space-md);
+}
+
+.sticker-mini-work__board {
+  position: relative;
+  width: 100%;
+  max-width: 420px;
+  aspect-ratio: 4 / 5;
+  flex-shrink: 0;
+  background-size: cover;
+  background-position: center;
+  border: 1px solid var(--user-color-border);
+  border-radius: var(--user-radius-m);
+  box-shadow: var(--user-shadow-card);
+  overflow: hidden;
+}
+
+.sticker-mini-work__placed {
+  position: absolute;
+  transform: translate(-50%, -50%);
+}
+
+.sticker-mini-work__chip {
+  width: 56px;
+  height: 56px;
+  border-radius: var(--user-radius-s);
+  background: var(--user-color-surface);
+  border: 1px solid var(--user-color-border);
+  box-shadow: var(--user-shadow-card);
+}
+
+.sticker-mini-work__chip img {
+  width: 40px;
+  height: 40px;
+  margin: auto;
+  display: block;
+  pointer-events: none;
+  -webkit-user-drag: none;
+}
+
+.sticker-mini-work__delete-btn {
+  position: absolute;
+  top: -8px;
+  right: -8px;
+  width: 22px;
+  height: 22px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  border-radius: 50%;
+  background: var(--user-color-incorrect);
+  color: #fff;
+  font-size: 13px;
+  line-height: 1;
+  cursor: pointer;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+}
+
+.sticker-mini-work__tray {
+  flex: 1;
+  min-width: 220px;
+  display: flex;
+  flex-direction: column;
+  gap: var(--user-space-sm);
+  padding: var(--user-space-md);
+  background: var(--user-color-surface);
+  border: 1px solid var(--user-color-border);
+  border-radius: var(--user-radius-m);
+  box-shadow: var(--user-shadow-card);
+}
+
+.sticker-mini-work__tray-label {
+  margin: 0;
+  font-size: var(--user-font-size-caption);
+  color: var(--user-color-text-secondary);
+}
+
+.sticker-mini-work__tray-items {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--user-space-sm);
+  min-height: 64px;
+}
+
+.sticker-mini-work__tray-empty {
+  margin: 0;
+  color: var(--user-color-text-tertiary);
+  font-size: var(--user-font-size-caption);
+}

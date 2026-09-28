@@ -17,6 +17,9 @@ export interface ScenarioLine {
   text: string;
   background?: BackgroundKey; // 省略時は直前の行の値を引き継ぐ
   characters?: SceneCharacter[]; // 省略時は直前の行の値を引き継ぐ
+  // この行の表示後、「つぎへ」でミニワーク（lesson_items.item_key）へ遷移する。
+  // ミニワーク完了後は本エピソードの次の行から再開する。背景/charactersと違い引き継がない。
+  miniWork?: string;
 }
 
 export interface Episode {
