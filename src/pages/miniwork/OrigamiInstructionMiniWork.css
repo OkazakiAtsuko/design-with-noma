@@ -1,0 +1,31 @@
+/*
+ * ミニワーク2-1「折り紙の指示をだそう！」専用のスタイル。
+ * 紙飛行機の折り方を自由記述する、複数行のテキストエリア1つを表示する。
+ */
+
+.origami-instruction-mini-work__notes {
+  margin-bottom: var(--user-space-md);
+  font-size: var(--user-font-size-caption);
+  color: var(--user-color-text-secondary);
+}
+
+.origami-instruction-mini-work__notes p {
+  margin: 0;
+}
+
+.origami-instruction-mini-work__textarea {
+  display: block;
+  width: 100%;
+  min-height: 16em;
+  box-sizing: border-box;
+  margin-bottom: var(--user-space-md);
+  border: 1px solid var(--user-color-border);
+  border-radius: var(--user-radius-s);
+  padding: var(--user-space-sm);
+  font-size: var(--user-font-size-body);
+  font-family: var(--user-font-family-base);
+  line-height: 1.6;
+  background: var(--user-color-surface);
+  color: var(--user-color-text);
+  resize: vertical;
+}

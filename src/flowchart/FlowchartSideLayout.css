@@ -1,0 +1,20 @@
+/*
+ * フローチャート系ミニワーク共通の左右2カラムの配置（FlowchartSideLayout）のスタイル。
+ */
+
+.flowchart-side-layout {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: var(--user-space-lg);
+  align-items: start;
+  margin-bottom: var(--user-space-lg);
+}
+
+.flowchart-side-layout__chart {
+  max-height: calc(100vh - 240px);
+  min-height: 360px;
+  overflow-y: auto;
+  border: 1px solid var(--user-color-border);
+  border-radius: var(--user-radius-s);
+  background: var(--user-color-surface-alt);
+}

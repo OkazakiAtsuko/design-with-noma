@@ -70,7 +70,7 @@ export const episode1_4: Episode = {
       text: '・期待する動作：正常時、なにが起きるのか\n・例外・エラーの動作：うまくいかないとき、何が起こるのか\n・受け入れ条件：「これができていればOK」と誰もが判断できる基準',
     },
     { speaker: 'doi', text: 'できるようにする、だけじゃ開発担当者は動けない。\n5W1Hで集めた情報をこの型に流し込むのが仕様書を仕上げるということだな。' },
-    { speaker: 'noma', text: 'よし、やってみます！' },
+    { speaker: 'noma', text: 'よし、やってみます！' , miniWork: '1-8'},
     { speaker: 'noma', text: 'できました！' },
     { speaker: 'doi', text: 'よし、その調子で他の機能も落とし込んでみるといい。' },
     { speaker: null,

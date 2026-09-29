@@ -1,0 +1,94 @@
+/*
+ * ミニワーク1-8「仕様書に落とし込もう」専用のスタイル。
+ * 仕様書風の表（左列固定ラベル・右列ドロップ先）と、内容カードのプールを表示する。
+ */
+
+.spec-match-mini-work__table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-bottom: var(--user-space-lg);
+}
+
+.spec-match-mini-work__table th,
+.spec-match-mini-work__table td {
+  border: 1px solid var(--user-color-border);
+  padding: var(--user-space-sm);
+  text-align: left;
+  vertical-align: top;
+}
+
+.spec-match-mini-work__table th {
+  width: 160px;
+  font-size: var(--user-font-size-caption);
+  font-weight: var(--user-font-weight-bold);
+  color: var(--user-color-text-secondary);
+  background: var(--user-color-surface-alt);
+}
+
+.spec-match-mini-work__slot {
+  min-height: 56px;
+}
+
+.spec-match-mini-work__pool {
+  margin-bottom: var(--user-space-lg);
+}
+
+.spec-match-mini-work__pool-label {
+  margin: 0 0 var(--user-space-sm);
+  font-size: var(--user-font-size-caption);
+  color: var(--user-color-text-secondary);
+}
+
+.spec-match-mini-work__pool-zone {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--user-space-sm);
+  min-height: 100px;
+  padding: var(--user-space-md);
+  background: var(--user-color-surface-alt);
+  border: 1px dashed var(--user-color-border-strong);
+  border-radius: var(--user-radius-m);
+}
+
+.spec-match-mini-work__pool-empty {
+  margin: 0;
+  color: var(--user-color-text-tertiary);
+  font-size: var(--user-font-size-caption);
+}
+
+.spec-match-mini-work__card {
+  display: block;
+  width: 320px;
+  box-sizing: border-box;
+  padding: var(--user-space-sm);
+  background: var(--user-color-surface);
+  border: 1px solid var(--user-color-border);
+  border-radius: var(--user-radius-s);
+  box-shadow: var(--user-shadow-card);
+  text-align: left;
+}
+
+.spec-match-mini-work__slot .spec-match-mini-work__card {
+  width: 100%;
+}
+
+.spec-match-mini-work__card-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--user-space-sm);
+}
+
+.spec-match-mini-work__card-content {
+  margin: 0;
+  font-size: var(--user-font-size-body);
+  color: var(--user-color-text);
+}
+
+.spec-match-mini-work__card-guide {
+  margin: var(--user-space-xs) 0 0;
+  padding-top: var(--user-space-xs);
+  border-top: 1px solid var(--user-color-border);
+  font-size: var(--user-font-size-caption);
+  color: var(--user-color-text-secondary);
+}

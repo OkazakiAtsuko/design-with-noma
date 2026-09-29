@@ -46,7 +46,7 @@ export const episode2_3: Episode = {
       speaker: 'genba',
       text: 'うちはタイムカードとかじゃなくて、紙の出勤簿に手書きで時刻を書いてるだけっすよ。朝来たら名前の欄に時刻を書いて、帰るときにまた時刻を書くだけ',
     },
-    { speaker: 'noma', text: 'シンプルっすね！よし、これでフローチャート描けそうっす。' },
+    { speaker: 'noma', text: 'シンプルっすね！よし、これでフローチャート描けそうっす。', miniWork: '2-5' },
     { speaker: 'noma', 
       characters: [
         { id: 'noma', position: 'left' },
@@ -85,7 +85,7 @@ export const episode2_3: Episode = {
       speaker: 'doi',
       text: 'いいか、野間。\n一見シンプルに見える業務ほど、"もし〜だったら？"を聞かないと、隠れた判断が見つからないんだ。\nこれは前にやった『曖昧な言葉を疑う』や『5W1H』と同じ考え方だね。',
     },
-    { speaker: 'noma', text: 'なるほど……曖昧さを疑う目は、業務を見るときにも使うんっすね。' },
+    { speaker: 'noma', text: 'なるほど……曖昧さを疑う目は、業務を見るときにも使うんっすね。', miniWork: '2-6' },
     { speaker: 'noma', text: 'できました！\nこれなら、忘れた日のことも分かるっすね。' },
     {
       speaker: 'doi',

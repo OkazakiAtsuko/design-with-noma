@@ -1,0 +1,118 @@
+/*
+ * ミニワーク2-7「全員分を確認するのって……」専用のスタイル。
+ * 右側に山札と「残り○人」のカウンター、左側のフローチャートでは次の空欄を強調する。
+ */
+
+/* 置き終わった処理記号の中身 */
+.attendance-check-mini-work__filled {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--user-color-primary-tint);
+}
+
+/* 次にカードを置く空欄 */
+.attendance-check-mini-work__next {
+  width: 100%;
+  height: 100%;
+}
+
+.attendance-check-mini-work__next-inner {
+  width: 100%;
+  height: 100%;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px dashed var(--user-color-accent);
+  background: var(--user-color-accent-tint);
+  color: var(--user-color-text-secondary);
+  font-size: var(--user-font-size-caption);
+}
+
+.attendance-check-mini-work__deck-label {
+  margin: 0 0 var(--user-space-sm);
+  font-size: var(--user-font-size-caption);
+  color: var(--user-color-text-secondary);
+}
+
+.attendance-check-mini-work__deck-area {
+  display: flex;
+  align-items: center;
+  gap: var(--user-space-md);
+}
+
+.attendance-check-mini-work__deck {
+  position: relative;
+  flex: 1;
+  height: 56px;
+  /* 下に重ねたカードがはみ出す分の余白 */
+  margin: 0 8px 8px 0;
+}
+
+.attendance-check-mini-work__card,
+.attendance-check-mini-work__deck-layer {
+  position: absolute;
+  inset: 0;
+  box-sizing: border-box;
+  border: 1px solid var(--user-color-border);
+  border-radius: var(--user-radius-s);
+  background: var(--user-color-surface);
+}
+
+.attendance-check-mini-work__card {
+  z-index: 1;
+  padding: var(--user-space-sm);
+  box-shadow: var(--user-shadow-card);
+  font-size: var(--user-font-size-body);
+}
+
+/* ドラッグ中は、左のフローチャートより前面に出す（上のz-index: 1を上書き） */
+.attendance-check-mini-work__card.dragdrop-chip--dragging {
+  z-index: 10;
+}
+
+.attendance-check-mini-work__deck-layer--1 {
+  transform: translate(4px, 4px);
+}
+
+.attendance-check-mini-work__deck-layer--2 {
+  transform: translate(8px, 8px);
+}
+
+.attendance-check-mini-work__deck-empty {
+  margin: 0;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px dashed var(--user-color-border-strong);
+  border-radius: var(--user-radius-s);
+  color: var(--user-color-text-secondary);
+}
+
+.attendance-check-mini-work__counter {
+  margin: 0;
+  flex-shrink: 0;
+  font-size: var(--user-font-size-body);
+  color: var(--user-color-text-secondary);
+}
+
+.attendance-check-mini-work__counter strong {
+  margin: 0 2px;
+  font-size: var(--user-font-size-h2);
+  color: var(--user-color-text);
+}
+
+.attendance-check-mini-work__message {
+  margin: 0 0 var(--user-space-lg);
+  padding: var(--user-space-md);
+  border-radius: var(--user-radius-s);
+  background: var(--user-color-info-tint);
+  color: var(--user-color-text);
+  font-size: var(--user-font-size-body);
+  font-weight: var(--user-font-weight-bold);
+  line-height: 1.6;
+}

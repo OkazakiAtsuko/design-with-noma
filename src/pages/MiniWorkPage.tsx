@@ -1,11 +1,20 @@
 import type { ReactElement } from 'react';
 import { useNavigate, useSearchParams } from 'react-router-dom';
+import { AttendanceCheckFlowchartMiniWork } from './miniwork/AttendanceCheckFlowchartMiniWork';
+import { AttendanceFlowchartMiniWork } from './miniwork/AttendanceFlowchartMiniWork';
+import { AttendanceLoopFlowchartMiniWork } from './miniwork/AttendanceLoopFlowchartMiniWork';
 import { ChoiceMiniWork } from './miniwork/ChoiceMiniWork';
+import { ForgotAttendanceFlowchartMiniWork } from './miniwork/ForgotAttendanceFlowchartMiniWork';
 import { HearRequestsMiniWork } from './miniwork/HearRequestsMiniWork';
+import { OrigamiFlowchartMiniWork } from './miniwork/OrigamiFlowchartMiniWork';
+import { OrigamiInstructionMiniWork } from './miniwork/OrigamiInstructionMiniWork';
+import { OrigamiOrderMiniWork } from './miniwork/OrigamiOrderMiniWork';
 import { PartChoiceMiniWork } from './miniwork/PartChoiceMiniWork';
 import { RequestClassifyMiniWork } from './miniwork/RequestClassifyMiniWork';
 import { SpecDraftMiniWork } from './miniwork/SpecDraftMiniWork';
+import { SpecMatchMiniWork } from './miniwork/SpecMatchMiniWork';
 import { StickerMiniWork } from './miniwork/StickerMiniWork';
+import { UmbrellaFlowchartMiniWork } from './miniwork/UmbrellaFlowchartMiniWork';
 import { WordClickMiniWork } from './miniwork/WordClickMiniWork';
 
 // どのミニワークを表示するかは `/mini-work?item=<item_key>` のクエリパラメータで指定する
@@ -27,6 +36,15 @@ const MINI_WORK_REGISTRY: Record<string, (props: MiniWorkComponentProps) => Reac
   '1-5': (props) => <HearRequestsMiniWork {...props} />,
   '1-6': (props) => <SpecDraftMiniWork {...props} />,
   '1-7': (props) => <RequestClassifyMiniWork {...props} />,
+  '1-8': (props) => <SpecMatchMiniWork {...props} />,
+  '2-1': (props) => <OrigamiInstructionMiniWork {...props} />,
+  '2-2': (props) => <OrigamiOrderMiniWork {...props} />,
+  '2-3': (props) => <OrigamiFlowchartMiniWork {...props} />,
+  '2-4': (props) => <UmbrellaFlowchartMiniWork {...props} />,
+  '2-5': (props) => <AttendanceFlowchartMiniWork {...props} />,
+  '2-6': (props) => <ForgotAttendanceFlowchartMiniWork {...props} />,
+  '2-7': (props) => <AttendanceCheckFlowchartMiniWork {...props} />,
+  '2-8': (props) => <AttendanceLoopFlowchartMiniWork {...props} />,
 };
 
 export function MiniWorkPage() {

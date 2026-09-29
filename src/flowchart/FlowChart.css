@@ -1,0 +1,102 @@
+/*
+ * フローチャート描画部品（FlowChart）のスタイル。
+ * 記号の形（端子＝角丸の長方形、処理＝長方形、判断＝ひし形）と矢印を描く。
+ * 記号の中身の見た目は呼び出し側が持つ。
+ */
+
+.flowchart {
+  position: relative;
+  flex-shrink: 0;
+}
+
+.flowchart__edges {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.flowchart__edge {
+  fill: none;
+  stroke: var(--user-color-text-secondary);
+  stroke-width: 2;
+}
+
+.flowchart__arrowhead {
+  fill: var(--user-color-text-secondary);
+}
+
+.flowchart__edge--active {
+  stroke: var(--user-color-accent);
+  stroke-width: 3;
+}
+
+.flowchart__arrowhead--active {
+  fill: var(--user-color-accent);
+}
+
+.flowchart__edge-label {
+  font-size: var(--user-font-size-caption);
+  fill: var(--user-color-text-secondary);
+  dominant-baseline: middle;
+}
+
+.flowchart__node {
+  position: absolute;
+  box-sizing: border-box;
+  border: 2px solid var(--user-color-text-secondary);
+  background: var(--user-color-surface);
+  color: var(--user-color-text);
+  font-size: var(--user-font-size-body);
+}
+
+.flowchart__node-content {
+  position: relative; /* 判断記号のひし形（SVG）より前面に出す */
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.flowchart__node--terminal {
+  border-radius: var(--user-radius-pill);
+  font-weight: var(--user-font-weight-bold);
+}
+
+.flowchart__node--process {
+  border-radius: 0;
+}
+
+.flowchart__node--decision {
+  border: none;
+  background: transparent;
+}
+
+.flowchart__decision-shape {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.flowchart__decision-shape polygon {
+  fill: var(--user-color-surface);
+  stroke: var(--user-color-text-secondary);
+  stroke-width: 2;
+}
+
+/* アニメーションで今いる記号（中身が枠いっぱいに色を塗っていても見えるよう、外側に輪を付ける） */
+.flowchart__node--active {
+  border-color: var(--user-color-accent);
+  box-shadow: 0 0 0 4px var(--user-color-accent-tint), 0 0 0 6px var(--user-color-accent);
+}
+
+.flowchart__node--decision.flowchart__node--active {
+  box-shadow: none;
+}
+
+.flowchart__node--active .flowchart__decision-shape polygon {
+  fill: var(--user-color-accent-tint);
+  stroke: var(--user-color-accent);
+  stroke-width: 4;
+}

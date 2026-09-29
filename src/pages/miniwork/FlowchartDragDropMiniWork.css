@@ -1,0 +1,144 @@
+/*
+ * フローチャート系ミニワーク共通画面（FlowchartDragDropMiniWork: 2-3・2-4・2-5）のスタイル。
+ * 'side'：左にスクロールできるフローチャート、右に記号の説明とカード置き場（FlowchartSideLayoutを使用）。
+ * 'top'：上にカード置き場と記号の説明、下にフローチャート（横に広い図を画面幅に収めるため）。
+ */
+
+.flowchart-dnd-mini-work__top {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: var(--user-space-md);
+  align-items: start;
+  margin-bottom: var(--user-space-md);
+}
+
+/* 'top'のときのフローチャートの枠（'side'の枠はFlowchartSideLayoutが持つ） */
+.flowchart-dnd-mini-work__chart {
+  display: flex;
+  justify-content: center;
+  margin-bottom: var(--user-space-lg);
+  padding: var(--user-space-sm) 0;
+  border: 1px solid var(--user-color-border);
+  border-radius: var(--user-radius-s);
+  background: var(--user-color-surface-alt);
+}
+
+.flowchart-dnd-mini-work__pool-label {
+  margin: 0 0 var(--user-space-sm);
+  font-size: var(--user-font-size-caption);
+  color: var(--user-color-text-secondary);
+}
+
+.flowchart-dnd-mini-work__pool {
+  display: flex;
+  gap: var(--user-space-sm);
+  box-sizing: border-box;
+  padding: var(--user-space-sm);
+  border: 1px dashed var(--user-color-border-strong);
+  border-radius: var(--user-radius-s);
+}
+
+.flowchart-dnd-mini-work__pool--side {
+  flex-direction: column;
+  min-height: 120px;
+}
+
+.flowchart-dnd-mini-work__pool--top {
+  flex-wrap: wrap;
+  align-items: center;
+  min-height: 64px;
+}
+
+.flowchart-dnd-mini-work__pool-empty {
+  margin: 0;
+  color: var(--user-color-text-secondary);
+}
+
+.flowchart-dnd-mini-work__card {
+  position: relative; /* ○×バッジを右上に重ねる基準 */
+  box-sizing: border-box;
+  padding: var(--user-space-sm) var(--user-space-md);
+  background: var(--user-color-surface);
+  border: 1px solid var(--user-color-border);
+  border-radius: var(--user-radius-s);
+  box-shadow: var(--user-shadow-card);
+  font-size: var(--user-font-size-body);
+  line-height: 1.4;
+  text-align: center;
+}
+
+.flowchart-dnd-mini-work__pool--side .flowchart-dnd-mini-work__card {
+  width: 100%;
+  justify-content: flex-start;
+  text-align: left;
+}
+
+/* ドラッグ中はDragOverlay側を表示するため、元の位置のカードは薄くする */
+.flowchart-dnd-mini-work__card.dragdrop-chip--dragging {
+  opacity: 0.4;
+}
+
+.flowchart-dnd-mini-work__card--overlay {
+  width: max-content;
+  max-width: 300px;
+  cursor: grabbing;
+  box-shadow: var(--user-shadow-dialog);
+}
+
+/* 記号の中いっぱいに広がるドロップ先 */
+.flowchart-dnd-mini-work__slot {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* 処理記号にはめたカードは、記号の枠と一体に見せる */
+.flowchart-dnd-mini-work__slot--process .flowchart-dnd-mini-work__card {
+  width: 100%;
+  height: 100%;
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
+  background: var(--user-color-primary-tint);
+}
+
+/* 判断記号にはめたカードは、ひし形の内側に収まるよう幅を狭め、背景を透明にする */
+.flowchart-dnd-mini-work__slot--decision .flowchart-dnd-mini-work__card {
+  width: 60%;
+  padding: 0;
+  border: none;
+  box-shadow: none;
+  background: transparent;
+}
+
+/* 図の余白（8px）を超えないよう、右上に8pxだけはみ出させる */
+.flowchart-dnd-mini-work__badge {
+  position: absolute;
+  top: -8px;
+  right: -8px;
+  line-height: 0;
+}
+
+/* アニメーション再生中の表示（カウンターなど） */
+.flowchart-dnd-mini-work__status {
+  margin-top: var(--user-space-md);
+  padding: var(--user-space-sm) var(--user-space-md);
+  border: 1px solid var(--user-color-accent);
+  border-radius: var(--user-radius-s);
+  background: var(--user-color-accent-tint);
+  font-size: var(--user-font-size-h2);
+  font-weight: var(--user-font-weight-bold);
+  text-align: center;
+}
+
+.flowchart-dnd-mini-work__explanation {
+  margin: 0 0 var(--user-space-lg);
+  padding: var(--user-space-md);
+  border-radius: var(--user-radius-s);
+  background: var(--user-color-info-tint);
+  color: var(--user-color-text);
+  font-size: var(--user-font-size-body);
+  line-height: 1.6;
+}
