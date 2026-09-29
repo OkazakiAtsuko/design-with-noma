@@ -150,6 +150,44 @@
   margin: 0 0 var(--user-space-lg);
 }
 
+/* ミニワークの題材を枠で囲んで目立たせる（3-1の「期待する動作」、3-2の「写真添付を必須にする」など）。
+   <figure>に付け、見出しは<figcaption>、本文は<p>で書く */
+.user-mini-work__subject {
+  margin: 0 0 var(--user-space-lg);
+  padding: var(--user-space-md);
+  border: 2px solid var(--user-color-primary);
+  border-radius: var(--user-radius-m);
+  background: var(--user-color-primary-tint);
+}
+.user-mini-work__subject-label {
+  margin-bottom: var(--user-space-xs);
+  font-size: var(--user-font-size-caption);
+  font-weight: var(--user-font-weight-bold);
+  color: var(--user-color-primary);
+}
+.user-mini-work__subject-text {
+  margin: 0;
+  font-size: var(--user-font-size-body);
+  font-weight: var(--user-font-weight-bold);
+  line-height: 1.7;
+}
+
+/* 自由記述ミニワーク（2-1・3-1など）共通のテキストエリア。高さは各ミニワークで指定する */
+.user-textarea {
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+  border: 1px solid var(--user-color-border);
+  border-radius: var(--user-radius-s);
+  padding: var(--user-space-sm);
+  font-size: var(--user-font-size-body);
+  font-family: var(--user-font-family-base);
+  line-height: 1.6;
+  background: var(--user-color-surface);
+  color: var(--user-color-text);
+  resize: vertical;
+}
+
 .user-choice-grid {
   display: grid;
   grid-template-columns: repeat(2, 1fr);

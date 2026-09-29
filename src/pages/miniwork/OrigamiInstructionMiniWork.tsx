@@ -78,7 +78,7 @@ export function OrigamiInstructionMiniWork({ itemKey, onComplete }: OrigamiInstr
 
       {/* 手順の分け方自体を考えてもらうため、手順番号・行分割・プレースホルダーは付けない */}
       <textarea
-        className="origami-instruction-mini-work__textarea"
+        className="user-textarea origami-instruction-mini-work__textarea"
         aria-label="紙飛行機の折り方"
         value={text}
         onChange={(event) => setText(event.target.value)}

@@ -1,0 +1,22 @@
+/*
+ * ミニワーク3-1「機能を書き出そう」専用のスタイル。
+ * 分解の対象の1文（共通の.user-mini-work__subjectで表示）の下に、「機能①〜③」の記入欄を並べる。
+ */
+
+.feature-split-mini-work__fields {
+  display: flex;
+  flex-direction: column;
+  gap: var(--user-space-md);
+  margin-bottom: var(--user-space-lg);
+}
+
+.feature-split-mini-work__field-label {
+  display: block;
+  margin-bottom: var(--user-space-xs);
+  font-weight: var(--user-font-weight-bold);
+}
+
+/* 見た目は共通の.user-textarea。1〜2行程度の記入欄にする */
+.feature-split-mini-work__textarea {
+  min-height: calc(2 * 1.6em + 2 * var(--user-space-sm));
+}

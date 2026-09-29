@@ -1,0 +1,30 @@
+/*
+ * 項目ごとの答え合わせ表示（JudgementFeedback: 3-3、4-3〜5-4）のスタイル。
+ */
+
+.judgement-feedback {
+  margin-top: var(--user-space-xs);
+}
+
+.judgement-feedback__header {
+  display: flex;
+  align-items: center;
+  gap: var(--user-space-sm);
+}
+
+.judgement-feedback__answer {
+  font-size: var(--user-font-size-caption);
+  font-weight: var(--user-font-weight-bold);
+  color: var(--user-color-correct);
+}
+
+.judgement-feedback__answer--incorrect {
+  color: var(--user-color-incorrect);
+}
+
+.judgement-feedback__explanation {
+  margin: var(--user-space-xs) 0 0;
+  font-size: var(--user-font-size-caption);
+  color: var(--user-color-text-secondary);
+  line-height: 1.6;
+}

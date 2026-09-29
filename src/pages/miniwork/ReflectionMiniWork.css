@@ -1,0 +1,85 @@
+/*
+ * 自由記述＋振り返りのミニワーク共通画面（ReflectionMiniWork: 3-8、4-1・4-2の想定）のスタイル。
+ */
+
+.reflection-mini-work__hint {
+  margin: calc(-1 * var(--user-space-sm)) 0 var(--user-space-lg);
+  font-size: var(--user-font-size-caption);
+  color: var(--user-color-text-secondary);
+}
+
+.reflection-mini-work__label {
+  display: block;
+  margin-bottom: var(--user-space-sm);
+  padding: 0;
+  font-weight: var(--user-font-weight-bold);
+}
+
+.reflection-mini-work__choices {
+  margin: 0 0 var(--user-space-lg);
+  padding: 0;
+  border: none;
+}
+
+.reflection-mini-work__choice-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--user-space-sm);
+}
+
+.reflection-mini-work__choice {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--user-space-sm);
+  min-height: var(--user-touch-target-min);
+  padding: 0 var(--user-space-md);
+  box-sizing: border-box;
+  border: 1px solid var(--user-color-border);
+  border-radius: var(--user-radius-s);
+  background: var(--user-color-surface);
+  font-size: var(--user-font-size-body);
+  cursor: pointer;
+}
+
+.reflection-mini-work__choice input {
+  width: 18px;
+  height: 18px;
+  margin: 0;
+  accent-color: var(--user-color-primary);
+}
+
+.reflection-mini-work__choice--selected {
+  border-color: var(--user-color-primary);
+  background: var(--user-color-primary-tint);
+  font-weight: var(--user-font-weight-bold);
+}
+
+.reflection-mini-work__text {
+  margin-bottom: var(--user-space-lg);
+}
+
+/* 見た目は共通の.user-textarea。ここでは高さだけを指定する */
+.reflection-mini-work__textarea {
+  min-height: 8em;
+}
+
+.reflection-mini-work__reference {
+  margin-bottom: var(--user-space-lg);
+  padding: var(--user-space-md);
+  border-radius: var(--user-radius-m);
+  background: var(--user-color-info-tint);
+  scroll-margin-top: var(--user-space-lg);
+}
+
+.reflection-mini-work__reference-lead {
+  margin: 0 0 var(--user-space-md);
+  font-weight: var(--user-font-weight-bold);
+  line-height: 1.6;
+}
+
+.reflection-mini-work__reference-title {
+  margin: 0 0 var(--user-space-sm);
+  font-size: var(--user-font-size-body);
+  font-weight: var(--user-font-weight-bold);
+  color: var(--user-color-info);
+}

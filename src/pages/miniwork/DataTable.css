@@ -1,0 +1,71 @@
+/*
+ * データの棚（テーブル）の表の見た目（DataTable: 3-4・3-6）。
+ *
+ * 下の高さ（枠線1px＋余白8px、棚名20px＋余白8px、見出し行28px、行の上の余白8px、行の高さ20px）は、
+ * 3-4の答え合わせ後のつなぎの線（ZoneClassifyMiniWork.cssの.zone-classify-mini-work__link-line）の
+ * 位置の計算に使っているため、変更するときはそちらの top もあわせて直すこと。
+ */
+
+/* 表の外枠（仕分けの枠を使わずに表を置くとき用。3-6） */
+.data-table {
+  padding: var(--user-space-sm);
+  background: var(--user-color-surface);
+  border: 1px solid var(--user-color-border);
+  border-radius: var(--user-radius-m);
+}
+
+.data-table__label {
+  height: 20px;
+  line-height: 20px;
+  margin-bottom: var(--user-space-sm);
+  font-size: var(--user-font-size-body);
+  font-weight: var(--user-font-weight-bold);
+  color: var(--user-color-text);
+}
+
+.data-table__header {
+  display: grid;
+  grid-template-columns: 5.5em 1fr;
+  align-items: center;
+  height: 28px;
+  box-sizing: border-box;
+  padding: 0 var(--user-space-xs);
+  background: var(--user-color-surface-alt);
+  border-bottom: 1px solid var(--user-color-border-strong);
+  font-size: var(--user-font-size-caption);
+  font-weight: var(--user-font-weight-bold);
+  color: var(--user-color-text-secondary);
+}
+
+.data-table__rows {
+  display: flex;
+  flex-direction: column;
+}
+
+.data-table__row {
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+  padding: var(--user-space-sm) var(--user-space-xs);
+  background: var(--user-color-surface);
+  border-bottom: 1px solid var(--user-color-border);
+  text-align: left;
+}
+
+/* 強調する行（3-4の答え合わせ後の社員ID、3-6で追加した位置情報） */
+.data-table__row--highlighted {
+  background: var(--user-color-accent-tint);
+}
+
+.data-table__row-main {
+  display: grid;
+  grid-template-columns: 5.5em 1fr auto;
+  align-items: start;
+  gap: var(--user-space-xs);
+  font-size: var(--user-font-size-caption);
+  line-height: 20px;
+}
+
+.data-table__row-title {
+  font-weight: var(--user-font-weight-bold);
+}

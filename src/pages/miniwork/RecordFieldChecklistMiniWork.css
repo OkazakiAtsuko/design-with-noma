@@ -1,0 +1,93 @@
+/*
+ * ミニワーク3-3「出勤記録の項目を洗い出そう！」専用のスタイル。
+ * 野間の手書きメモ風（罫線入りの紙・マスキングテープ・少し傾ける）の中に、チェックボックス付きの項目を並べる。
+ * フォントは既存のものを使い、見た目はCSSだけで表現する。
+ */
+
+.record-field-checklist-mini-work__memo {
+  position: relative;
+  margin: var(--user-space-lg) auto var(--user-space-xl);
+  max-width: 520px;
+  padding: var(--user-space-xl) var(--user-space-lg) var(--user-space-lg) 56px;
+  background-color: var(--user-color-surface);
+  /* 罫線 */
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent 0,
+    transparent 39px,
+    var(--user-color-border) 39px,
+    var(--user-color-border) 40px
+  );
+  border-radius: 2px;
+  box-shadow: var(--user-shadow-dialog);
+  transform: rotate(-0.6deg);
+}
+
+/* ノートの左端の縦線 */
+.record-field-checklist-mini-work__memo::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 40px;
+  width: 1px;
+  background: var(--user-color-incorrect-tint);
+  border-left: 1px solid var(--user-color-incorrect);
+  opacity: 0.4;
+}
+
+/* 上に貼ったマスキングテープ */
+.record-field-checklist-mini-work__memo::before {
+  content: '';
+  position: absolute;
+  top: -12px;
+  left: 50%;
+  width: 110px;
+  height: 26px;
+  background: var(--user-color-accent-tint);
+  opacity: 0.9;
+  transform: translateX(-50%) rotate(-3deg);
+  box-shadow: 0 1px 2px rgba(90, 74, 42, 0.12);
+}
+
+.record-field-checklist-mini-work__memo-title {
+  margin: 0 0 var(--user-space-sm);
+  font-weight: var(--user-font-weight-bold);
+  color: var(--user-color-text-secondary);
+}
+
+.record-field-checklist-mini-work__list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.record-field-checklist-mini-work__item {
+  padding: var(--user-space-xs) var(--user-space-sm);
+  border-radius: var(--user-radius-s);
+}
+
+.record-field-checklist-mini-work__item--incorrect {
+  background: var(--user-color-incorrect-tint);
+}
+
+.record-field-checklist-mini-work__label {
+  display: flex;
+  align-items: center;
+  gap: var(--user-space-sm);
+  min-height: 32px;
+  font-size: var(--user-font-size-body);
+  cursor: pointer;
+}
+
+.record-field-checklist-mini-work__label input {
+  width: 18px;
+  height: 18px;
+  margin: 0;
+  accent-color: var(--user-color-primary);
+  cursor: pointer;
+}
+
+.record-field-checklist-mini-work__label input:disabled {
+  cursor: default;
+}

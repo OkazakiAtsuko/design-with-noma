@@ -13,19 +13,8 @@
   margin: 0;
 }
 
+/* 見た目は共通の.user-textarea。ここでは高さと余白だけを指定する */
 .origami-instruction-mini-work__textarea {
-  display: block;
-  width: 100%;
   min-height: 16em;
-  box-sizing: border-box;
   margin-bottom: var(--user-space-md);
-  border: 1px solid var(--user-color-border);
-  border-radius: var(--user-radius-s);
-  padding: var(--user-space-sm);
-  font-size: var(--user-font-size-body);
-  font-family: var(--user-font-family-base);
-  line-height: 1.6;
-  background: var(--user-color-surface);
-  color: var(--user-color-text);
-  resize: vertical;
 }

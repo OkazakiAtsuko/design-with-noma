@@ -1,15 +1,23 @@
 import type { ReactElement } from 'react';
 import { useNavigate, useSearchParams } from 'react-router-dom';
+import { AddLocationFieldMiniWork } from './miniwork/AddLocationFieldMiniWork';
 import { AttendanceCheckFlowchartMiniWork } from './miniwork/AttendanceCheckFlowchartMiniWork';
 import { AttendanceFlowchartMiniWork } from './miniwork/AttendanceFlowchartMiniWork';
 import { AttendanceLoopFlowchartMiniWork } from './miniwork/AttendanceLoopFlowchartMiniWork';
+import { AttendanceTableClassifyMiniWork } from './miniwork/AttendanceTableClassifyMiniWork';
+import { BatchOrRealtimeMiniWork } from './miniwork/BatchOrRealtimeMiniWork';
 import { ChoiceMiniWork } from './miniwork/ChoiceMiniWork';
+import { DesignTriadClassifyMiniWork } from './miniwork/DesignTriadClassifyMiniWork';
+import { FeatureSplitMiniWork } from './miniwork/FeatureSplitMiniWork';
 import { ForgotAttendanceFlowchartMiniWork } from './miniwork/ForgotAttendanceFlowchartMiniWork';
+import { GranularityClassifyMiniWork } from './miniwork/GranularityClassifyMiniWork';
 import { HearRequestsMiniWork } from './miniwork/HearRequestsMiniWork';
+import { InputMethodTradeoffMiniWork } from './miniwork/InputMethodTradeoffMiniWork';
 import { OrigamiFlowchartMiniWork } from './miniwork/OrigamiFlowchartMiniWork';
 import { OrigamiInstructionMiniWork } from './miniwork/OrigamiInstructionMiniWork';
 import { OrigamiOrderMiniWork } from './miniwork/OrigamiOrderMiniWork';
 import { PartChoiceMiniWork } from './miniwork/PartChoiceMiniWork';
+import { RecordFieldChecklistMiniWork } from './miniwork/RecordFieldChecklistMiniWork';
 import { RequestClassifyMiniWork } from './miniwork/RequestClassifyMiniWork';
 import { SpecDraftMiniWork } from './miniwork/SpecDraftMiniWork';
 import { SpecMatchMiniWork } from './miniwork/SpecMatchMiniWork';
@@ -45,6 +53,14 @@ const MINI_WORK_REGISTRY: Record<string, (props: MiniWorkComponentProps) => Reac
   '2-6': (props) => <ForgotAttendanceFlowchartMiniWork {...props} />,
   '2-7': (props) => <AttendanceCheckFlowchartMiniWork {...props} />,
   '2-8': (props) => <AttendanceLoopFlowchartMiniWork {...props} />,
+  '3-1': (props) => <FeatureSplitMiniWork {...props} />,
+  '3-2': (props) => <GranularityClassifyMiniWork {...props} />,
+  '3-3': (props) => <RecordFieldChecklistMiniWork {...props} />,
+  '3-4': (props) => <AttendanceTableClassifyMiniWork {...props} />,
+  '3-5': (props) => <DesignTriadClassifyMiniWork {...props} />,
+  '3-6': (props) => <AddLocationFieldMiniWork {...props} />,
+  '3-7': (props) => <InputMethodTradeoffMiniWork {...props} />,
+  '3-8': (props) => <BatchOrRealtimeMiniWork {...props} />,
 };
 
 export function MiniWorkPage() {

@@ -1,0 +1,281 @@
+/*
+ * 仕分けミニワーク共通画面（ZoneClassifyMiniWork: 1-7・3-2）のスタイル。
+ * 未配置カードの置き場と、横に並んだドロップ先の枠（列数は枠の数に合わせてインラインで指定）を表示する。
+ */
+
+.zone-classify-mini-work__hint {
+  margin: calc(-1 * var(--user-space-sm)) 0 var(--user-space-lg);
+  font-size: var(--user-font-size-caption);
+  color: var(--user-color-text-secondary);
+}
+
+.zone-classify-mini-work__pool {
+  margin-bottom: var(--user-space-lg);
+}
+
+.zone-classify-mini-work__pool-label {
+  margin: 0 0 var(--user-space-sm);
+  font-size: var(--user-font-size-caption);
+  color: var(--user-color-text-secondary);
+}
+
+.zone-classify-mini-work__pool-zone {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--user-space-sm);
+  min-height: 100px;
+  padding: var(--user-space-md);
+  background: var(--user-color-surface-alt);
+  border: 1px dashed var(--user-color-border-strong);
+  border-radius: var(--user-radius-m);
+}
+
+.zone-classify-mini-work__pool-empty {
+  margin: 0;
+  color: var(--user-color-text-tertiary);
+  font-size: var(--user-font-size-caption);
+}
+
+.zone-classify-mini-work__zones {
+  display: grid;
+  gap: var(--user-space-sm);
+  margin-bottom: var(--user-space-lg);
+}
+
+.zone-classify-mini-work__zone {
+  min-height: 220px;
+  padding: var(--user-space-sm);
+  background: var(--user-color-surface);
+  border: 1px solid var(--user-color-border);
+  border-radius: var(--user-radius-m);
+}
+
+.zone-classify-mini-work__zone-label {
+  font-size: var(--user-font-size-caption);
+  font-weight: var(--user-font-weight-bold);
+  color: var(--user-color-text-secondary);
+  margin-bottom: var(--user-space-sm);
+}
+
+.zone-classify-mini-work__zone-cards {
+  display: flex;
+  flex-direction: column;
+  gap: var(--user-space-sm);
+}
+
+.zone-classify-mini-work__card {
+  display: block;
+  width: 180px;
+  box-sizing: border-box;
+  padding: var(--user-space-sm);
+  background: var(--user-color-surface);
+  border: 1px solid var(--user-color-border);
+  border-radius: var(--user-radius-s);
+  box-shadow: var(--user-shadow-card);
+  text-align: left;
+}
+
+.zone-classify-mini-work__zone .zone-classify-mini-work__card {
+  width: 100%;
+}
+
+.zone-classify-mini-work__card-header {
+  display: flex;
+  align-items: center;
+  gap: var(--user-space-xs);
+  margin-bottom: var(--user-space-xs);
+}
+
+.zone-classify-mini-work__card-header img {
+  width: 28px;
+  height: 28px;
+  object-fit: contain;
+  pointer-events: none;
+  -webkit-user-drag: none;
+}
+
+.zone-classify-mini-work__card-title {
+  flex: 1;
+  font-size: var(--user-font-size-caption);
+  font-weight: var(--user-font-weight-bold);
+  color: var(--user-color-text);
+}
+
+.zone-classify-mini-work__card-text {
+  margin: 0;
+  font-size: var(--user-font-size-caption);
+  color: var(--user-color-text);
+}
+
+/* 見出しのないカード（3-2）では、本文をカードの主役として少し大きく表示する */
+.zone-classify-mini-work__card-text--main {
+  flex: 1;
+  font-size: var(--user-font-size-body);
+}
+
+/* 見出しのないカードは本文と○×が同じ行に並ぶため、下の余白をなくす */
+.zone-classify-mini-work__card-header:only-child {
+  margin-bottom: 0;
+}
+
+/* zoneLayout="table"（3-4）の表の見た目は、共通部品DataTable（DataTable.css）が持つ */
+
+/* ---------- link（3-4）：2つの枠の間に、答え合わせ後につなぎの線を表示する ---------- */
+.zone-classify-mini-work__zones--linked {
+  grid-template-columns: 1fr 96px 1fr;
+  gap: 0;
+}
+
+.zone-classify-mini-work__link {
+  position: relative;
+}
+
+/* 枠の上端から1行目の項目名の中央まで：枠線1 + 余白8 + 棚名20 + 余白8 + 表の見出し行28 + 行の余白8 + 行の高さの半分10 = 83px
+   （高さはDataTable.cssで決めている） */
+.zone-classify-mini-work__link-line {
+  position: absolute;
+  top: 82px;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: var(--user-color-accent);
+}
+
+.zone-classify-mini-work__link-line::before,
+.zone-classify-mini-work__link-line::after {
+  content: '';
+  position: absolute;
+  top: -3px;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--user-color-accent);
+}
+
+.zone-classify-mini-work__link-line::before {
+  left: -4px;
+}
+
+.zone-classify-mini-work__link-line::after {
+  right: -4px;
+}
+
+.zone-classify-mini-work__link-label {
+  position: absolute;
+  bottom: 6px;
+  left: 0;
+  right: 0;
+  font-size: var(--user-font-size-caption);
+  font-weight: var(--user-font-weight-bold);
+  line-height: 1.3;
+  color: var(--user-color-accent);
+  text-align: center;
+}
+
+.zone-classify-mini-work__card-explanation {
+  margin: var(--user-space-xs) 0 0;
+  padding-top: var(--user-space-xs);
+  border-top: 1px solid var(--user-color-border);
+  font-size: var(--user-font-size-caption);
+  color: var(--user-color-text-secondary);
+}
+
+/* ---------- cardSize="compact"（3-5）：カードが多くても画面に収まるよう、カードを小さくする ---------- */
+.zone-classify-mini-work--compact .zone-classify-mini-work__card {
+  width: auto;
+  max-width: 100%;
+  padding: var(--user-space-xs) var(--user-space-sm);
+}
+
+.zone-classify-mini-work--compact .zone-classify-mini-work__zone .zone-classify-mini-work__card {
+  width: 100%;
+}
+
+.zone-classify-mini-work--compact .zone-classify-mini-work__zone {
+  min-height: 120px;
+}
+
+/* 答え合わせ後に枠の下に表示する全体の解説 */
+.zone-classify-mini-work__explanation {
+  margin: 0 0 var(--user-space-lg);
+  padding: var(--user-space-md);
+  border-radius: var(--user-radius-s);
+  background: var(--user-color-info-tint);
+  color: var(--user-color-text);
+  font-size: var(--user-font-size-body);
+  line-height: 1.6;
+  white-space: pre-line;
+}
+
+/* ---------- zoneLayout="grid"（1-8・3-7）：行見出し×列見出しの表のマスを枠にする ---------- */
+.zone-classify-mini-work__grid {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+  margin-bottom: var(--user-space-lg);
+}
+
+.zone-classify-mini-work__grid th,
+.zone-classify-mini-work__grid td {
+  border: 1px solid var(--user-color-border);
+  padding: var(--user-space-sm);
+  vertical-align: top;
+  text-align: left;
+}
+
+.zone-classify-mini-work__grid th {
+  font-size: var(--user-font-size-caption);
+  font-weight: var(--user-font-weight-bold);
+  color: var(--user-color-text-secondary);
+  background: var(--user-color-surface-alt);
+}
+
+.zone-classify-mini-work__grid th[scope='row'],
+.zone-classify-mini-work__grid-corner {
+  width: 9em;
+}
+
+.zone-classify-mini-work__grid th[scope='col'] {
+  text-align: center;
+}
+
+.zone-classify-mini-work__cell {
+  position: relative;
+  min-height: 56px;
+}
+
+.zone-classify-mini-work__cell .zone-classify-mini-work__card {
+  width: 100%;
+}
+
+/* 読み上げ用にだけ残す文字（マスの名前） */
+.zone-classify-mini-work__visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* ---------- poolPlacement="side"（3-7）：左に枠、右にカード置き場 ---------- */
+.zone-classify-mini-work__side-layout {
+  display: grid;
+  grid-template-columns: 1fr 200px;
+  gap: var(--user-space-md);
+  align-items: start;
+}
+
+.zone-classify-mini-work--pool-side .zone-classify-mini-work__pool {
+  margin-bottom: 0;
+}
+
+.zone-classify-mini-work--pool-side .zone-classify-mini-work__pool-zone {
+  flex-direction: column;
+  flex-wrap: nowrap;
+  padding: var(--user-space-sm);
+}
+
+.zone-classify-mini-work--pool-side .zone-classify-mini-work__pool-zone .zone-classify-mini-work__card {
+  width: 100%;
+}

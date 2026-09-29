@@ -1,0 +1,55 @@
+/*
+ * ミニワーク3-8「理由を考えよう」専用のスタイル。
+ * 題材の中の2つの案の説明と、振り返りで表示する回答例の表。
+ */
+
+.batch-or-realtime-mini-work__plans {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--user-space-sm);
+  margin: var(--user-space-sm) 0 0;
+}
+
+.batch-or-realtime-mini-work__plan {
+  padding: var(--user-space-sm);
+  border-radius: var(--user-radius-s);
+  background: var(--user-color-surface);
+}
+
+.batch-or-realtime-mini-work__plan dt {
+  font-weight: var(--user-font-weight-bold);
+}
+
+.batch-or-realtime-mini-work__plan dd {
+  margin: var(--user-space-xs) 0 0;
+  font-size: var(--user-font-size-caption);
+  color: var(--user-color-text-secondary);
+  line-height: 1.6;
+}
+
+.batch-or-realtime-mini-work__example {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+  background: var(--user-color-surface);
+}
+
+.batch-or-realtime-mini-work__example th,
+.batch-or-realtime-mini-work__example td {
+  border: 1px solid var(--user-color-border);
+  padding: var(--user-space-sm);
+  font-size: var(--user-font-size-caption);
+  text-align: left;
+  vertical-align: top;
+  line-height: 1.6;
+}
+
+.batch-or-realtime-mini-work__example th {
+  font-weight: var(--user-font-weight-bold);
+  color: var(--user-color-text-secondary);
+  background: var(--user-color-surface-alt);
+}
+
+.batch-or-realtime-mini-work__example th[scope='row'] {
+  width: 7em;
+}

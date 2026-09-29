@@ -1,0 +1,82 @@
+/*
+ * ミニワーク3-6「必要なデータを追加してみよう！」専用のスタイル。
+ * 左に出勤記録棚の表（共通のDataTable）、右に位置情報のカードを並べる。
+ */
+
+.add-location-mini-work__columns {
+  display: grid;
+  grid-template-columns: 1fr 200px;
+  gap: var(--user-space-lg);
+  align-items: start;
+  margin-bottom: var(--user-space-lg);
+}
+
+/* 表の一番下の、カードを置く空の行 */
+.add-location-mini-work__empty-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 36px;
+  margin-top: var(--user-space-xs);
+  box-sizing: border-box;
+  border: 2px dashed var(--user-color-accent);
+  border-radius: var(--user-radius-s);
+  background: var(--user-color-accent-tint);
+  font-size: var(--user-font-size-caption);
+  color: var(--user-color-text-secondary);
+}
+
+.add-location-mini-work__card-label {
+  margin: 0 0 var(--user-space-sm);
+  font-size: var(--user-font-size-caption);
+  color: var(--user-color-text-secondary);
+}
+
+.add-location-mini-work__card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  width: 100%;
+  box-sizing: border-box;
+  padding: var(--user-space-sm);
+  background: var(--user-color-surface);
+  border: 1px solid var(--user-color-border);
+  border-radius: var(--user-radius-s);
+  box-shadow: var(--user-shadow-card);
+  text-align: left;
+}
+
+.add-location-mini-work__card-title {
+  font-size: var(--user-font-size-body);
+  font-weight: var(--user-font-weight-bold);
+}
+
+.add-location-mini-work__card-text {
+  font-size: var(--user-font-size-caption);
+  color: var(--user-color-text-secondary);
+}
+
+.add-location-mini-work__card-empty {
+  margin: 0;
+  font-size: var(--user-font-size-caption);
+  color: var(--user-color-text-tertiary);
+}
+
+/* 機能①の文の中の「位置情報」 */
+.add-location-mini-work__mark {
+  padding: 0 2px;
+  border-radius: 3px;
+  background: var(--user-color-accent);
+  color: #fff;
+}
+
+.add-location-mini-work__message {
+  margin: 0 0 var(--user-space-lg);
+  padding: var(--user-space-md);
+  border-radius: var(--user-radius-s);
+  background: var(--user-color-info-tint);
+  color: var(--user-color-text);
+  font-size: var(--user-font-size-body);
+  line-height: 1.6;
+}
