@@ -1,0 +1,83 @@
+/*
+ * 選択式の答え合わせミニワーク共通画面（ChoiceJudgeMiniWork: 4-3、4-4・4-5・5-2〜5-4の想定）のスタイル。
+ * 各問を「左に状況の文、右に選択肢のボタン」の1行で並べる。ボタンの見た目は共通の.user-choice。
+ */
+
+.choice-judge-mini-work__list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--user-space-sm);
+  margin: 0 0 var(--user-space-lg);
+  padding: 0;
+  list-style: none;
+}
+
+.choice-judge-mini-work__item {
+  padding: var(--user-space-sm) var(--user-space-md);
+  border: 1px solid var(--user-color-border);
+  border-radius: var(--user-radius-m);
+  background: var(--user-color-surface);
+}
+
+.choice-judge-mini-work__item--incorrect {
+  background: var(--user-color-incorrect-tint);
+}
+
+.choice-judge-mini-work__row {
+  display: grid;
+  grid-template-columns: 1fr minmax(240px, 40%);
+  align-items: center;
+  gap: var(--user-space-md);
+}
+
+.choice-judge-mini-work__text {
+  margin: 0;
+  font-size: var(--user-font-size-body);
+  line-height: 1.6;
+}
+
+.choice-judge-mini-work__choices {
+  display: grid;
+  gap: var(--user-space-xs);
+}
+
+/* ラジオボタンを隠し、ラベル全体をボタンとして見せる */
+.choice-judge-mini-work__choice {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  text-align: center;
+}
+
+.choice-judge-mini-work__choice:has(input:disabled) {
+  cursor: default;
+}
+
+.choice-judge-mini-work__choice:focus-within {
+  outline: 2px solid var(--user-color-primary);
+  outline-offset: 2px;
+}
+
+.choice-judge-mini-work__radio {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* 答え合わせ後に問の一覧の下へ表示する内容（4-4の3点セットの図など） */
+.choice-judge-mini-work__after-check {
+  margin-bottom: var(--user-space-lg);
+}
+
+/* 答え合わせ前に選んでいるボタン */
+.choice-judge-mini-work__choice--selected {
+  border-color: var(--user-color-primary);
+  background: var(--user-color-primary-tint);
+  color: var(--user-color-primary);
+  font-weight: var(--user-font-weight-bold);
+}

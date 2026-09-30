@@ -7,6 +7,7 @@ export const episode5_5: Episode = {
   id: '5-5',
   phase: 5,
   title: '簡単なWBSを作ってみよう',
+  nextAssignment: '5-kadai', // 読み終えたら5章の課題ページへ進む（5-6は課題のあとの話）
   lines: [
     {
       speaker: 'doi',

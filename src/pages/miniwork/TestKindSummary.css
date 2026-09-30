@@ -1,0 +1,82 @@
+/*
+ * テストの種類のまとめ図（TestKindSummary: 4-5）。
+ * ○×の色（correct/incorrect）と混同しないよう、帯は4-4の図と同じく primary（valid）と accent（invalid）で色分けする。
+ */
+
+.test-kind-summary {
+  margin: 0;
+  padding: var(--user-space-md);
+  border: 1px solid var(--user-color-border);
+  border-radius: var(--user-radius-m);
+  background: var(--user-color-surface);
+}
+
+.test-kind-summary__title {
+  margin-bottom: var(--user-space-md);
+  font-weight: var(--user-font-weight-bold);
+}
+
+/* 1行目に帯、2行目にカードを並べる */
+.test-kind-summary__grid {
+  display: grid;
+  gap: var(--user-space-xs) var(--user-space-sm);
+}
+
+.test-kind-summary__band {
+  padding: var(--user-space-xs) 0;
+  border-radius: var(--user-radius-s);
+  font-size: var(--user-font-size-caption);
+  font-weight: var(--user-font-weight-bold);
+  text-align: center;
+}
+
+.test-kind-summary__band--valid {
+  background: var(--user-color-primary-tint);
+  color: var(--user-color-primary);
+}
+
+.test-kind-summary__band--invalid {
+  background: var(--user-color-accent-tint);
+  color: var(--user-color-accent);
+}
+
+.test-kind-summary__card {
+  padding: var(--user-space-sm) var(--user-space-md);
+  border: 1px solid var(--user-color-border-strong);
+  border-radius: var(--user-radius-s);
+  background: var(--user-color-surface);
+}
+
+.test-kind-summary__name {
+  margin: 0 0 var(--user-space-xs);
+  font-size: var(--user-font-size-body);
+  font-weight: var(--user-font-weight-bold);
+}
+
+.test-kind-summary__name--valid {
+  color: var(--user-color-primary);
+}
+
+.test-kind-summary__name--invalid {
+  color: var(--user-color-accent);
+}
+
+.test-kind-summary__description {
+  margin: 0 0 var(--user-space-xs);
+  font-size: var(--user-font-size-caption);
+  line-height: 1.6;
+}
+
+.test-kind-summary__examples {
+  margin: 0;
+  font-size: var(--user-font-size-caption);
+  color: var(--user-color-text-secondary);
+  line-height: 1.6;
+}
+
+.test-kind-summary__caption {
+  margin: var(--user-space-md) 0 0;
+  font-size: var(--user-font-size-body);
+  font-weight: var(--user-font-weight-bold);
+  line-height: 1.6;
+}

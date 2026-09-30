@@ -22,6 +22,17 @@
   color: var(--user-color-incorrect);
 }
 
+/* 解説の頭に付けるラベル（4-3の「ひっかけ問題」など） */
+.judgement-feedback__tag {
+  display: inline-block;
+  margin-right: var(--user-space-xs);
+  padding: 0 var(--user-space-sm);
+  border-radius: var(--user-radius-pill);
+  background: var(--user-color-accent-tint);
+  color: var(--user-color-accent);
+  font-weight: var(--user-font-weight-bold);
+}
+
 .judgement-feedback__explanation {
   margin: var(--user-space-xs) 0 0;
   font-size: var(--user-font-size-caption);

@@ -14,7 +14,8 @@ interface ReflectionMiniWorkProps {
   onComplete: () => void;
   title: string;
   question: string;
-  subject?: ReactNode; // 画面上部の題材
+  // 画面上部の題材。完了後に見た目を変えたいとき（4-1で一覧表の行を強調する など）は関数で渡す
+  subject?: ReactNode | ((state: { submitted: boolean }) => ReactNode);
   hint?: string;
   choices?: ReflectionChoice[]; // 指定したときだけラジオボタンを出す（3-8）
   choiceLegend?: string; // ラジオボタンの見出し
@@ -114,7 +115,7 @@ export function ReflectionMiniWork({
       <h1>{title}</h1>
       <p className="user-mini-work__question">{question}</p>
 
-      {subject}
+      {typeof subject === 'function' ? subject({ submitted }) : subject}
       {hint && <p className="reflection-mini-work__hint">ヒント：{hint}</p>}
 
       {choices && (

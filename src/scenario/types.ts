@@ -27,4 +27,7 @@ export interface Episode {
   phase: number; // 1〜5
   title: string;
   lines: ScenarioLine[];
+  // 最後の行を読み終えたら、メニューではなくこの課題（lesson_items.item_key）のページへ進む。
+  // 課題のあとに続く話がある章（4章・5章）で、課題の直前の話に指定する。
+  nextAssignment?: string;
 }

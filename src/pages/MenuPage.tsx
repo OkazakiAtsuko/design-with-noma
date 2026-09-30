@@ -75,6 +75,15 @@ function buildPhaseAccordionData(
       (item) => item.phase_id === phase.id && item.is_assignment,
     );
 
+    // 課題は、課題より前（sort_orderが小さい）の話をすべて読み終えたら開く。
+    // 4章・5章のように課題のあとに続く話がある章では、その話を読む前に課題に挑戦できる。
+    // 一覧でも課題カードをその位置（前の話の直後）に表示する。
+    const episodesBeforeAssignment = assignmentItem
+      ? phaseEpisodes.filter((item) => item.sort_order < assignmentItem.sort_order)
+      : [];
+    const assignmentLocked =
+      !hasEpisodes || !episodesBeforeAssignment.every((item) => completedIds.has(item.id));
+
     return {
       id: phase.id,
       name: phase.name,
@@ -83,7 +92,12 @@ function buildPhaseAccordionData(
       total: phaseEpisodes.length,
       episodes,
       assignment: assignmentItem
-        ? { itemKey: assignmentItem.item_key, title: assignmentItem.title, locked: !isComplete }
+        ? {
+            itemKey: assignmentItem.item_key,
+            title: assignmentItem.title,
+            locked: assignmentLocked,
+            position: episodesBeforeAssignment.length,
+          }
         : null,
     };
   });

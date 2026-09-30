@@ -1,0 +1,53 @@
+/*
+ * 実行結果の一覧表（ResultTable: 4-1）。
+ * 見た目は3-8の回答例の表（.batch-or-realtime-mini-work__example）に合わせる。
+ */
+
+.result-table {
+  margin-top: var(--user-space-sm);
+}
+
+.result-table__table {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+  background: var(--user-color-surface);
+}
+
+.result-table__caption {
+  margin-bottom: var(--user-space-xs);
+  font-size: var(--user-font-size-caption);
+  font-weight: var(--user-font-weight-bold);
+  color: var(--user-color-text-secondary);
+  text-align: left;
+}
+
+.result-table__table th,
+.result-table__table td {
+  border: 1px solid var(--user-color-border);
+  padding: var(--user-space-sm);
+  font-size: var(--user-font-size-caption);
+  text-align: left;
+  vertical-align: top;
+  line-height: 1.6;
+}
+
+.result-table__table th {
+  font-weight: var(--user-font-weight-bold);
+  color: var(--user-color-text-secondary);
+  background: var(--user-color-surface-alt);
+}
+
+/* 完了後に強調する行（色は3-4・3-6の強調と同じ） */
+.result-table__row--highlighted td {
+  background: var(--user-color-accent-tint);
+  font-weight: var(--user-font-weight-bold);
+}
+
+.result-table__note {
+  margin: var(--user-space-sm) 0 0;
+  font-size: var(--user-font-size-caption);
+  font-weight: var(--user-font-weight-bold);
+  color: var(--user-color-accent);
+  line-height: 1.6;
+}

@@ -1,0 +1,43 @@
+/*
+ * 横並びの流れ図（StepFlow: 4-3）。
+ */
+
+.step-flow {
+  display: flex;
+  align-items: stretch;
+  gap: var(--user-space-sm);
+  margin: var(--user-space-sm) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.step-flow__step {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--user-space-xs);
+  padding: var(--user-space-sm) var(--user-space-md);
+  border: 1px solid var(--user-color-border-strong);
+  border-radius: var(--user-radius-s);
+  background: var(--user-color-surface);
+}
+
+.step-flow__actor {
+  font-size: var(--user-font-size-caption);
+  font-weight: var(--user-font-weight-bold);
+  color: var(--user-color-primary);
+}
+
+.step-flow__action {
+  font-size: var(--user-font-size-body);
+  font-weight: var(--user-font-weight-bold);
+  line-height: 1.6;
+}
+
+.step-flow__arrow {
+  display: flex;
+  align-items: center;
+  font-size: var(--user-font-size-h2);
+  font-weight: var(--user-font-weight-bold);
+  color: var(--user-color-primary);
+}

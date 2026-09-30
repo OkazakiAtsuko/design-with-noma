@@ -178,7 +178,8 @@ export function GamePage() {
   function handleNextLine() {
     if (isLastLine) {
       void saveProgress(null, 'completed');
-      navigate('/menu');
+      // 課題の直前の話（4.4・5.5）は、メニューではなく課題ページへ進む
+      navigate(episode.nextAssignment ? `/assignment/${encodeURIComponent(episode.nextAssignment)}` : '/menu');
       return;
     }
     const next = entryIndex + 1;
@@ -230,7 +231,7 @@ export function GamePage() {
               variant={isLastLine ? 'accent' : 'primary'}
               onClick={handleNextLine}
             >
-              {isLastLine ? 'メニューにもどる' : 'つぎへ'}
+              {isLastLine ? (episode.nextAssignment ? '課題へすすむ' : 'メニューにもどる') : 'つぎへ'}
             </Button>
           </div>
         </div>

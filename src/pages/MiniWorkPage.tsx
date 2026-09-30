@@ -6,16 +6,21 @@ import { AttendanceFlowchartMiniWork } from './miniwork/AttendanceFlowchartMiniW
 import { AttendanceLoopFlowchartMiniWork } from './miniwork/AttendanceLoopFlowchartMiniWork';
 import { AttendanceTableClassifyMiniWork } from './miniwork/AttendanceTableClassifyMiniWork';
 import { BatchOrRealtimeMiniWork } from './miniwork/BatchOrRealtimeMiniWork';
+import { BoundaryValueJudgeMiniWork } from './miniwork/BoundaryValueJudgeMiniWork';
 import { ChoiceMiniWork } from './miniwork/ChoiceMiniWork';
+import { CorrectionRequestJudgeMiniWork } from './miniwork/CorrectionRequestJudgeMiniWork';
 import { DesignTriadClassifyMiniWork } from './miniwork/DesignTriadClassifyMiniWork';
 import { FeatureSplitMiniWork } from './miniwork/FeatureSplitMiniWork';
 import { ForgotAttendanceFlowchartMiniWork } from './miniwork/ForgotAttendanceFlowchartMiniWork';
 import { GranularityClassifyMiniWork } from './miniwork/GranularityClassifyMiniWork';
 import { HearRequestsMiniWork } from './miniwork/HearRequestsMiniWork';
 import { InputMethodTradeoffMiniWork } from './miniwork/InputMethodTradeoffMiniWork';
+import { InvalidValueJudgeMiniWork } from './miniwork/InvalidValueJudgeMiniWork';
+import { LateCheckReflectionMiniWork } from './miniwork/LateCheckReflectionMiniWork';
 import { OrigamiFlowchartMiniWork } from './miniwork/OrigamiFlowchartMiniWork';
 import { OrigamiInstructionMiniWork } from './miniwork/OrigamiInstructionMiniWork';
 import { OrigamiOrderMiniWork } from './miniwork/OrigamiOrderMiniWork';
+import { OvertimeAlertReflectionMiniWork } from './miniwork/OvertimeAlertReflectionMiniWork';
 import { PartChoiceMiniWork } from './miniwork/PartChoiceMiniWork';
 import { RecordFieldChecklistMiniWork } from './miniwork/RecordFieldChecklistMiniWork';
 import { RequestClassifyMiniWork } from './miniwork/RequestClassifyMiniWork';
@@ -61,6 +66,11 @@ const MINI_WORK_REGISTRY: Record<string, (props: MiniWorkComponentProps) => Reac
   '3-6': (props) => <AddLocationFieldMiniWork {...props} />,
   '3-7': (props) => <InputMethodTradeoffMiniWork {...props} />,
   '3-8': (props) => <BatchOrRealtimeMiniWork {...props} />,
+  '4-1': (props) => <LateCheckReflectionMiniWork {...props} />,
+  '4-2': (props) => <OvertimeAlertReflectionMiniWork {...props} />,
+  '4-3': (props) => <CorrectionRequestJudgeMiniWork {...props} />,
+  '4-4': (props) => <BoundaryValueJudgeMiniWork {...props} />,
+  '4-5': (props) => <InvalidValueJudgeMiniWork {...props} />,
 };
 
 export function MiniWorkPage() {
