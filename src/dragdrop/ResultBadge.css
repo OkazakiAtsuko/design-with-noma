@@ -20,3 +20,9 @@
   background: var(--user-color-incorrect-tint);
   color: var(--user-color-incorrect);
 }
+
+/* どちらとも言える（5-1）。○とも×とも区別できる色にする */
+.dragdrop-result-badge--ambiguous {
+  background: var(--user-color-info-tint);
+  color: var(--user-color-info);
+}

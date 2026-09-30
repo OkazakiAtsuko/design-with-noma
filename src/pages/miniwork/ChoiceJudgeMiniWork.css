@@ -1,5 +1,5 @@
 /*
- * 選択式の答え合わせミニワーク共通画面（ChoiceJudgeMiniWork: 4-3、4-4・4-5・5-2〜5-4の想定）のスタイル。
+ * 選択式の答え合わせミニワーク共通画面（ChoiceJudgeMiniWork: 4-3〜4-5・5-2、5-3・5-4の想定）のスタイル。
  * 各問を「左に状況の文、右に選択肢のボタン」の1行で並べる。ボタンの見た目は共通の.user-choice。
  */
 
@@ -23,9 +23,10 @@
   background: var(--user-color-incorrect-tint);
 }
 
+/* 右のボタン部分は中身に合わせた幅にする（3択でもラベルが収まるように。5-2） */
 .choice-judge-mini-work__row {
   display: grid;
-  grid-template-columns: 1fr minmax(240px, 40%);
+  grid-template-columns: 1fr auto;
   align-items: center;
   gap: var(--user-space-md);
 }
@@ -41,9 +42,12 @@
   gap: var(--user-space-xs);
 }
 
-/* ラジオボタンを隠し、ラベル全体をボタンとして見せる */
+/* ラジオボタンを隠し、ラベル全体をボタンとして見せる。
+   列は1frなので、一番長いラベルに合わせて全ボタンが同じ幅になる。最低幅は2択（4-3〜4-5）の見た目に合わせる */
 .choice-judge-mini-work__choice {
   position: relative;
+  min-width: 7em;
+  white-space: nowrap;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -72,6 +76,50 @@
 /* 答え合わせ後に問の一覧の下へ表示する内容（4-4の3点セットの図など） */
 .choice-judge-mini-work__after-check {
   margin-bottom: var(--user-space-lg);
+}
+
+/* afterCheckに文章だけのまとめを渡すときの見た目（5-2）。仕分けの共通画面のまとめ（.zone-classify-mini-work__explanation）と同じ */
+.choice-judge-mini-work__summary {
+  margin: 0;
+  padding: var(--user-space-md);
+  border-radius: var(--user-radius-s);
+  background: var(--user-color-info-tint);
+  color: var(--user-color-text);
+  font-size: var(--user-font-size-body);
+  line-height: 1.6;
+  white-space: pre-line;
+}
+
+/* 判断のヒント。最初は閉じておき、必要な人だけが「ヒントを見る」で開く（5-2） */
+.choice-judge-mini-work__hint {
+  margin: 0 0 var(--user-space-lg);
+  font-size: var(--user-font-size-caption);
+  color: var(--user-color-text-secondary);
+}
+
+.choice-judge-mini-work__hint summary {
+  display: inline-block;
+  padding: var(--user-space-xs) 0;
+  font-weight: var(--user-font-weight-bold);
+  color: var(--user-color-primary);
+  cursor: pointer;
+}
+
+.choice-judge-mini-work__hint summary::before {
+  content: '▶ ';
+}
+
+.choice-judge-mini-work__hint[open] summary::before {
+  content: '▼ ';
+}
+
+.choice-judge-mini-work__hint summary::-webkit-details-marker {
+  display: none;
+}
+
+.choice-judge-mini-work__hint p {
+  margin: var(--user-space-xs) 0 0;
+  line-height: 1.6;
 }
 
 /* 答え合わせ前に選んでいるボタン */

@@ -113,6 +113,18 @@
   font-size: var(--user-font-size-body);
 }
 
+/* どちらとも言えるカード（5-1）の△とラベル */
+.zone-classify-mini-work__ambiguous {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: var(--user-space-xs);
+  font-size: var(--user-font-size-caption);
+  font-weight: var(--user-font-weight-bold);
+  color: var(--user-color-info);
+  white-space: nowrap;
+}
+
 /* 見出しのないカードは本文と○×が同じ行に並ぶため、下の余白をなくす */
 .zone-classify-mini-work__card-header:only-child {
   margin-bottom: 0;

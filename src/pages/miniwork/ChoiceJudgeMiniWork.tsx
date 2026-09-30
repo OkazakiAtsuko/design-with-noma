@@ -13,13 +13,15 @@ interface ChoiceJudgeMiniWorkProps<TChoiceId extends string> {
   title: string;
   question: string;
   subject?: ReactNode; // 画面上部の題材（4-3の修正申請の流れ図など）
+  // 判断のヒント（5-2の目安など）。必要な人だけが見られるよう、最初は閉じておき「ヒントを見る」で開く
+  hint?: string;
   choices: JudgeChoice<TChoiceId>[]; // 各問に並べる選択肢（2択・3択）
   items: JudgeItem<TChoiceId>[]; // 出題する問（表示順はランダム）
   afterCheck?: ReactNode; // 答え合わせ後に問の一覧の下へ表示する内容（4-4の3点セットの図など）
 }
 
 // 「各問について選択肢から1つ選ぶ → 答え合わせ → 完了」形式のミニワーク共通の画面
-// （4-3、4-4・4-5・5-2〜5-4でも使う想定）。選び直しができ、全問選ぶと答え合わせできる。
+// （4-3〜4-5・5-2、5-3・5-4でも使う想定）。選択肢の数（2択・3択）は渡したchoicesの数で決まる。選び直しができ、全問選ぶと答え合わせできる。
 // 答え合わせ後は各問に○×・正しい選択・解説を表示する。進捗は「完了」を押した時点で記録する。
 export function ChoiceJudgeMiniWork<TChoiceId extends string>({
   itemKey,
@@ -27,6 +29,7 @@ export function ChoiceJudgeMiniWork<TChoiceId extends string>({
   title,
   question,
   subject,
+  hint,
   choices,
   items,
   afterCheck,
@@ -103,6 +106,12 @@ export function ChoiceJudgeMiniWork<TChoiceId extends string>({
       <p className="user-mini-work__question">{question}</p>
 
       {subject}
+      {hint && (
+        <details className="choice-judge-mini-work__hint">
+          <summary>ヒントを見る</summary>
+          <p>{hint}</p>
+        </details>
+      )}
 
       <ol className="choice-judge-mini-work__list">
         {shuffledItems.map((item) => {

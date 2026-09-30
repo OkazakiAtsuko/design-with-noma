@@ -76,6 +76,7 @@ export const episode5_4: Episode = {
     {
       speaker: 'doi',
       text: 'この2つのどちらかに当てはまったら、早めに言うべきサインだ。',
+      miniWork: '5-4',
     },
     { speaker: 'noma', text: '1と4、6は"その場で解決できてる"やつで、\n2、3、5は"自分だけじゃどうにもならない"やつっすね。' },
     { speaker: 'doi', text: 'その通り。\n全部を報告する必要は無い。' },

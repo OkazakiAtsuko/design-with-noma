@@ -10,6 +10,7 @@ import { BoundaryValueJudgeMiniWork } from './miniwork/BoundaryValueJudgeMiniWor
 import { ChoiceMiniWork } from './miniwork/ChoiceMiniWork';
 import { CorrectionRequestJudgeMiniWork } from './miniwork/CorrectionRequestJudgeMiniWork';
 import { DesignTriadClassifyMiniWork } from './miniwork/DesignTriadClassifyMiniWork';
+import { EstimateOverlookClassifyMiniWork } from './miniwork/EstimateOverlookClassifyMiniWork';
 import { FeatureSplitMiniWork } from './miniwork/FeatureSplitMiniWork';
 import { ForgotAttendanceFlowchartMiniWork } from './miniwork/ForgotAttendanceFlowchartMiniWork';
 import { GranularityClassifyMiniWork } from './miniwork/GranularityClassifyMiniWork';
@@ -22,11 +23,14 @@ import { OrigamiInstructionMiniWork } from './miniwork/OrigamiInstructionMiniWor
 import { OrigamiOrderMiniWork } from './miniwork/OrigamiOrderMiniWork';
 import { OvertimeAlertReflectionMiniWork } from './miniwork/OvertimeAlertReflectionMiniWork';
 import { PartChoiceMiniWork } from './miniwork/PartChoiceMiniWork';
+import { ProgressSignJudgeMiniWork } from './miniwork/ProgressSignJudgeMiniWork';
 import { RecordFieldChecklistMiniWork } from './miniwork/RecordFieldChecklistMiniWork';
+import { ReportDecisionJudgeMiniWork } from './miniwork/ReportDecisionJudgeMiniWork';
 import { RequestClassifyMiniWork } from './miniwork/RequestClassifyMiniWork';
 import { SpecDraftMiniWork } from './miniwork/SpecDraftMiniWork';
 import { SpecMatchMiniWork } from './miniwork/SpecMatchMiniWork';
 import { StickerMiniWork } from './miniwork/StickerMiniWork';
+import { TaskGranularityJudgeMiniWork } from './miniwork/TaskGranularityJudgeMiniWork';
 import { UmbrellaFlowchartMiniWork } from './miniwork/UmbrellaFlowchartMiniWork';
 import { WordClickMiniWork } from './miniwork/WordClickMiniWork';
 
@@ -71,6 +75,10 @@ const MINI_WORK_REGISTRY: Record<string, (props: MiniWorkComponentProps) => Reac
   '4-3': (props) => <CorrectionRequestJudgeMiniWork {...props} />,
   '4-4': (props) => <BoundaryValueJudgeMiniWork {...props} />,
   '4-5': (props) => <InvalidValueJudgeMiniWork {...props} />,
+  '5-1': (props) => <EstimateOverlookClassifyMiniWork {...props} />,
+  '5-2': (props) => <TaskGranularityJudgeMiniWork {...props} />,
+  '5-3': (props) => <ProgressSignJudgeMiniWork {...props} />,
+  '5-4': (props) => <ReportDecisionJudgeMiniWork {...props} />,
 };
 
 export function MiniWorkPage() {

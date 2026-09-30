@@ -10,6 +10,7 @@ import { DropZone } from '../../dragdrop/DropZone';
 import { ResultBadge } from '../../dragdrop/ResultBadge';
 import { useZoneClassification } from '../../dragdrop/useZoneClassification';
 import { DataTableHeading, DataTableRowContent } from './DataTable';
+import { resolveAmbiguousCards } from './ambiguousCards';
 import { resolveInterchangeableCards } from './interchangeableCards';
 import './ZoneClassifyMiniWork.css';
 
@@ -30,6 +31,10 @@ export interface ClassifyCard {
   // 入れ替えてもよいカードのグループ（3-4の2枚の「社員ID」など）。同じグループのカードは、
   // どのカードがどの枠に入っても、各枠に正しい枚数ずつ入っていれば正解とする
   interchangeableGroup?: string;
+  // どちらとも言えるカード（5-1の「完成後、自分で動作確認する時間」）。zoneIdsのどの枠に置いても正解とし、
+  // ○の代わりに△とlabelを表示する。correctZoneIdは、zoneIds以外の枠に置いたときの移動先になる。
+  // interchangeableGroupとは同時に指定しない（入れ替えの割り当てはcorrectZoneIdだけを見るため）
+  ambiguous?: { zoneIds: string[]; label: string };
 }
 
 interface ZoneClassifyMiniWorkProps {
@@ -64,7 +69,7 @@ interface ZoneClassifyMiniWorkProps {
   explanation?: string; // 答え合わせ後に、枠の下に1つだけ表示する全体の解説
 }
 
-// 「カードを決まった枠にドラッグ&ドロップで仕分けて答え合わせ」形式のミニワーク共通の画面（1-7・1-8・3-2〜3-5・3-7）。
+// 「カードを決まった枠にドラッグ&ドロップで仕分けて答え合わせ」形式のミニワーク共通の画面（1-7・1-8・3-2〜3-5・3-7・5-1）。
 // 1つの枠に複数のカードを入れられる（singleItemPerZoneで1枠1枚にもできる）。答え合わせでは○×を表示し、不正解のカードは正しい枠へ移動して、
 // すべてのカードに解説を表示する。各ミニワークは枠・カード・文言を渡すだけにする。
 export function ZoneClassifyMiniWork({
@@ -101,6 +106,8 @@ export function ZoneClassifyMiniWork({
   const [orderedCardIds] = useState(() => (shuffleCards ? shuffle(cardIds) : cardIds));
   // 答え合わせで決まった「各カードがどのカードの正解（枠と解説）を受け持つか」（入れ替えてもよいカード用）
   const [resolvedSources, setResolvedSources] = useState<Record<string, ClassifyCard> | null>(null);
+  // 答え合わせで△（どちらとも言える）になったカードのid
+  const [ambiguousIds, setAmbiguousIds] = useState<Set<string>>(() => new Set());
 
   useEffect(() => {
     async function load() {
@@ -127,9 +134,12 @@ export function ZoneClassifyMiniWork({
   }
 
   function handleCheckAnswers() {
+    // ①入れ替えてもよいカードの受け持ちを決め、②どちらとも言えるカードの正解の枠を決めてから判定する
     const resolved = resolveInterchangeableCards(cards, assignments);
+    const { correctZoneByCardId, ambiguousIds: nextAmbiguousIds } = resolveAmbiguousCards(cards, resolved, assignments);
     setResolvedSources(resolved);
-    checkAnswers(Object.fromEntries(cards.map((card) => [card.id, resolved[card.id].correctZoneId])));
+    setAmbiguousIds(nextAmbiguousIds);
+    checkAnswers(correctZoneByCardId);
   }
 
   async function handleFinish() {
@@ -169,8 +179,20 @@ export function ZoneClassifyMiniWork({
     return <p className="zone-classify-mini-work__card-explanation">{source.explanation}</p>;
   }
 
+  // 答え合わせ後の○×（どちらとも言えるカードは△と「どちらとも言える」などのラベル）
+  function renderResult(card: ClassifyCard) {
+    if (!checked || !results) return null;
+    if (!ambiguousIds.has(card.id)) return <ResultBadge correct={results[card.id]} />;
+    return (
+      <span className="zone-classify-mini-work__ambiguous">
+        <ResultBadge correct ambiguous />
+        {card.ambiguous?.label}
+      </span>
+    );
+  }
+
   function renderCard(card: ClassifyCard) {
-    const badge = checked && results && <ResultBadge correct={results[card.id]} />;
+    const badge = renderResult(card);
     return (
       <DraggableChip key={card.id} id={card.id} disabled={checked} className="zone-classify-mini-work__card">
         {card.title !== undefined ? (
@@ -206,7 +228,7 @@ export function ZoneClassifyMiniWork({
         <DataTableRowContent
           title={card.title}
           text={card.text}
-          trailing={checked && results && <ResultBadge correct={results[card.id]} />}
+          trailing={renderResult(card)}
         />
         {renderExplanation(card)}
       </DraggableChip>
