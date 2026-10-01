@@ -131,6 +131,7 @@ export function WordClickMiniWork({ itemKey, onComplete }: WordClickMiniWorkProp
       <p className="user-mini-work__progress">
         {step + 1} / {content.questions.length}問
       </p>
+      <p className="user-mini-work__question">曖昧な言葉をクリックしよう</p>
 
       <p className="word-click-mini-work__sentence">
         {question.segments.map((segment, index) => (

@@ -1,8 +1,10 @@
 import { useEffect, useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useLocation, useNavigate } from 'react-router-dom';
+import { CHARACTERS } from '../assets/characters';
 import { supabase } from '../lib/supabase';
 import { useAuth } from '../lib/useAuth';
 import { DialogueBox } from '../user/components/DialogueBox';
+import { MENU_GREETINGS } from '../user/menuGreetings';
 import { ProgressBar } from '../user/components/ProgressBar';
 import type { EpisodeViewModel } from '../user/components/EpisodeList';
 import { PhaseAccordionItem, type PhaseAccordionData, type PhaseStatus } from '../user/components/PhaseAccordion';
@@ -103,9 +105,49 @@ function buildPhaseAccordionData(
   });
 }
 
+// ゲーム画面で話を読み終えてメニューへ戻るときに渡す情報
+export interface MenuLocationState {
+  finishedItemKey?: string; // 読み終えた話のitem_key（'1.5'など）
+}
+
+// 話を読み終えてメニューへ戻ったときに、開いておく章を決める。
+// - 読み終えた話が、章の課題の直前の話（1.5・2.6・3.5など）なら、課題に進めるようその章を開く
+// - 課題がその話より前にある／課題がない章で、章の最後の話を読み終えたなら、次の章を開く（4.5・5.6など）
+// - どちらでもない（章の途中の話など）ときはnullを返し、今までどおり進行中の章を開く
+function findFocusPhaseId(
+  phases: PhaseRow[],
+  lessonItems: LessonItemRow[],
+  finishedItemKey: string | undefined,
+): string | null {
+  const finished = lessonItems.find((item) => item.item_key === finishedItemKey && isEpisodeItem(item));
+  if (!finished) return null;
+
+  const phaseEpisodes = lessonItems
+    .filter((item) => item.phase_id === finished.phase_id && isEpisodeItem(item))
+    .sort((a, b) => a.sort_order - b.sort_order);
+  const assignmentItem = lessonItems.find((item) => item.phase_id === finished.phase_id && item.is_assignment);
+
+  if (assignmentItem) {
+    const episodesBeforeAssignment = phaseEpisodes.filter((item) => item.sort_order < assignmentItem.sort_order);
+    if (episodesBeforeAssignment.at(-1)?.id === finished.id) return finished.phase_id;
+  }
+
+  if (phaseEpisodes.at(-1)?.id === finished.id) {
+    const phaseIndex = phases.findIndex((phase) => phase.id === finished.phase_id);
+    return phases[phaseIndex + 1]?.id ?? null;
+  }
+
+  return null;
+}
+
 export function MenuPage() {
   const { session } = useAuth();
   const navigate = useNavigate();
+  const location = useLocation();
+  const finishedItemKey = (location.state as MenuLocationState | null)?.finishedItemKey;
+  const [focusPhaseId, setFocusPhaseId] = useState<string | null>(null);
+  // メニューを表示するたびに、セリフをランダムに1つ選ぶ（表示中は変えない）
+  const [greeting] = useState(() => MENU_GREETINGS[Math.floor(Math.random() * MENU_GREETINGS.length)]);
 
   const [progressSummary, setProgressSummary] = useState<{
     completed: number;
@@ -118,7 +160,7 @@ export function MenuPage() {
     async function load() {
       if (!session) return;
 
-      const [phasesRes, itemsRes, progressRes, totalRes] = await Promise.all([
+      const [phasesRes, itemsRes, progressRes] = await Promise.all([
         supabase.from('phases').select('id, name, phase_number').order('phase_number'),
         supabase
           .from('lesson_items')
@@ -129,10 +171,9 @@ export function MenuPage() {
           .select('lesson_item_id')
           .eq('user_id', session.user.id)
           .eq('status', 'completed'),
-        supabase.from('lesson_items').select('id', { count: 'exact', head: true }),
       ]);
 
-      if (phasesRes.error || itemsRes.error || progressRes.error || totalRes.error) {
+      if (phasesRes.error || itemsRes.error || progressRes.error) {
         setLoadError('メニューの読み込みに失敗しました。');
         return;
       }
@@ -145,16 +186,21 @@ export function MenuPage() {
         ),
       );
 
+      // 全体の進捗は、話とミニワークだけで数える。課題は提出・認定をassignmentsで管理しており
+      // progressに完了が記録されないため、分母に含めると全部読み終えても100%にならない
+      // （進捗と課題の認定は別軸。仕様書4.3）
+      const progressItems = lessonItems.filter((item) => !item.is_assignment);
       setProgressSummary({
-        completed: completedIds.size,
-        total: totalRes.count ?? 0,
+        completed: progressItems.filter((item) => completedIds.has(item.id)).length,
+        total: progressItems.length,
       });
 
+      setFocusPhaseId(findFocusPhaseId(phaseRows, lessonItems, finishedItemKey));
       setPhases(buildPhaseAccordionData(phaseRows, lessonItems, completedIds));
     }
 
     void load();
-  }, [session]);
+  }, [session, finishedItemKey]);
 
   const percent =
     progressSummary && progressSummary.total > 0
@@ -165,7 +211,13 @@ export function MenuPage() {
     <div>
       <h1>メニュー</h1>
 
-      <DialogueBox name="土井">今日も無理のないペースで進めていこう。</DialogueBox>
+      <DialogueBox
+        name={greeting.name}
+        iconSrc={CHARACTERS[greeting.characterId].default}
+        iconFit={CHARACTERS[greeting.characterId].avatarFit}
+      >
+        {greeting.text}
+      </DialogueBox>
 
       <div className="user-progress-card">
         <div className="user-progress-card__label">全体の進捗</div>
@@ -181,7 +233,10 @@ export function MenuPage() {
             <PhaseAccordionItem
               key={phase.id}
               phase={phase}
-              defaultOpen={phase.status === 'current'}
+              // 話を読み終えて戻ったときは、その話に応じた章（課題のある章・次の章）だけを開いてそこまでスクロールする。
+              // それ以外は、進行中の章を開く
+              defaultOpen={focusPhaseId ? phase.id === focusPhaseId : phase.status === 'current'}
+              focused={phase.id === focusPhaseId}
               onPlayEpisode={(itemKey) => navigate(`/game?ep=${itemKey}`)}
             />
           ))}

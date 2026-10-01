@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { EpisodeList, type EpisodeViewModel } from './EpisodeList';
 import { AssignmentCard } from './AssignmentCard';
 
@@ -18,12 +18,20 @@ export interface PhaseAccordionData {
 interface PhaseAccordionItemProps {
   phase: PhaseAccordionData;
   defaultOpen: boolean;
+  focused?: boolean; // trueの場合、表示したときにこの章までスクロールする（話を読み終えて戻ったとき）
   onPlayEpisode: (itemKey: string) => void;
 }
 
 // 章1件分の開閉。ロック中はヘッダーの開閉自体を無効化する（他の章の開閉状態とは独立）。
-export function PhaseAccordionItem({ phase, defaultOpen, onPlayEpisode }: PhaseAccordionItemProps) {
+export function PhaseAccordionItem({ phase, defaultOpen, focused = false, onPlayEpisode }: PhaseAccordionItemProps) {
   const [open, setOpen] = useState(defaultOpen);
+  const rootRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (focused) {
+      rootRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  }, [focused]);
   const locked = phase.status === 'locked';
   const expanded = !locked && open;
 
@@ -33,7 +41,7 @@ export function PhaseAccordionItem({ phase, defaultOpen, onPlayEpisode }: PhaseA
   const episodesAfter = phase.episodes.slice(assignmentPosition);
 
   return (
-    <div className={`user-phase-accordion user-phase-accordion--${phase.status}`}>
+    <div ref={rootRef} className={`user-phase-accordion user-phase-accordion--${phase.status}`}>
       <h2 className="user-phase-accordion__heading">
         <button
           type="button"

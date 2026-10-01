@@ -8,6 +8,7 @@ import type { BackgroundKey, CharacterId, Episode, SceneCharacter, ScenarioLine 
 import { BACKGROUNDS } from '../assets/backgrounds';
 import { CHARACTERS } from '../assets/characters';
 import { GameTextSizeControl, type TextSize } from './GameTextSizeControl';
+import type { MenuLocationState } from './MenuPage';
 import './GamePage.css';
 
 // メッセージウィンドウの文字サイズは端末側の表示設定のため、DB(progress等)ではなく
@@ -105,6 +106,8 @@ export function GamePage() {
   const [loading, setLoading] = useState(true);
   const [entryIndex, setEntryIndex] = useState(0);
   const [textSize, setTextSize] = useState<TextSize>(loadTextSize);
+  const [saving, setSaving] = useState(false); // 画面を移動する前の進捗の保存中か
+  const [saveError, setSaveError] = useState<string | null>(null);
 
   function handleChangeTextSize(size: TextSize) {
     setTextSize(size);
@@ -148,9 +151,10 @@ export function GamePage() {
     void loadProgress();
   }, [session, itemKey]);
 
-  async function saveProgress(nextEntryIndex: number | null, status: 'in_progress' | 'completed') {
-    if (!session || !lessonItemId) return;
-    await supabase.from('progress').upsert(
+  // 保存に成功したらtrueを返す（ログインしていない等で保存しなかった場合もtrue）
+  async function saveProgress(nextEntryIndex: number | null, status: 'in_progress' | 'completed'): Promise<boolean> {
+    if (!session || !lessonItemId) return true;
+    const { error } = await supabase.from('progress').upsert(
       {
         user_id: session.user.id,
         lesson_item_id: lessonItemId,
@@ -160,6 +164,7 @@ export function GamePage() {
       },
       { onConflict: 'user_id,lesson_item_id' },
     );
+    return !error;
   }
 
   if (loading) {
@@ -175,23 +180,52 @@ export function GamePage() {
   const line = lines[entryIndex];
   const isLastLine = entryIndex >= lines.length - 1;
 
+  // 別の画面へ移動するときは、進捗の保存が終わってから移動する。保存を待たずに移動すると、
+  // 移動先（メニュー・ミニワークから戻ったゲーム画面）が保存前の進捗を読み込んでしまい、
+  // 次の話が解放されない・同じミニワークの前から再開する、といったことが起きるため。
+  async function saveAndNavigate(
+    nextEntryIndex: number | null,
+    status: 'in_progress' | 'completed',
+    to: string,
+    state?: MenuLocationState,
+  ) {
+    setSaving(true);
+    setSaveError(null);
+    const saved = await saveProgress(nextEntryIndex, status);
+    setSaving(false);
+    if (!saved) {
+      setSaveError('進捗の保存に失敗しました。通信状態を確認して、もう一度ボタンを押してください。');
+      return;
+    }
+    navigate(to, { state });
+  }
+
   function handleNextLine() {
     if (isLastLine) {
-      void saveProgress(null, 'completed');
-      // 課題の直前の話（4.4・5.5）は、メニューではなく課題ページへ進む
-      navigate(episode.nextAssignment ? `/assignment/${encodeURIComponent(episode.nextAssignment)}` : '/menu');
+      if (episode.nextAssignment) {
+        // 課題の直前の話（4.4・5.5）は、メニューではなく課題ページへ進む
+        void saveAndNavigate(null, 'completed', `/assignment/${encodeURIComponent(episode.nextAssignment)}`);
+      } else {
+        // メニューで、読み終えた話に応じて開く章を決めるため、読み終えた話を渡す
+        void saveAndNavigate(null, 'completed', '/menu', { finishedItemKey: itemKey });
+      }
       return;
     }
     const next = entryIndex + 1;
-    void saveProgress(next, 'in_progress');
 
     // この行にミニワークが紐づく場合、次の行を表示する前にミニワーク画面へ移動する。
     // ミニワーク完了後はこのエピソード（itemKey）に戻り、保存済みのnextから再開する。
     if (line.miniWork) {
-      navigate(`/mini-work?item=${encodeURIComponent(line.miniWork)}&returnItem=${encodeURIComponent(itemKey)}`);
+      void saveAndNavigate(
+        next,
+        'in_progress',
+        `/mini-work?item=${encodeURIComponent(line.miniWork)}&returnItem=${encodeURIComponent(itemKey)}`,
+      );
       return;
     }
 
+    // 同じ画面で次の行を表示するだけのときは、保存を待たずに進める（テンポを優先する）
+    void saveProgress(next, 'in_progress');
     setEntryIndex(next);
   }
 
@@ -230,12 +264,21 @@ export function GamePage() {
               className="game-screen__next-btn"
               variant={isLastLine ? 'accent' : 'primary'}
               onClick={handleNextLine}
+              disabled={saving}
             >
-              {isLastLine ? (episode.nextAssignment ? '課題へすすむ' : 'メニューにもどる') : 'つぎへ'}
+              {saving
+                ? '保存中...'
+                : isLastLine
+                  ? episode.nextAssignment
+                    ? '課題へすすむ'
+                    : 'メニューにもどる'
+                  : 'つぎへ'}
             </Button>
           </div>
         </div>
       </div>
+
+      {saveError && <p role="alert">{saveError}</p>}
 
       <div className="user-actions">
         <Link to="/menu" className="user-btn user-btn--secondary">

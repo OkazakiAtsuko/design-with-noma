@@ -62,7 +62,7 @@ export function ProgressManagePage() {
   async function loadSummary() {
     const [phasesRes, itemsRes, usersRes, progressRes] = await Promise.all([
       supabase.from('phases').select('id, name, phase_number').order('phase_number'),
-      supabase.from('lesson_items').select('id, phase_id'),
+      supabase.from('lesson_items').select('id, phase_id').eq('is_assignment', false),
       supabase
         .from('users')
         .select('id, email, display_name')
@@ -82,6 +82,8 @@ export function ProgressManagePage() {
     setPhases(phasesRes.data);
     setUsers(usersRes.data);
 
+    // 章ごとの全体数は、話とミニワークだけで数える（課題はprogressに完了が記録されず、
+    // 認定は下の課題一覧で別に管理するため。進捗と課題の認定は別軸。仕様書4.3）
     const itemCounts: Record<string, number> = {};
     for (const item of itemsRes.data) {
       itemCounts[item.phase_id] = (itemCounts[item.phase_id] ?? 0) + 1;
