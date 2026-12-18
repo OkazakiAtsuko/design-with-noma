@@ -122,8 +122,10 @@
   line-height: 1.6;
 }
 
-/* 答え合わせ前に選んでいるボタン */
-.choice-judge-mini-work__choice--selected {
+/* 答え合わせ前に選んでいるボタン。
+   共通の.user-choice（userComponents.css）とは読み込み順が保証されないため、
+   クラスを2つ重ねて優先度を上げ、背景色などが.user-choiceに上書きされないようにする */
+.user-choice.choice-judge-mini-work__choice--selected {
   border-color: var(--user-color-primary);
   background: var(--user-color-primary-tint);
   color: var(--user-color-primary);
