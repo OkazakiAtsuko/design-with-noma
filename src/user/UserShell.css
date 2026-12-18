@@ -19,7 +19,7 @@
   font-weight: var(--user-font-weight-bold);
 }
 
-.user-shell__logout {
+.user-shell__reset {
   background: none;
   border: none;
   color: #fff;

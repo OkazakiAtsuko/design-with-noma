@@ -1,7 +1,6 @@
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import { shuffle } from '../../lib/shuffle';
-import { supabase } from '../../lib/supabase';
-import { useAuth } from '../../lib/useAuth';
+import { markCompleted } from '../../lib/progressStore';
 import { Button } from '../../user/components/Button';
 import { ResultBadge } from '../../dragdrop/ResultBadge';
 import { PAPER_AIRPLANE_STEPS, type PaperAirplaneStepId } from '../../miniwork-data/paperAirplaneSteps';
@@ -13,34 +12,10 @@ interface OrigamiOrderMiniWorkProps {
 }
 
 export function OrigamiOrderMiniWork({ itemKey, onComplete }: OrigamiOrderMiniWorkProps) {
-  const { session } = useAuth();
-
-  const [lessonItemId, setLessonItemId] = useState<string | null>(null);
-  const [loadError, setLoadError] = useState<string | null>(null);
-  const [saving, setSaving] = useState(false);
-
   const [shuffledIds] = useState(() => shuffle(PAPER_AIRPLANE_STEPS.map((step) => step.id)));
   // 右側の1〜9の枠。途中の枠を空けても後ろは詰めず、次に選んだ手順がその空きに入る
   const [slots, setSlots] = useState<(PaperAirplaneStepId | null)[]>(() => PAPER_AIRPLANE_STEPS.map(() => null));
   const [checked, setChecked] = useState(false);
-
-  useEffect(() => {
-    async function load() {
-      const { data, error } = await supabase
-        .from('lesson_items')
-        .select('id')
-        .eq('item_key', itemKey)
-        .single();
-
-      if (error || !data) {
-        setLoadError('ミニワークの読み込みに失敗しました。');
-        return;
-      }
-      setLessonItemId(data.id);
-    }
-
-    void load();
-  }, [itemKey]);
 
   function placeStep(stepId: PaperAirplaneStepId) {
     setSlots((current) => {
@@ -54,32 +29,9 @@ export function OrigamiOrderMiniWork({ itemKey, onComplete }: OrigamiOrderMiniWo
     setSlots((current) => current.map((slot, index) => (index === slotIndex ? null : slot)));
   }
 
-  async function handleFinish() {
-    if (!session || !lessonItemId) return;
-    setSaving(true);
-
-    await supabase.from('progress').upsert(
-      {
-        user_id: session.user.id,
-        lesson_item_id: lessonItemId,
-        status: 'completed',
-        completed_at: new Date().toISOString(),
-        answer_data: null, // 並べた順番・正誤結果は保存しない（完了したことのみ記録する）
-      },
-      { onConflict: 'user_id,lesson_item_id' },
-    );
-
-    setSaving(false);
+  function handleFinish() {
+    markCompleted(itemKey);
     onComplete();
-  }
-
-  if (loadError) {
-    return (
-      <div>
-        <h1>ミニワーク</h1>
-        <p role="alert">{loadError}</p>
-      </div>
-    );
   }
 
   const stepById = new Map(PAPER_AIRPLANE_STEPS.map((step) => [step.id, step]));
@@ -164,8 +116,8 @@ export function OrigamiOrderMiniWork({ itemKey, onComplete }: OrigamiOrderMiniWo
         </div>
       ) : (
         <div className="user-actions">
-          <Button onClick={() => void handleFinish()} disabled={saving}>
-            {saving ? '記録中...' : '完了'}
+          <Button onClick={handleFinish}>
+            完了
           </Button>
         </div>
       )}

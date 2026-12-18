@@ -7,7 +7,6 @@ export const episode4_4: Episode = {
   id: '4-4',
   phase: 4,
   title: 'バグを探して報告してみよう',
-  nextAssignment: '4-kadai', // 読み終えたら4章の課題ページへ進む（4-5は課題のあとの話）
   lines: [
     {
       speaker: 'doi',

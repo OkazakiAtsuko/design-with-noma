@@ -1,19 +1,8 @@
-import { useEffect, useState } from 'react';
-import { supabase } from '../../lib/supabase';
-import { useAuth } from '../../lib/useAuth';
+import { useState } from 'react';
+import { markCompleted } from '../../lib/progressStore';
+import { AMBIGUOUS_WORD_QUESTIONS } from '../../miniwork-data/ambiguousWords';
 import { Button } from '../../user/components/Button';
 import './WordClickMiniWork.css';
-
-interface WordClickQuestion {
-  segments: string[]; // 文節ごとに区切った配列。全文節がクリック可能。
-  answerIndex: number; // segmentsのうち「曖昧な言葉」に該当するインデックス
-  ambiguityType: string;
-  reason: string;
-}
-
-interface MiniWorkContent {
-  questions: WordClickQuestion[];
-}
 
 interface WordClickMiniWorkProps {
   itemKey: string;
@@ -21,74 +10,16 @@ interface WordClickMiniWorkProps {
 }
 
 export function WordClickMiniWork({ itemKey, onComplete }: WordClickMiniWorkProps) {
-  const { session } = useAuth();
-
-  const [lessonItemId, setLessonItemId] = useState<string | null>(null);
-  const [content, setContent] = useState<MiniWorkContent | null>(null);
-  const [loadError, setLoadError] = useState<string | null>(null);
-
   const [step, setStep] = useState(0);
   const [answered, setAnswered] = useState(false);
   const [wrongIndex, setWrongIndex] = useState<number | null>(null);
-  const [saving, setSaving] = useState(false);
 
-  useEffect(() => {
-    async function load() {
-      const { data, error } = await supabase
-        .from('lesson_items')
-        .select('id, content')
-        .eq('item_key', itemKey)
-        .single();
-
-      if (error || !data) {
-        setLoadError('ミニワークの読み込みに失敗しました。');
-        return;
-      }
-      setLessonItemId(data.id);
-      setContent(data.content as unknown as MiniWorkContent);
-    }
-
-    void load();
-  }, [itemKey]);
-
-  async function handleFinish() {
-    if (!session || !lessonItemId) return;
-    setSaving(true);
-
-    await supabase.from('progress').upsert(
-      {
-        user_id: session.user.id,
-        lesson_item_id: lessonItemId,
-        status: 'completed',
-        completed_at: new Date().toISOString(),
-        answer_data: null, // クリックした文節・誤答の履歴は保存しない（完了したことのみ記録する）
-      },
-      { onConflict: 'user_id,lesson_item_id' },
-    );
-
-    setSaving(false);
+  function handleFinish() {
+    markCompleted(itemKey);
     onComplete();
   }
 
-  if (loadError) {
-    return (
-      <div>
-        <h1>ミニワーク</h1>
-        <p role="alert">{loadError}</p>
-      </div>
-    );
-  }
-
-  if (!content) {
-    return (
-      <div>
-        <h1>ミニワーク</h1>
-        <p>読み込み中...</p>
-      </div>
-    );
-  }
-
-  const isFinished = step >= content.questions.length;
+  const isFinished = step >= AMBIGUOUS_WORD_QUESTIONS.length;
 
   if (isFinished) {
     return (
@@ -99,15 +30,15 @@ export function WordClickMiniWork({ itemKey, onComplete }: WordClickMiniWorkProp
           <div className="user-progress-card__value">5問すべて正解しました</div>
         </div>
         <div className="user-actions">
-          <Button onClick={() => void handleFinish()} disabled={saving}>
-            {saving ? '記録中...' : '完了'}
+          <Button onClick={handleFinish}>
+            完了
           </Button>
         </div>
       </div>
     );
   }
 
-  const question = content.questions[step];
+  const question = AMBIGUOUS_WORD_QUESTIONS[step];
 
   function handleSegmentClick(index: number) {
     if (answered) return;
@@ -129,7 +60,7 @@ export function WordClickMiniWork({ itemKey, onComplete }: WordClickMiniWorkProp
     <div>
       <h1>ミニワーク</h1>
       <p className="user-mini-work__progress">
-        {step + 1} / {content.questions.length}問
+        {step + 1} / {AMBIGUOUS_WORD_QUESTIONS.length}問
       </p>
       <p className="user-mini-work__question">曖昧な言葉をクリックしよう</p>
 

@@ -1,6 +1,6 @@
 /*
  * User側画面専用の共通UIコンポーネントのスタイル。
- * .user-root配下（UserLayout経由）でのみ読み込まれるため、Admin側画面や
+ * .user-root配下（UserLayout経由）でのみ適用されるため、
  * 既存の共有コンポーネントには影響しない。
  */
 
@@ -334,8 +334,7 @@
 .user-phase-accordion__body {
   padding: 0 var(--user-space-md) var(--user-space-md);
 }
-.user-phase-accordion__body .user-episode-list:last-child,
-.user-phase-accordion__body .user-assignment-teaser:last-child {
+.user-phase-accordion__body .user-episode-list:last-child {
   margin-bottom: 0;
 }
 
@@ -404,119 +403,3 @@
   color: var(--user-color-text-tertiary);
 }
 
-.user-assignment-teaser {
-  display: flex;
-  align-items: center;
-  gap: var(--user-space-md);
-  width: 100%;
-  text-align: left;
-  border-radius: var(--user-radius-m);
-  padding: var(--user-space-md);
-  font-family: var(--user-font-family-base);
-  margin-bottom: var(--user-space-lg);
-  box-sizing: border-box;
-  text-decoration: none;
-  min-height: var(--user-touch-target-min);
-}
-.user-assignment-teaser--locked {
-  border: 1px dashed var(--user-color-border-strong);
-  background: var(--user-color-surface-alt);
-  color: var(--user-color-text-tertiary);
-  cursor: not-allowed;
-}
-.user-assignment-teaser--unlocked {
-  border: 1px solid var(--user-color-accent);
-  background: var(--user-color-accent-tint);
-  color: var(--user-color-text);
-  cursor: pointer;
-}
-.user-assignment-teaser__icon {
-  font-size: 20px;
-  flex-shrink: 0;
-}
-.user-assignment-teaser__label {
-  font-size: var(--user-font-size-caption);
-  font-weight: var(--user-font-weight-bold);
-  color: var(--user-color-text-tertiary);
-}
-.user-assignment-teaser--unlocked .user-assignment-teaser__label {
-  color: var(--user-color-accent);
-}
-.user-assignment-teaser__title {
-  font-size: var(--user-font-size-body);
-  font-weight: var(--user-font-weight-medium);
-  margin-top: 2px;
-}
-.user-assignment-teaser__hint {
-  font-size: var(--user-font-size-caption);
-  margin: 4px 0 0;
-}
-
-.user-info-box {
-  background: var(--user-color-info-tint);
-  color: var(--user-color-info);
-  border-radius: var(--user-radius-m);
-  padding: var(--user-space-md);
-  font-size: var(--user-font-size-caption);
-  margin-bottom: var(--user-space-lg);
-  line-height: 1.7;
-}
-
-.user-assignment-card {
-  background: var(--user-color-surface);
-  border: 1px solid var(--user-color-border);
-  border-radius: var(--user-radius-m);
-  box-shadow: var(--user-shadow-card);
-  padding: var(--user-space-md);
-  margin-bottom: var(--user-space-lg);
-}
-.user-assignment-card__phase {
-  font-size: var(--user-font-size-caption);
-  color: var(--user-color-text-secondary);
-  margin-bottom: var(--user-space-xs);
-}
-.user-assignment-card h2 {
-  font-size: var(--user-font-size-h2);
-  font-weight: var(--user-font-weight-bold);
-  margin: 0 0 var(--user-space-sm);
-}
-.user-assignment-card__badges {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--user-space-sm);
-  margin-bottom: var(--user-space-md);
-}
-
-.user-status-badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-  font-size: var(--user-font-size-caption);
-  font-weight: var(--user-font-weight-bold);
-  padding: 4px 12px;
-  border-radius: var(--user-radius-pill);
-}
-.user-status-badge--done {
-  background: var(--user-color-correct-tint);
-  color: var(--user-color-correct);
-}
-.user-status-badge--none {
-  background: var(--user-color-surface-alt);
-  color: var(--user-color-text-secondary);
-}
-.user-status-badge--current {
-  background: var(--user-color-primary-tint);
-  color: var(--user-color-primary);
-}
-
-.user-error-text {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  color: var(--user-color-incorrect);
-  background: var(--user-color-incorrect-tint);
-  border-radius: var(--user-radius-s);
-  padding: var(--user-space-sm) var(--user-space-md);
-  font-size: var(--user-font-size-caption);
-  margin-bottom: var(--user-space-md);
-}

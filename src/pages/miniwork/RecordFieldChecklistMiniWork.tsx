@@ -1,7 +1,6 @@
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import { shuffle } from '../../lib/shuffle';
-import { supabase } from '../../lib/supabase';
-import { useAuth } from '../../lib/useAuth';
+import { markCompleted } from '../../lib/progressStore';
 import { Button } from '../../user/components/Button';
 import { ATTENDANCE_RECORD_FIELD_CANDIDATES } from '../../miniwork-data/attendanceRecordFields';
 import { JudgementFeedback } from './JudgementFeedback';
@@ -28,33 +27,9 @@ interface RecordFieldChecklistMiniWorkProps {
 }
 
 export function RecordFieldChecklistMiniWork({ itemKey, onComplete }: RecordFieldChecklistMiniWorkProps) {
-  const { session } = useAuth();
-
-  const [lessonItemId, setLessonItemId] = useState<string | null>(null);
-  const [loadError, setLoadError] = useState<string | null>(null);
-  const [saving, setSaving] = useState(false);
-
   const [shuffledItems] = useState(() => shuffle(ITEMS));
   const [checkedIds, setCheckedIds] = useState<Set<string>>(() => new Set());
   const [checked, setChecked] = useState(false); // 答え合わせ済みか
-
-  useEffect(() => {
-    async function load() {
-      const { data, error } = await supabase
-        .from('lesson_items')
-        .select('id')
-        .eq('item_key', itemKey)
-        .single();
-
-      if (error || !data) {
-        setLoadError('ミニワークの読み込みに失敗しました。');
-        return;
-      }
-      setLessonItemId(data.id);
-    }
-
-    void load();
-  }, [itemKey]);
 
   function toggle(id: string) {
     setCheckedIds((current) => {
@@ -68,32 +43,9 @@ export function RecordFieldChecklistMiniWork({ itemKey, onComplete }: RecordFiel
     });
   }
 
-  async function handleFinish() {
-    if (!session || !lessonItemId) return;
-    setSaving(true);
-
-    await supabase.from('progress').upsert(
-      {
-        user_id: session.user.id,
-        lesson_item_id: lessonItemId,
-        status: 'completed',
-        completed_at: new Date().toISOString(),
-        answer_data: null, // チェックした項目・正誤結果は保存しない（完了したことのみ記録する）
-      },
-      { onConflict: 'user_id,lesson_item_id' },
-    );
-
-    setSaving(false);
+  function handleFinish() {
+    markCompleted(itemKey);
     onComplete();
-  }
-
-  if (loadError) {
-    return (
-      <div>
-        <h1>ミニワーク</h1>
-        <p role="alert">{loadError}</p>
-      </div>
-    );
   }
 
   return (
@@ -149,8 +101,8 @@ export function RecordFieldChecklistMiniWork({ itemKey, onComplete }: RecordFiel
         </div>
       ) : (
         <div className="user-actions">
-          <Button onClick={() => void handleFinish()} disabled={saving}>
-            {saving ? '記録中...' : '完了'}
+          <Button onClick={handleFinish}>
+            完了
           </Button>
         </div>
       )}

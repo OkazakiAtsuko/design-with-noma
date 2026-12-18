@@ -1,6 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
 import { EpisodeList, type EpisodeViewModel } from './EpisodeList';
-import { AssignmentCard } from './AssignmentCard';
 
 export type PhaseStatus = 'current' | 'completed' | 'locked';
 
@@ -11,8 +10,6 @@ export interface PhaseAccordionData {
   completed: number;
   total: number;
   episodes: EpisodeViewModel[];
-  // position: 課題カードの前に並べる話の数（課題のあとに続く話がある章では、話の総数より小さくなる）
-  assignment: { itemKey: string; title: string; locked: boolean; position: number } | null;
 }
 
 interface PhaseAccordionItemProps {
@@ -34,11 +31,6 @@ export function PhaseAccordionItem({ phase, defaultOpen, focused = false, onPlay
   }, [focused]);
   const locked = phase.status === 'locked';
   const expanded = !locked && open;
-
-  // 課題カードを話一覧の途中（position番目の話の直後）に差し込むため、前後に分けて表示する
-  const assignmentPosition = phase.assignment?.position ?? phase.episodes.length;
-  const episodesBefore = phase.episodes.slice(0, assignmentPosition);
-  const episodesAfter = phase.episodes.slice(assignmentPosition);
 
   return (
     <div ref={rootRef} className={`user-phase-accordion user-phase-accordion--${phase.status}`}>
@@ -86,19 +78,7 @@ export function PhaseAccordionItem({ phase, defaultOpen, focused = false, onPlay
 
       {expanded && (
         <div className="user-phase-accordion__body">
-          {episodesBefore.length > 0 && (
-            <EpisodeList episodes={episodesBefore} onPlayEpisode={onPlayEpisode} />
-          )}
-          {phase.assignment && (
-            <AssignmentCard
-              itemKey={phase.assignment.itemKey}
-              title={phase.assignment.title}
-              locked={phase.assignment.locked}
-            />
-          )}
-          {episodesAfter.length > 0 && (
-            <EpisodeList episodes={episodesAfter} onPlayEpisode={onPlayEpisode} />
-          )}
+          <EpisodeList episodes={phase.episodes} onPlayEpisode={onPlayEpisode} />
         </div>
       )}
     </div>

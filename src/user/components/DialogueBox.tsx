@@ -10,7 +10,7 @@ interface DialogueBoxProps {
   iconFit?: AvatarFit;
 }
 
-// ノベルパート・ログイン画面などで共通して使うキャラクターの対話ボックス。
+// ノベルパート・メニュー画面などで共通して使うキャラクターの対話ボックス。
 export function DialogueBox({ name, children, iconSrc, iconFit }: DialogueBoxProps) {
   const fitStyle = iconFit
     ? ({ '--avatar-scale': iconFit.scale, '--avatar-offset-y': `${iconFit.offsetY}%` } as CSSProperties)

@@ -17,7 +17,7 @@ export interface ScenarioLine {
   text: string;
   background?: BackgroundKey; // 省略時は直前の行の値を引き継ぐ
   characters?: SceneCharacter[]; // 省略時は直前の行の値を引き継ぐ
-  // この行の表示後、「つぎへ」でミニワーク（lesson_items.item_key）へ遷移する。
+  // この行の表示後、「つぎへ」でミニワーク（MiniWorkPageの対応表のキー。例: '1-1'）へ遷移する。
   // ミニワーク完了後は本エピソードの次の行から再開する。背景/charactersと違い引き継がない。
   miniWork?: string;
 }
@@ -27,7 +27,4 @@ export interface Episode {
   phase: number; // 1〜5
   title: string;
   lines: ScenarioLine[];
-  // 最後の行を読み終えたら、メニューではなくこの課題（lesson_items.item_key）のページへ進む。
-  // 課題のあとに続く話がある章（4章・5章）で、課題の直前の話に指定する。
-  nextAssignment?: string;
 }

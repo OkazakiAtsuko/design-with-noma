@@ -1,7 +1,6 @@
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import { DndContext, type DragEndEvent } from '@dnd-kit/core';
-import { supabase } from '../../lib/supabase';
-import { useAuth } from '../../lib/useAuth';
+import { markCompleted } from '../../lib/progressStore';
 import { Button } from '../../user/components/Button';
 import { useDragDropSensors } from '../../dragdrop/sensors';
 import { DraggableChip } from '../../dragdrop/DraggableChip';
@@ -40,31 +39,9 @@ interface AddLocationFieldMiniWorkProps {
 }
 
 export function AddLocationFieldMiniWork({ itemKey, onComplete }: AddLocationFieldMiniWorkProps) {
-  const { session } = useAuth();
   const sensors = useDragDropSensors();
 
-  const [lessonItemId, setLessonItemId] = useState<string | null>(null);
-  const [loadError, setLoadError] = useState<string | null>(null);
-  const [saving, setSaving] = useState(false);
   const [placed, setPlaced] = useState(false);
-
-  useEffect(() => {
-    async function load() {
-      const { data, error } = await supabase
-        .from('lesson_items')
-        .select('id')
-        .eq('item_key', itemKey)
-        .single();
-
-      if (error || !data) {
-        setLoadError('ミニワークの読み込みに失敗しました。');
-        return;
-      }
-      setLessonItemId(data.id);
-    }
-
-    void load();
-  }, [itemKey]);
 
   function handleDragEnd(event: DragEndEvent) {
     // 空の行以外は DropZone にしていないため、over は空の行か null のどちらか
@@ -73,32 +50,9 @@ export function AddLocationFieldMiniWork({ itemKey, onComplete }: AddLocationFie
     }
   }
 
-  async function handleFinish() {
-    if (!session || !lessonItemId) return;
-    setSaving(true);
-
-    await supabase.from('progress').upsert(
-      {
-        user_id: session.user.id,
-        lesson_item_id: lessonItemId,
-        status: 'completed',
-        completed_at: new Date().toISOString(),
-        answer_data: null, // 置いた内容は保存しない（完了したことのみ記録する）
-      },
-      { onConflict: 'user_id,lesson_item_id' },
-    );
-
-    setSaving(false);
+  function handleFinish() {
+    markCompleted(itemKey);
     onComplete();
-  }
-
-  if (loadError) {
-    return (
-      <div>
-        <h1>ミニワーク</h1>
-        <p role="alert">{loadError}</p>
-      </div>
-    );
   }
 
   return (
@@ -159,8 +113,8 @@ export function AddLocationFieldMiniWork({ itemKey, onComplete }: AddLocationFie
       )}
 
       <div className="user-actions">
-        <Button onClick={() => void handleFinish()} disabled={!placed || saving}>
-          {saving ? '記録中...' : '完了'}
+        <Button onClick={handleFinish} disabled={!placed}>
+          完了
         </Button>
       </div>
     </div>

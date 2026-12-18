@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState, type ReactNode } from 'react';
+import { useMemo, useState, type ReactNode } from 'react';
 import {
   DndContext,
   DragOverlay,
@@ -7,8 +7,7 @@ import {
   type DragStartEvent,
 } from '@dnd-kit/core';
 import { shuffle } from '../../lib/shuffle';
-import { supabase } from '../../lib/supabase';
-import { useAuth } from '../../lib/useAuth';
+import { markCompleted } from '../../lib/progressStore';
 import { Button } from '../../user/components/Button';
 import { useDragDropSensors } from '../../dragdrop/sensors';
 import { DraggableChip } from '../../dragdrop/DraggableChip';
@@ -68,12 +67,8 @@ export function FlowchartDragDropMiniWork({
   explanation,
   animation,
 }: FlowchartDragDropMiniWorkProps) {
-  const { session } = useAuth();
   const sensors = useDragDropSensors();
 
-  const [lessonItemId, setLessonItemId] = useState<string | null>(null);
-  const [loadError, setLoadError] = useState<string | null>(null);
-  const [saving, setSaving] = useState(false);
   const [activeCardId, setActiveCardId] = useState<string | null>(null);
 
   const cardIds = cards.map((card) => card.id);
@@ -92,24 +87,6 @@ export function FlowchartDragDropMiniWork({
   // アニメーションがないミニワークは、答え合わせだけで解説・完了へ進める
   const readyToFinish = checked && (!animation || playedOnce);
 
-  useEffect(() => {
-    async function load() {
-      const { data, error } = await supabase
-        .from('lesson_items')
-        .select('id')
-        .eq('item_key', itemKey)
-        .single();
-
-      if (error || !data) {
-        setLoadError('ミニワークの読み込みに失敗しました。');
-        return;
-      }
-      setLessonItemId(data.id);
-    }
-
-    void load();
-  }, [itemKey]);
-
   function handleDragStart(event: DragStartEvent) {
     setActiveCardId(String(event.active.id));
   }
@@ -127,32 +104,9 @@ export function FlowchartDragDropMiniWork({
     if (animation) play();
   }
 
-  async function handleFinish() {
-    if (!session || !lessonItemId) return;
-    setSaving(true);
-
-    await supabase.from('progress').upsert(
-      {
-        user_id: session.user.id,
-        lesson_item_id: lessonItemId,
-        status: 'completed',
-        completed_at: new Date().toISOString(),
-        answer_data: null, // はめた位置・正誤結果は保存しない（完了したことのみ記録する）
-      },
-      { onConflict: 'user_id,lesson_item_id' },
-    );
-
-    setSaving(false);
+  function handleFinish() {
+    markCompleted(itemKey);
     onComplete();
-  }
-
-  if (loadError) {
-    return (
-      <div>
-        <h1>ミニワーク</h1>
-        <p role="alert">{loadError}</p>
-      </div>
-    );
   }
 
   const cardById = new Map(cards.map((card) => [card.id, card]));
@@ -262,8 +216,8 @@ export function FlowchartDragDropMiniWork({
               もう一度見る
             </Button>
           )}
-          <Button onClick={() => void handleFinish()} disabled={!readyToFinish || saving}>
-            {saving ? '記録中...' : '完了'}
+          <Button onClick={handleFinish} disabled={!readyToFinish}>
+            完了
           </Button>
         </div>
       )}

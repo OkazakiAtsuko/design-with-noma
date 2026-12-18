@@ -1,7 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { DndContext, MeasuringStrategy, type DragEndEvent } from '@dnd-kit/core';
-import { supabase } from '../../lib/supabase';
-import { useAuth } from '../../lib/useAuth';
+import { markCompleted } from '../../lib/progressStore';
 import { Button } from '../../user/components/Button';
 import { useDragDropSensors } from '../../dragdrop/sensors';
 import { DraggableChip } from '../../dragdrop/DraggableChip';
@@ -33,35 +32,13 @@ interface AttendanceCheckFlowchartMiniWorkProps {
 }
 
 export function AttendanceCheckFlowchartMiniWork({ itemKey, onComplete }: AttendanceCheckFlowchartMiniWorkProps) {
-  const { session } = useAuth();
   const sensors = useDragDropSensors();
 
-  const [lessonItemId, setLessonItemId] = useState<string | null>(null);
-  const [loadError, setLoadError] = useState<string | null>(null);
-  const [saving, setSaving] = useState(false);
   // 置いた枚数。上からplacedCount個の記号が埋まっていて、次の空欄はSLOT_IDS[placedCount]
   const [placedCount, setPlacedCount] = useState(0);
 
   const chartScrollRef = useRef<HTMLDivElement>(null);
   const nextSlotRef = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    async function load() {
-      const { data, error } = await supabase
-        .from('lesson_items')
-        .select('id')
-        .eq('item_key', itemKey)
-        .single();
-
-      if (error || !data) {
-        setLoadError('ミニワークの読み込みに失敗しました。');
-        return;
-      }
-      setLessonItemId(data.id);
-    }
-
-    void load();
-  }, [itemKey]);
 
   // 置くたびに、次の空欄がフローチャートの枠の中央に来るようスクロールする
   // （枠の中だけを動かし、ページ全体はスクロールさせない）
@@ -88,32 +65,9 @@ export function AttendanceCheckFlowchartMiniWork({ itemKey, onComplete }: Attend
     }
   }
 
-  async function handleFinish() {
-    if (!session || !lessonItemId) return;
-    setSaving(true);
-
-    await supabase.from('progress').upsert(
-      {
-        user_id: session.user.id,
-        lesson_item_id: lessonItemId,
-        status: 'completed',
-        completed_at: new Date().toISOString(),
-        answer_data: null, // 置いた内容は保存しない（完了したことのみ記録する）
-      },
-      { onConflict: 'user_id,lesson_item_id' },
-    );
-
-    setSaving(false);
+  function handleFinish() {
+    markCompleted(itemKey);
     onComplete();
-  }
-
-  if (loadError) {
-    return (
-      <div>
-        <h1>ミニワーク</h1>
-        <p role="alert">{loadError}</p>
-      </div>
-    );
   }
 
   function renderNode(node: FlowNode) {
@@ -180,8 +134,8 @@ export function AttendanceCheckFlowchartMiniWork({ itemKey, onComplete }: Attend
       )}
 
       <div className="user-actions">
-        <Button onClick={() => void handleFinish()} disabled={!allPlaced || saving}>
-          {saving ? '記録中...' : '完了'}
+        <Button onClick={handleFinish} disabled={!allPlaced}>
+          完了
         </Button>
       </div>
     </div>

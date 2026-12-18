@@ -1,17 +1,7 @@
-import { useEffect, useState } from 'react';
-import { supabase } from '../../lib/supabase';
-import { useAuth } from '../../lib/useAuth';
+import { useState } from 'react';
+import { markCompleted } from '../../lib/progressStore';
+import { FIVE_W1H_CHOICES, FIVE_W1H_QUESTIONS } from '../../miniwork-data/fiveW1H';
 import { Button } from '../../user/components/Button';
-
-interface Question {
-  text: string;
-  answer: string;
-}
-
-interface MiniWorkContent {
-  choices: string[];
-  questions: Question[];
-}
 
 interface ChoiceMiniWorkProps {
   itemKey: string;
@@ -19,74 +9,16 @@ interface ChoiceMiniWorkProps {
 }
 
 export function ChoiceMiniWork({ itemKey, onComplete }: ChoiceMiniWorkProps) {
-  const { session } = useAuth();
-
-  const [lessonItemId, setLessonItemId] = useState<string | null>(null);
-  const [content, setContent] = useState<MiniWorkContent | null>(null);
-  const [loadError, setLoadError] = useState<string | null>(null);
-
   const [step, setStep] = useState(0);
   const [selected, setSelected] = useState<string | null>(null);
   const [results, setResults] = useState<boolean[]>([]);
-  const [saving, setSaving] = useState(false);
 
-  useEffect(() => {
-    async function load() {
-      const { data, error } = await supabase
-        .from('lesson_items')
-        .select('id, content')
-        .eq('item_key', itemKey)
-        .single();
-
-      if (error || !data) {
-        setLoadError('ミニワークの読み込みに失敗しました。');
-        return;
-      }
-      setLessonItemId(data.id);
-      setContent(data.content as unknown as MiniWorkContent);
-    }
-
-    void load();
-  }, [itemKey]);
-
-  async function handleFinish() {
-    if (!session || !lessonItemId) return;
-    setSaving(true);
-
-    await supabase.from('progress').upsert(
-      {
-        user_id: session.user.id,
-        lesson_item_id: lessonItemId,
-        status: 'completed',
-        completed_at: new Date().toISOString(),
-        answer_data: { results },
-      },
-      { onConflict: 'user_id,lesson_item_id' },
-    );
-
-    setSaving(false);
+  function handleFinish() {
+    markCompleted(itemKey);
     onComplete();
   }
 
-  if (loadError) {
-    return (
-      <div>
-        <h1>ミニワーク</h1>
-        <p role="alert">{loadError}</p>
-      </div>
-    );
-  }
-
-  if (!content) {
-    return (
-      <div>
-        <h1>ミニワーク</h1>
-        <p>読み込み中...</p>
-      </div>
-    );
-  }
-
-  const isFinished = step >= content.questions.length;
+  const isFinished = step >= FIVE_W1H_QUESTIONS.length;
 
   if (isFinished) {
     const correctCount = results.filter(Boolean).length;
@@ -96,19 +28,19 @@ export function ChoiceMiniWork({ itemKey, onComplete }: ChoiceMiniWorkProps) {
         <div className="user-progress-card">
           <div className="user-progress-card__label">結果</div>
           <div className="user-progress-card__value">
-            {content.questions.length}問中{correctCount}問正解
+            {FIVE_W1H_QUESTIONS.length}問中{correctCount}問正解
           </div>
         </div>
         <div className="user-actions">
-          <Button onClick={() => void handleFinish()} disabled={saving}>
-            {saving ? '記録中...' : 'ゲームにもどる'}
+          <Button onClick={handleFinish}>
+            ゲームにもどる
           </Button>
         </div>
       </div>
     );
   }
 
-  const question = content.questions[step];
+  const question = FIVE_W1H_QUESTIONS[step];
   const isCorrect = selected === question.answer;
 
   function handleSelect(choice: string) {
@@ -126,12 +58,12 @@ export function ChoiceMiniWork({ itemKey, onComplete }: ChoiceMiniWorkProps) {
     <div>
       <h1>ミニワーク</h1>
       <p className="user-mini-work__progress">
-        {step + 1} / {content.questions.length}問
+        {step + 1} / {FIVE_W1H_QUESTIONS.length}問
       </p>
       <p className="user-mini-work__question">{question.text}</p>
 
       <div className="user-choice-grid">
-        {content.choices.map((choice) => {
+        {FIVE_W1H_CHOICES.map((choice) => {
           const showAsCorrect = selected !== null && choice === question.answer;
           const showAsIncorrect = selected === choice && !isCorrect;
           return (

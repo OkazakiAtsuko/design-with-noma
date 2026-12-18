@@ -1,7 +1,6 @@
-import { useEffect, useState, type ReactNode } from 'react';
+import { useState, type ReactNode } from 'react';
 import { shuffle } from '../../lib/shuffle';
-import { supabase } from '../../lib/supabase';
-import { useAuth } from '../../lib/useAuth';
+import { markCompleted } from '../../lib/progressStore';
 import { Button } from '../../user/components/Button';
 import { JudgementFeedback } from './JudgementFeedback';
 import type { JudgeChoice, JudgeItem } from './judgement';
@@ -34,64 +33,18 @@ export function ChoiceJudgeMiniWork<TChoiceId extends string>({
   items,
   afterCheck,
 }: ChoiceJudgeMiniWorkProps<TChoiceId>) {
-  const { session } = useAuth();
-
-  const [lessonItemId, setLessonItemId] = useState<string | null>(null);
-  const [loadError, setLoadError] = useState<string | null>(null);
-  const [saving, setSaving] = useState(false);
 
   const [shuffledItems] = useState(() => shuffle(items));
   const [answers, setAnswers] = useState<Partial<Record<string, TChoiceId>>>({});
   const [checked, setChecked] = useState(false); // 答え合わせ済みか
 
-  useEffect(() => {
-    async function load() {
-      const { data, error } = await supabase
-        .from('lesson_items')
-        .select('id')
-        .eq('item_key', itemKey)
-        .single();
-
-      if (error || !data) {
-        setLoadError('ミニワークの読み込みに失敗しました。');
-        return;
-      }
-      setLessonItemId(data.id);
-    }
-
-    void load();
-  }, [itemKey]);
-
   function select(itemId: string, choiceId: TChoiceId) {
     setAnswers((current) => ({ ...current, [itemId]: choiceId }));
   }
 
-  async function handleFinish() {
-    if (!session || !lessonItemId) return;
-    setSaving(true);
-
-    await supabase.from('progress').upsert(
-      {
-        user_id: session.user.id,
-        lesson_item_id: lessonItemId,
-        status: 'completed',
-        completed_at: new Date().toISOString(),
-        answer_data: null, // 選んだ内容・正誤結果は保存しない（完了したことのみ記録する）
-      },
-      { onConflict: 'user_id,lesson_item_id' },
-    );
-
-    setSaving(false);
+  function handleFinish() {
+    markCompleted(itemKey);
     onComplete();
-  }
-
-  if (loadError) {
-    return (
-      <div>
-        <h1>ミニワーク</h1>
-        <p role="alert">{loadError}</p>
-      </div>
-    );
   }
 
   const allAnswered = items.every((item) => answers[item.id] !== undefined);
@@ -190,8 +143,8 @@ export function ChoiceJudgeMiniWork<TChoiceId extends string>({
         </div>
       ) : (
         <div className="user-actions">
-          <Button onClick={() => void handleFinish()} disabled={saving}>
-            {saving ? '記録中...' : '完了'}
+          <Button onClick={handleFinish}>
+            完了
           </Button>
         </div>
       )}

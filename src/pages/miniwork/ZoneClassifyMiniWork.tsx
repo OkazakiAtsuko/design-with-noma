@@ -1,8 +1,7 @@
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import { DndContext, type DragEndEvent } from '@dnd-kit/core';
 import { shuffle } from '../../lib/shuffle';
-import { supabase } from '../../lib/supabase';
-import { useAuth } from '../../lib/useAuth';
+import { markCompleted } from '../../lib/progressStore';
 import { Button } from '../../user/components/Button';
 import { useDragDropSensors } from '../../dragdrop/sensors';
 import { DraggableChip } from '../../dragdrop/DraggableChip';
@@ -91,12 +90,8 @@ export function ZoneClassifyMiniWork({
   singleItemPerZone = false,
   poolPlacement = 'top',
 }: ZoneClassifyMiniWorkProps) {
-  const { session } = useAuth();
   const sensors = useDragDropSensors();
 
-  const [lessonItemId, setLessonItemId] = useState<string | null>(null);
-  const [loadError, setLoadError] = useState<string | null>(null);
-  const [saving, setSaving] = useState(false);
 
   const cardIds = cards.map((card) => card.id);
   const { assignments, checked, results, allPlaced, assign, checkAnswers } = useZoneClassification(cardIds, {
@@ -108,24 +103,6 @@ export function ZoneClassifyMiniWork({
   const [resolvedSources, setResolvedSources] = useState<Record<string, ClassifyCard> | null>(null);
   // 答え合わせで△（どちらとも言える）になったカードのid
   const [ambiguousIds, setAmbiguousIds] = useState<Set<string>>(() => new Set());
-
-  useEffect(() => {
-    async function load() {
-      const { data, error } = await supabase
-        .from('lesson_items')
-        .select('id')
-        .eq('item_key', itemKey)
-        .single();
-
-      if (error || !data) {
-        setLoadError('ミニワークの読み込みに失敗しました。');
-        return;
-      }
-      setLessonItemId(data.id);
-    }
-
-    void load();
-  }, [itemKey]);
 
   function handleDragEnd(event: DragEndEvent) {
     if (!event.over) return;
@@ -142,32 +119,9 @@ export function ZoneClassifyMiniWork({
     checkAnswers(correctZoneByCardId);
   }
 
-  async function handleFinish() {
-    if (!session || !lessonItemId) return;
-    setSaving(true);
-
-    await supabase.from('progress').upsert(
-      {
-        user_id: session.user.id,
-        lesson_item_id: lessonItemId,
-        status: 'completed',
-        completed_at: new Date().toISOString(),
-        answer_data: null, // 振り分けた枠・正誤結果は保存しない（完了したことのみ記録する）
-      },
-      { onConflict: 'user_id,lesson_item_id' },
-    );
-
-    setSaving(false);
+  function handleFinish() {
+    markCompleted(itemKey);
     onComplete();
-  }
-
-  if (loadError) {
-    return (
-      <div>
-        <h1>ミニワーク</h1>
-        <p role="alert">{loadError}</p>
-      </div>
-    );
   }
 
   const cardById = new Map(cards.map((card) => [card.id, card]));
@@ -384,8 +338,8 @@ export function ZoneClassifyMiniWork({
         </div>
       ) : (
         <div className="user-actions">
-          <Button onClick={() => void handleFinish()} disabled={saving}>
-            {saving ? '記録中...' : '完了'}
+          <Button onClick={handleFinish}>
+            完了
           </Button>
         </div>
       )}

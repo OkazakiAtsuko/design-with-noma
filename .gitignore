@@ -12,12 +12,8 @@ dist
 dist-ssr
 *.local
 
-# 環境変数（秘密情報を含むため .env.example のみコミットする）
+# 環境変数
 .env
-
-# Supabase CLIのローカル実行時生成物
-supabase/.branches
-supabase/.temp
 
 # Editor directories and files
 .vscode/*
