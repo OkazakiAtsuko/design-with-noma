@@ -18,13 +18,11 @@ import { episode3_5 } from './phase3/3-5';
 import { episode4_1 } from './phase4/4-1';
 import { episode4_2 } from './phase4/4-2';
 import { episode4_3 } from './phase4/4-3';
-import { episode4_4 } from './phase4/4-4';
 import { episode4_5 } from './phase4/4-5';
 import { episode5_1 } from './phase5/5-1';
 import { episode5_2 } from './phase5/5-2';
 import { episode5_3 } from './phase5/5-3';
 import { episode5_4 } from './phase5/5-4';
-import { episode5_5 } from './phase5/5-5';
 import { episode5_6 } from './phase5/5-6';
 import { episode6_1 } from './phase6/6-1';
 
@@ -48,13 +46,11 @@ export const EPISODES: Record<string, Episode> = {
   '4-1': episode4_1,
   '4-2': episode4_2,
   '4-3': episode4_3,
-  '4-4': episode4_4,
   '4-5': episode4_5,
   '5-1': episode5_1,
   '5-2': episode5_2,
   '5-3': episode5_3,
   '5-4': episode5_4,
-  '5-5': episode5_5,
   '5-6': episode5_6,
   '6-1': episode6_1,
 };
