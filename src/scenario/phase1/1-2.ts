@@ -6,6 +6,7 @@ export const episode1_2: Episode = {
   id: '1-2',
   phase: 1,
   title: '質問をしてみよう',
+  memo: '・相手とBluetoothで通信することはできない！　だから質問が必要なようだ。\n・5W1Hを意識して聞くと、重要な情報を聞き洩らさないぞ！\n※質問の技術はひとつじゃないらしい。他にも調べてみよう！',
   lines: [
     {
       speaker: 'doi',
@@ -50,7 +51,5 @@ export const episode1_2: Episode = {
       text: '質問の技術は一朝一夕には身につかないから勉強してみると面白いよ。\nじゃあ、僕の言った"いい感じ"にできそうかな？',
     },
     { speaker: 'noma', text: '任せてくださいよ！' , miniWork: '1-4'},
-    { speaker: null, text: 'Noma memo:\n・相手とBluetoothで通信することはできない！　だから質問が必要なようだ。\n・5W1Hを意識して聞くと、重要な情報を聞き洩らさないぞ！\n※質問の技術はひとつじゃないらしい。他にも調べてみよう！' },
-
   ],
 };

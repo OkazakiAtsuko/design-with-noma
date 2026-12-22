@@ -6,6 +6,7 @@ export const episode1_1: Episode = {
   id: '1-1',
   phase: 1,
   title: 'ノマド株式会社の野間くんの場合',
+  memo: '・曖昧な言葉は疑ってかかったほうが良さそうだ。\n・疑い過ぎも良くないらしい。\n・解決する際は相手も忙しいことを念頭に置いて解決しよう。',
   lines: [
     {
       speaker: null,
@@ -50,6 +51,5 @@ export const episode1_1: Episode = {
     },
     { speaker: 'noma', text: '了解っす！' },
     { speaker: 'doi', text: 'これが『要件定義』という仕事の入口だ。覚えておくと良いよ。' },
-    { speaker: null, text: 'Noma memo:\n・曖昧な言葉は疑ってかかったほうが良さそうだ。\n・疑い過ぎも良くないらしい。\n・解決する際は相手も忙しいことを念頭に置いて解決しよう。' },
   ],
 };

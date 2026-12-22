@@ -6,6 +6,7 @@ export const episode2_2: Episode = {
   id: '2-2',
   phase: 2,
   title: 'フローチャートとかいう処理の地図',
+  memo: '・順次:処理を上から下へ、順番に矢印でつなぐこと\n・処理は四角、端子(開始・終了)は丸\n\n・判断はひし形。条件によって道が分かれる\n・分かれた道は、また合流したり、別々に終わったりする！',
   lines: [
     {
       speaker: null,
@@ -60,7 +61,5 @@ export const episode2_2: Episode = {
     },
     { speaker: 'noma', text: 'うおお、地図って感じ、してきました。' },
     { speaker: 'doi', text: '順次と分岐、この2つを組み合わせれば、大抵の作業手順は描けるようになるよ。\n覚えておくといい。' },
-    { speaker: null, text: 'Noma memo:\n・順次:処理を上から下へ、順番に矢印でつなぐこと\n・処理は四角、端子(開始・終了)は丸' },
-    { speaker: null, text: 'Noma memo:\n・判断はひし形。条件によって道が分かれる\n・分かれた道は、また合流したり、別々に終わったりする！' },
   ],
 };

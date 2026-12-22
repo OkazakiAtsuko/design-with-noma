@@ -4,6 +4,7 @@ import { CHARACTERS } from '../assets/characters';
 import { EPISODE_ITEMS, MINI_WORK_KEYS, PHASES, type EpisodeItem, type Phase } from '../data/curriculum';
 import { listCompletedKeys } from '../lib/progressStore';
 import { DialogueBox } from '../user/components/DialogueBox';
+import { MemoModal } from '../user/components/MemoModal';
 import { MENU_GREETINGS } from '../user/menuGreetings';
 import { ProgressBar } from '../user/components/ProgressBar';
 import type { EpisodeViewModel } from '../user/components/EpisodeList';
@@ -40,13 +41,13 @@ function buildPhaseAccordionData(completedKeys: Set<string>): PhaseAccordionData
     let currentEpisodeAssigned = false;
     const episodes: EpisodeViewModel[] = phaseEpisodes.map((item) => {
       if (completedKeys.has(item.itemKey)) {
-        return { id: item.itemKey, title: item.title, state: 'completed' as const };
+        return { id: item.itemKey, title: item.title, memo: item.memo, state: 'completed' as const };
       }
       if (!currentEpisodeAssigned) {
         currentEpisodeAssigned = true;
-        return { id: item.itemKey, title: item.title, state: 'current' as const };
+        return { id: item.itemKey, title: item.title, memo: item.memo, state: 'current' as const };
       }
-      return { id: item.itemKey, title: item.title, state: 'locked' as const };
+      return { id: item.itemKey, title: item.title, memo: item.memo, state: 'locked' as const };
     });
 
     return {
@@ -87,6 +88,8 @@ export function MenuPage() {
   const focusPhaseId = findFocusPhaseId(finishedItemKey);
   // メニューを表示するたびに、セリフをランダムに1つ選ぶ（表示中は変えない）
   const [greeting] = useState(() => MENU_GREETINGS[Math.floor(Math.random() * MENU_GREETINGS.length)]);
+  // メモを表示中の話。メニューに重ねて表示するだけのため、URLには持たせない
+  const [memoEpisode, setMemoEpisode] = useState<EpisodeViewModel | null>(null);
 
   const completedKeys = listCompletedKeys();
   const phases = buildPhaseAccordionData(completedKeys);
@@ -132,9 +135,18 @@ export function MenuPage() {
               defaultOpen={focusPhaseId ? phase.id === focusPhaseId : phase.status === 'current'}
               focused={phase.id === focusPhaseId}
               onPlayEpisode={(itemKey) => navigate(`/game?ep=${itemKey}`)}
+              onOpenMemo={setMemoEpisode}
             />
           ))}
         </div>
+      )}
+
+      {memoEpisode && (
+        <MemoModal
+          episodeTitle={memoEpisode.title}
+          memo={memoEpisode.memo}
+          onClose={() => setMemoEpisode(null)}
+        />
       )}
     </div>
   );

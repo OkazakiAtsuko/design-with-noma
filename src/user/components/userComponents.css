@@ -403,3 +403,103 @@
   color: var(--user-color-text-tertiary);
 }
 
+
+/* 読了ずみの話の行の「見直す」とメモアイコン */
+.user-episode-row__actions {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: var(--user-space-xs);
+  margin-left: auto;
+}
+.user-episode-row__memo-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--user-touch-target-min);
+  height: var(--user-touch-target-min);
+  /* タップ領域は確保しつつ、行の高さと右端の余白が広がらないようにする */
+  margin: -8px -12px -8px 0;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  background: none;
+  font-size: 18px;
+  line-height: 1;
+  cursor: pointer;
+}
+.user-episode-row__memo-button:hover {
+  background: var(--user-color-accent-tint);
+}
+
+/* Noma's Memo（メニュー画面に重ねて表示するモーダル） */
+.user-memo-modal {
+  width: calc(100% - 2 * var(--user-space-lg));
+  max-width: 480px;
+  max-height: min(560px, calc(100dvh - 2 * var(--user-space-lg)));
+  margin: auto;
+  padding: 0;
+  overflow: hidden;
+  border: none;
+  border-radius: var(--user-radius-l);
+  background: var(--user-color-surface);
+  color: var(--user-color-text);
+  box-shadow: var(--user-shadow-dialog);
+}
+.user-memo-modal[open] {
+  display: flex;
+}
+.user-memo-modal::backdrop {
+  background: rgba(20, 18, 14, 0.45);
+}
+.user-memo-modal__content {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+}
+.user-memo-modal__head {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--user-space-md);
+  padding: var(--user-space-md);
+  border-bottom: 1px solid var(--user-color-border);
+}
+.user-memo-modal__title {
+  margin: 0;
+  font-size: var(--user-font-size-body);
+  font-weight: var(--user-font-weight-bold);
+}
+.user-memo-modal__episode {
+  margin: 2px 0 0;
+  font-size: var(--user-font-size-caption);
+  color: var(--user-color-text-secondary);
+}
+.user-memo-modal__close {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  background: var(--user-color-surface-alt);
+  color: var(--user-color-text-secondary);
+  font-size: 18px;
+  line-height: 1;
+  cursor: pointer;
+}
+.user-memo-modal__body {
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: var(--user-space-md);
+  background: var(--user-color-accent-tint);
+  font-size: var(--user-font-size-body);
+  line-height: 1.8;
+  white-space: pre-wrap;
+}
