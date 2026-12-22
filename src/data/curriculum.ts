@@ -24,6 +24,7 @@ export interface EpisodeItem {
   episodeId: string;
   phase: number;
   title: string;
+  memo: string; // メモのない話は空文字
 }
 
 export const EPISODE_ITEMS: readonly EpisodeItem[] = Object.values(EPISODES).map((episode) => ({
@@ -31,6 +32,7 @@ export const EPISODE_ITEMS: readonly EpisodeItem[] = Object.values(EPISODES).map
   episodeId: episode.id,
   phase: episode.phase,
   title: episode.title,
+  memo: episode.memo,
 }));
 
 // ミニワークのキー（docs/ミニワークの集約.md の番号）。全体の進捗率の分母に含める。

@@ -6,6 +6,7 @@ export const episode1_5: Episode = {
   id: '1-5',
   phase: 1,
   title: 'なんで要件定義って必要？',
+  memo: '・要件定義ってなんだか大切そうだぞ？\n・先輩の気分は焼き魚らしい。',
   lines: [
     {
       speaker: 'noma',
@@ -40,6 +41,5 @@ export const episode1_5: Episode = {
     { speaker: 'noma', text: '和食とは具体的に、どの料理ですか？' },
     { speaker: 'doi', text: '焼き魚？' },
     { speaker: 'noma', text: 'じゃあ、あそこ行きましょう！駅前の定食屋！さあ、ランチタイムです！' },
-    { speaker: null, text: 'Noma memo:\n・要件定義ってなんだか大切そうだぞ？\n・先輩の気分は焼き魚らしい。' },
   ],
 };

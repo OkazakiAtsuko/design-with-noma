@@ -47,12 +47,18 @@ interface ResolvedLine {
   miniWork?: string;
 }
 
+// 話の最後に表示する「Noma's Memo」。本文はEpisode.memoだけで管理し、空行ごとに1ページ（1行）として表示する
+function memoLines(episode: Episode): ScenarioLine[] {
+  if (!episode.memo) return [];
+  return episode.memo.split('\n\n').map((page) => ({ speaker: null, text: `Noma memo:\n${page}` }));
+}
+
 // background/charactersが省略された行は、直前の行の値を引き継ぐ（miniWorkはその行限りのため引き継がない）
 function resolveLines(episode: Episode): ResolvedLine[] {
   let background: BackgroundKey | undefined;
   let characters: SceneCharacter[] = [];
 
-  return episode.lines.map((line: ScenarioLine) => {
+  return [...episode.lines, ...memoLines(episode)].map((line: ScenarioLine) => {
     background = line.background ?? background;
     characters = line.characters ?? characters;
     if (!background) {

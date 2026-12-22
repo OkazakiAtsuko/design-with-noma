@@ -8,6 +8,7 @@ export const episode1_4: Episode = {
   id: '1-4',
   phase: 1,
   title: '仕様書は技術者を動かす重要ドキュメントだ！',
+  memo: '・仕様書は技術者を動かす重要な書類らしい！\n・仕様書は機能を前提条件、トリガー、期待する動作、例外・エラーの動作、受け入れ条件に分解する必要がある\n・曖昧な言葉、意外に多い！',
   lines: [
     {
       speaker: null,
@@ -84,6 +85,5 @@ export const episode1_4: Episode = {
     { speaker: 'noma', text: 'やりました！俺、ラッキーで、パリピで、イケイケです！' },
     { speaker: 'joshi', text: 'ら、ぱ？' },
     { speaker: 'doi', text: 'すみません、こいつの病気です。' },
-    { speaker: null, text: 'Noma memo:\n・仕様書は技術者を動かす重要な書類らしい！\n・仕様書は機能を前提条件、トリガー、期待する動作、例外・エラーの動作、受け入れ条件に分解する必要がある\n・曖昧な言葉、意外に多い！' },
   ],
 };

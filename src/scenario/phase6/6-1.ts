@@ -8,6 +8,7 @@ export const episode6_1: Episode = {
   id: '6-1',
   phase: 6,
   title: 'ノマドにいるあなたの場合',
+  memo: '',
   lines: [
     {
       speaker: 'noma',

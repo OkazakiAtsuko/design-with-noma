@@ -17,10 +17,17 @@ interface PhaseAccordionItemProps {
   defaultOpen: boolean;
   focused?: boolean; // trueの場合、表示したときにこの章までスクロールする（話を読み終えて戻ったとき）
   onPlayEpisode: (itemKey: string) => void;
+  onOpenMemo: (episode: EpisodeViewModel) => void;
 }
 
 // 章1件分の開閉。ロック中はヘッダーの開閉自体を無効化する（他の章の開閉状態とは独立）。
-export function PhaseAccordionItem({ phase, defaultOpen, focused = false, onPlayEpisode }: PhaseAccordionItemProps) {
+export function PhaseAccordionItem({
+  phase,
+  defaultOpen,
+  focused = false,
+  onPlayEpisode,
+  onOpenMemo,
+}: PhaseAccordionItemProps) {
   const [open, setOpen] = useState(defaultOpen);
   const rootRef = useRef<HTMLDivElement>(null);
 
@@ -78,7 +85,7 @@ export function PhaseAccordionItem({ phase, defaultOpen, focused = false, onPlay
 
       {expanded && (
         <div className="user-phase-accordion__body">
-          <EpisodeList episodes={phase.episodes} onPlayEpisode={onPlayEpisode} />
+          <EpisodeList episodes={phase.episodes} onPlayEpisode={onPlayEpisode} onOpenMemo={onOpenMemo} />
         </div>
       )}
     </div>

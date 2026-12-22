@@ -26,5 +26,8 @@ export interface Episode {
   id: string; // 例: "3-3"
   phase: number; // 1〜5
   title: string;
+  // 話の最後とメニュー画面に表示する「Noma's Memo」の本文（見出しは含めない）。
+  // 空行がゲーム画面でのページの区切りになる。メモのない話は空文字にする
+  memo: string;
   lines: ScenarioLine[];
 }
