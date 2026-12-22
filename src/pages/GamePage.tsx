@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { EPISODE_ITEMS } from '../data/curriculum';
 import { getResumeIndex, markCompleted, saveResumeIndex } from '../lib/progressStore';
@@ -7,6 +7,7 @@ import { EPISODES } from '../scenario/registry';
 import type { BackgroundKey, CharacterId, Episode, SceneCharacter, ScenarioLine } from '../scenario/types';
 import { BACKGROUNDS } from '../assets/backgrounds';
 import { CHARACTERS } from '../assets/characters';
+import { GameLogPanel } from './GameLogPanel';
 import { GameTextSizeControl, type TextSize } from './GameTextSizeControl';
 import type { MenuLocationState } from './MenuPage';
 import './GamePage.css';
@@ -78,6 +79,8 @@ export function GamePage() {
   const [entryState, setEntryState] = useState<{ itemKey: string; index: number } | null>(null);
   const entryIndex = entryState?.itemKey === itemKey ? entryState.index : (getResumeIndex(itemKey) ?? 0);
   const [textSize, setTextSize] = useState<TextSize>(loadTextSize);
+  const [isLogOpen, setIsLogOpen] = useState(false);
+  const logButtonRef = useRef<HTMLButtonElement>(null);
   const [saveError, setSaveError] = useState<string | null>(null);
 
   function handleChangeTextSize(size: TextSize) {
@@ -91,6 +94,12 @@ export function GamePage() {
   const safeEntryIndex = entryIndex < lines.length ? entryIndex : 0;
   const line = lines[safeEntryIndex];
   const isLastLine = safeEntryIndex >= lines.length - 1;
+  // 話は一本道のため、ログは履歴として保持せず、現在位置までの行（表示中の行を含む）から求める。
+  // ミニワークからの復帰や再読み込みの後も、そのまま話の最初から読み返せる
+  const logLines = lines.slice(0, safeEntryIndex + 1).map(({ speaker, text }) => ({
+    speakerName: speaker ? CHARACTER_NAMES[speaker] : null,
+    text,
+  }));
 
   // 別の画面へ移動するときは、進捗を保存してから移動する。保存できなかった場合は移動せずに知らせる
   // （移動先のメニューで次の話が解放されない・ミニワークから戻ったときに前から再開する、といったことを避けるため）。
@@ -148,7 +157,19 @@ export function GamePage() {
             })}
           </div>
 
-          <div className="game-screen__message">
+          {/* ログを開いている間は、キーボード操作でも「つぎへ」などを押せないようにする */}
+          <div className="game-screen__message" inert={isLogOpen}>
+            <button
+              ref={logButtonRef}
+              type="button"
+              className="game-log-button"
+              aria-label="ログを表示"
+              aria-haspopup="dialog"
+              aria-expanded={isLogOpen}
+              onClick={() => setIsLogOpen(true)}
+            >
+              ☰
+            </button>
             <GameTextSizeControl value={textSize} onChange={handleChangeTextSize} />
             <div className="game-screen__message-name">
               {line.speaker ? CHARACTER_NAMES[line.speaker] : ''}
@@ -164,6 +185,10 @@ export function GamePage() {
               {isLastLine ? 'メニューにもどる' : 'つぎへ'}
             </Button>
           </div>
+
+          {isLogOpen && (
+            <GameLogPanel lines={logLines} onClose={() => setIsLogOpen(false)} returnFocusRef={logButtonRef} />
+          )}
         </div>
       </div>
 
