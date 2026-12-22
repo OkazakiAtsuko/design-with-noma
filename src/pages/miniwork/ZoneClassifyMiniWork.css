@@ -219,6 +219,59 @@
   white-space: pre-line;
 }
 
+/* ---------- explanationPlacement="list"（1-7）：カードごとの解説を、完了ボタンの上の1つの枠にまとめる ---------- */
+.zone-classify-mini-work__explanation-list {
+  margin: 0 0 var(--user-space-lg);
+  padding: var(--user-space-md);
+  background: var(--user-color-surface);
+  border: 1px solid var(--user-color-border);
+  border-radius: var(--user-radius-m);
+}
+
+.zone-classify-mini-work__explanation-list-heading {
+  margin: 0 0 var(--user-space-sm);
+  font-size: var(--user-font-size-h2);
+}
+
+.zone-classify-mini-work__explanation-list ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.zone-classify-mini-work__explanation-item {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--user-space-md);
+  padding: var(--user-space-md) 0;
+  border-top: 1px solid var(--user-color-border);
+}
+
+.zone-classify-mini-work__explanation-item:last-child {
+  padding-bottom: 0;
+}
+
+.zone-classify-mini-work__explanation-item img {
+  flex-shrink: 0;
+  width: 56px;
+  height: 56px;
+  object-fit: contain;
+}
+
+.zone-classify-mini-work__explanation-item-title {
+  margin: 0 0 var(--user-space-xs);
+  font-size: var(--user-font-size-body);
+  font-weight: var(--user-font-weight-bold);
+  color: var(--user-color-text);
+}
+
+.zone-classify-mini-work__explanation-item-text {
+  margin: 0;
+  font-size: var(--user-font-size-body);
+  line-height: 1.6;
+  color: var(--user-color-text);
+}
+
 /* ---------- zoneLayout="grid"（1-8・3-7）：行見出し×列見出しの表のマスを枠にする ---------- */
 .zone-classify-mini-work__grid {
   width: 100%;
