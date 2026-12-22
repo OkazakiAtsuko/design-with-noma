@@ -36,6 +36,7 @@ export function RequestClassifyMiniWork({ itemKey, onComplete }: RequestClassify
       zones={ZONES}
       cards={CARDS}
       cardLabel="要望カード"
+      explanationPlacement="list"
     />
   );
 }

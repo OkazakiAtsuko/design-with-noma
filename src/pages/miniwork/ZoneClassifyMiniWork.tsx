@@ -26,7 +26,7 @@ export interface ClassifyCard {
   title?: string; // 見出し（1-7の「営業部長」、3-4の項目名など）。ない場合は本文だけのカードになる
   iconSrc?: string; // 見出しの横に表示する画像（1-7のキャラクター）
   correctZoneId: string;
-  explanation: string; // 答え合わせ後にカードの中に表示する解説
+  explanation: string; // 答え合わせ後に表示する解説（表示場所はexplanationPlacementで決まる）
   // 入れ替えてもよいカードのグループ（3-4の2枚の「社員ID」など）。同じグループのカードは、
   // どのカードがどの枠に入っても、各枠に正しい枚数ずつ入っていれば正解とする
   interchangeableGroup?: string;
@@ -66,11 +66,14 @@ interface ZoneClassifyMiniWorkProps {
   // 'compact': カードを文字の長さに合わせた幅にし、余白を詰める（カードが多い3-5用）。省略時は'normal'
   cardSize?: 'normal' | 'compact';
   explanation?: string; // 答え合わせ後に、枠の下に1つだけ表示する全体の解説
+  // カードごとの解説を、カードの中（'card'、省略時）か、完了ボタンの上の1つの枠にまとめて（'list'、1-7）表示する。
+  // 'list'では、どのカードの解説か分かるようにアイコンと見出しを添える
+  explanationPlacement?: 'card' | 'list';
 }
 
 // 「カードを決まった枠にドラッグ&ドロップで仕分けて答え合わせ」形式のミニワーク共通の画面（1-7・1-8・3-2〜3-5・3-7・5-1）。
 // 1つの枠に複数のカードを入れられる（singleItemPerZoneで1枠1枚にもできる）。答え合わせでは○×を表示し、不正解のカードは正しい枠へ移動して、
-// すべてのカードに解説を表示する。各ミニワークは枠・カード・文言を渡すだけにする。
+// すべてのカードの解説を表示する。各ミニワークは枠・カード・文言を渡すだけにする。
 export function ZoneClassifyMiniWork({
   itemKey,
   onComplete,
@@ -86,6 +89,7 @@ export function ZoneClassifyMiniWork({
   link,
   cardSize = 'normal',
   explanation,
+  explanationPlacement = 'card',
   grid,
   singleItemPerZone = false,
   poolPlacement = 'top',
@@ -126,11 +130,35 @@ export function ZoneClassifyMiniWork({
 
   const cardById = new Map(cards.map((card) => [card.id, card]));
 
+  // 入れ替えてもよいカードは、受け持った正解（入った枠）の解説を表示する
+  function explanationOf(card: ClassifyCard) {
+    return (resolvedSources?.[card.id] ?? card).explanation;
+  }
+
   function renderExplanation(card: ClassifyCard) {
-    if (!checked) return null;
-    // 入れ替えてもよいカードは、受け持った正解（入った枠）の解説を表示する
-    const source = resolvedSources?.[card.id] ?? card;
-    return <p className="zone-classify-mini-work__card-explanation">{source.explanation}</p>;
+    if (!checked || explanationPlacement !== 'card') return null;
+    return <p className="zone-classify-mini-work__card-explanation">{explanationOf(card)}</p>;
+  }
+
+  // explanationPlacement="list"：全カードの解説を1つの枠にまとめる
+  function renderExplanationList() {
+    if (!checked || explanationPlacement !== 'list') return null;
+    return (
+      <section className="zone-classify-mini-work__explanation-list">
+        <h2 className="zone-classify-mini-work__explanation-list-heading">解説</h2>
+        <ul>
+          {cards.map((card) => (
+            <li key={card.id} className="zone-classify-mini-work__explanation-item">
+              {card.iconSrc && <img src={card.iconSrc} alt="" />}
+              <div>
+                <p className="zone-classify-mini-work__explanation-item-title">{card.title ?? card.text}</p>
+                <p className="zone-classify-mini-work__explanation-item-text">{explanationOf(card)}</p>
+              </div>
+            </li>
+          ))}
+        </ul>
+      </section>
+    );
   }
 
   // 答え合わせ後の○×（どちらとも言えるカードは△と「どちらとも言える」などのラベル）
@@ -328,6 +356,7 @@ export function ZoneClassifyMiniWork({
         )}
       </DndContext>
 
+      {renderExplanationList()}
       {checked && explanation && <p className="zone-classify-mini-work__explanation">{explanation}</p>}
 
       {!checked ? (
