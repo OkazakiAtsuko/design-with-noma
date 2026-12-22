@@ -104,6 +104,7 @@
 
 .game-screen__message-name {
   flex-shrink: 0;
+  padding-left: 44px; /* 左上のログボタンと重ならないようにずらす */
   font-size: var(--user-font-size-caption);
   font-weight: var(--user-font-weight-bold);
   color: var(--user-color-accent-tint);
@@ -185,4 +186,120 @@
 .game-text-size-control__option--active {
   background: var(--user-color-accent);
   font-weight: var(--user-font-weight-bold);
+}
+
+/* メッセージウィンドウ左上、枠から少しはみ出すログボタン（右上の「Aa」と対になる） */
+.game-log-button {
+  position: absolute;
+  top: -18px;
+  left: var(--user-space-md);
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  background: var(--user-color-accent);
+  color: #fff;
+  font-size: 16px;
+  line-height: 1;
+  cursor: pointer;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
+}
+
+/* ログ表示中にゲーム画面を薄暗く覆うレイヤー。奥のシーンは見えたままにする */
+.game-log-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 2; /* ログボタン・「Aa」ボタンより手前 */
+  display: flex;
+  align-items: flex-end;
+  background: rgba(20, 18, 14, 0.4);
+  animation: game-log-fade-in 250ms ease;
+}
+
+.game-log-panel {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-height: 78%;
+  border-radius: var(--user-radius-l) var(--user-radius-l) 0 0;
+  background: var(--user-color-surface);
+  color: var(--user-color-text);
+  box-shadow: var(--user-shadow-dialog);
+  animation: game-log-slide-up 250ms ease-out;
+}
+
+.game-log-panel__head {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--user-space-sm) var(--user-space-md);
+  border-bottom: 1px solid var(--user-color-border);
+}
+
+.game-log-panel__title {
+  margin: 0;
+  font-size: 14px;
+  font-weight: var(--user-font-weight-bold);
+}
+
+.game-log-panel__close {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  background: var(--user-color-surface-alt);
+  color: var(--user-color-text-secondary);
+  font-size: 18px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.game-log-panel__list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: var(--user-space-md);
+}
+
+.game-log-panel__speaker {
+  font-size: var(--user-font-size-caption);
+  font-weight: var(--user-font-weight-bold);
+  color: var(--user-color-primary);
+}
+
+.game-log-panel__text {
+  font-size: 15px;
+  line-height: 1.6;
+  white-space: pre-wrap;
+}
+
+@keyframes game-log-fade-in {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes game-log-slide-up {
+  from {
+    transform: translateY(100%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .game-log-overlay,
+  .game-log-panel {
+    animation: none;
+  }
 }
